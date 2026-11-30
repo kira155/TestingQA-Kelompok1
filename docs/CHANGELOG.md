@@ -1,5 +1,12 @@
 # Catatan Perubahan
 
+## 30 November 2026
+
+- Menjalankan ulang 12 pemeriksaan statis source PHP; seluruhnya lulus.
+- Memeriksa sintaks 28 file PHP dan konsistensi file pengujian.
+- Mengecek akses setup admin dan redirect logout melalui HTTP lokal.
+- Mencatat kebutuhan retest transaksi dengan MySQL.
+
 ## 28 November 2026
 
 - Menambahkan lima screenshot filter stok dan logout, serta tiga test case status stok. Tujuh kasus memiliki bukti sebagian.

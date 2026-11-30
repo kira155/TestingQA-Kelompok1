@@ -1,0 +1,80 @@
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+Python 3.13.5
+
+$ python scripts/verify_repository.py
+KDT: 56 kasus, 308 langkah, 25 keyword
+Test case CSV: 30 | ID unik: 30
+Evidence tercantum: 36 | PNG tersedia: 37
+Pemeriksaan: ID, status, referensi evidence, tanda tangan PNG, dan tautan Markdown.
+LULUS: konsistensi repository terverifikasi secara lokal.
+
+$ python -m unittest discover -s cleaning/tests -v
+test_d01_transaksi_wajib_login_sebelum_insert (test_defect_patches.DefectPatchChecks.test_d01_transaksi_wajib_login_sebelum_insert) ... ok
+test_d02_staff_ditolak_403_sebelum_output_html (test_defect_patches.DefectPatchChecks.test_d02_staff_ditolak_403_sebelum_output_html) ... ok
+test_d03_binding_dan_validasi_tambah_barang (test_defect_patches.DefectPatchChecks.test_d03_binding_dan_validasi_tambah_barang) ... ok
+test_d04_transaksi_atomik_dengan_lock (test_defect_patches.DefectPatchChecks.test_d04_transaksi_atomik_dengan_lock) ... ok
+test_d05_pencocokan_permintaan_tidak_substring (test_defect_patches.DefectPatchChecks.test_d05_pencocokan_permintaan_tidak_substring) ... ok
+test_database_mendukung_env_dan_error_generik (test_source_regressions.SourceRegressionChecks.test_database_mendukung_env_dan_error_generik) ... ok
+test_footer_professional_dan_login (test_source_regressions.SourceRegressionChecks.test_footer_professional_dan_login) ... ok
+test_mutasi_melindungi_akses_dan_csrf (test_source_regressions.SourceRegressionChecks.test_mutasi_melindungi_akses_dan_csrf) ... ok
+test_registrasi_role_ditentukan_server (test_source_regressions.SourceRegressionChecks.test_registrasi_role_ditentukan_server) ... ok
+test_setup_admin_hanya_cli (test_source_regressions.SourceRegressionChecks.test_setup_admin_hanya_cli) ... ok
+test_sidebar_semantik_dan_navigasi_mobile (test_source_regressions.SourceRegressionChecks.test_sidebar_semantik_dan_navigasi_mobile) ... ok
+test_stock_and_history_are_protected_in_source (test_source_regressions.SourceRegressionChecks.test_stock_and_history_are_protected_in_source) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.003s
+
+OK
+
+$ find cleaning -name "*.php" -exec php -l {} \;
+No syntax errors detected in cleaning/actions/admin_action.php
+No syntax errors detected in cleaning/actions/barang_action.php
+No syntax errors detected in cleaning/actions/permintaan_action.php
+No syntax errors detected in cleaning/actions/transaksi_action.php
+No syntax errors detected in cleaning/actions/user_action.php
+No syntax errors detected in cleaning/auth/login.php
+No syntax errors detected in cleaning/auth/logout.php
+No syntax errors detected in cleaning/auth/register.php
+No syntax errors detected in cleaning/config/db.php
+No syntax errors detected in cleaning/includes/_form_barang.php
+No syntax errors detected in cleaning/includes/auth.php
+No syntax errors detected in cleaning/includes/csrf.php
+No syntax errors detected in cleaning/includes/footer.php
+No syntax errors detected in cleaning/includes/header.php
+No syntax errors detected in cleaning/includes/sidebar.php
+No syntax errors detected in cleaning/index.php
+No syntax errors detected in cleaning/middleware/auth.php
+No syntax errors detected in cleaning/pages/barang.php
+No syntax errors detected in cleaning/pages/dashboard.php
+No syntax errors detected in cleaning/pages/export_laporan.php
+No syntax errors detected in cleaning/pages/laporan.php
+No syntax errors detected in cleaning/pages/laporan_bulanan.php
+No syntax errors detected in cleaning/pages/permintaan.php
+No syntax errors detected in cleaning/pages/stok.php
+No syntax errors detected in cleaning/pages/transaksi_keluar.php
+No syntax errors detected in cleaning/pages/transaksi_masuk.php
+No syntax errors detected in cleaning/pages/users.php
+No syntax errors detected in cleaning/scripts/create_admin.php
+
+HTTP lokal (tanpa database)
+$ curl -i http://127.0.0.1:18937/cleaning/scripts/create_admin.php
+HTTP/1.1 403 Forbidden
+Host: 127.0.0.1:18937
+Connection: close
+X-Powered-By: PHP/8.4.24
+Content-type: text/html; charset=UTF-8
+
+403 - Script setup hanya dapat dijalankan melalui CLI.
+$ curl -i http://127.0.0.1:18937/cleaning/auth/logout.php
+HTTP/1.1 302 Found
+Host: 127.0.0.1:18937
+Connection: close
+X-Powered-By: PHP/8.4.24
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Location: /cleaning/auth/login.php?logout=success
+Content-type: text/html; charset=UTF-8
+
+
