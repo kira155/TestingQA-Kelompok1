@@ -1,5 +1,12 @@
 # Catatan Perubahan
 
+## 2 Desember 2026
+
+- Menyiapkan hasil retest stok, pencarian dan filter untuk commit 2 Desember (dijalankan 1 Desember malam WIB).
+- Menjalankan 16 skenario komponen lokal: 15 PASS dan 1 FAIL.
+- Menambahkan script uji stok, console dan bug SRC-011 terkait parameter nama.
+- Pengujian browser dan MySQL masih perlu dilakukan.
+
 ## 1 Desember 2026
 
 - Menguji 11 skenario session dan hak akses secara lokal (9 PASS, 2 FAIL).
