@@ -1,5 +1,12 @@
 # Catatan Perubahan
 
+## 1 Desember 2026
+
+- Menguji 11 skenario session dan hak akses secara lokal (9 PASS, 2 FAIL).
+- Menambahkan script retest autentikasi dan bukti console.
+- Mencatat dua temuan middleware (SRC-009 dan SRC-010).
+- Login dengan database nyata masih perlu diuji.
+
 ## 30 November 2026
 
 - Menjalankan ulang 12 pemeriksaan statis source PHP; seluruhnya lulus.

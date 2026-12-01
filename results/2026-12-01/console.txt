@@ -1,0 +1,67 @@
+test_01_guest_login_guard (__main__.AuthSessionTests.test_01_guest_login_guard) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_02_guest_admin_guard (__main__.AuthSessionTests.test_02_guest_admin_guard) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_03_staff_login_guard (__main__.AuthSessionTests.test_03_staff_login_guard) ...   HTTP 200; Location: -
+ok
+test_04_staff_admin_guard (__main__.AuthSessionTests.test_04_staff_admin_guard) ...   HTTP 403; Location: -
+ok
+test_05_admin_guard (__main__.AuthSessionTests.test_05_admin_guard) ...   HTTP 200; Location: -
+ok
+test_06_logged_in_login_redirect (__main__.AuthSessionTests.test_06_logged_in_login_redirect) ...   HTTP 302; Location: /cleaning/pages/dashboard.php
+ok
+test_07_logged_in_register_redirect (__main__.AuthSessionTests.test_07_logged_in_register_redirect) ...   HTTP 302; Location: /cleaning/pages/dashboard.php
+ok
+test_08_logout_and_reuse_cookie (__main__.AuthSessionTests.test_08_logout_and_reuse_cookie) ...   HTTP 200; Location: -
+  HTTP 302; Location: /cleaning/auth/login.php?logout=success
+  HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_09_alternate_guard_expired (__main__.AuthSessionTests.test_09_alternate_guard_expired) ...   HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+ok
+test_10_main_guard_expired (__main__.AuthSessionTests.test_10_main_guard_expired) ...   HTTP 200; Location: -
+FAIL
+test_11_main_guard_zero_id (__main__.AuthSessionTests.test_11_main_guard_zero_id) ...   HTTP 200; Location: -
+FAIL
+
+======================================================================
+FAIL: test_10_main_guard_expired (__main__.AuthSessionTests.test_10_main_guard_expired)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/qa_dec1/TestingQA-Kelompok1-main/cleaning/tests/test_auth_session.py", line 120, in test_10_main_guard_expired
+    self.check_response('/cleaning/login_guard.php', self.seed(age=32400), 302, LOGIN + '?timeout=1')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/qa_dec1/TestingQA-Kelompok1-main/cleaning/tests/test_auth_session.py", line 86, in check_response
+    self.assertEqual((actual, redirect), (status, location))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (200, None) != (302, '/cleaning/auth/login.php?timeout=1')
+
+First differing element 0:
+200
+302
+
+- (200, None)
++ (302, '/cleaning/auth/login.php?timeout=1')
+
+======================================================================
+FAIL: test_11_main_guard_zero_id (__main__.AuthSessionTests.test_11_main_guard_zero_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/qa_dec1/TestingQA-Kelompok1-main/cleaning/tests/test_auth_session.py", line 123, in test_11_main_guard_zero_id
+    self.check_response('/cleaning/login_guard.php', self.seed(user_id=0), 302, LOGIN)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/qa_dec1/TestingQA-Kelompok1-main/cleaning/tests/test_auth_session.py", line 86, in check_response
+    self.assertEqual((actual, redirect), (status, location))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (200, None) != (302, '/cleaning/auth/login.php')
+
+First differing element 0:
+200
+302
+
+- (200, None)
++ (302, '/cleaning/auth/login.php')
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.316s
+
+FAILED (failures=2)

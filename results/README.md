@@ -13,3 +13,5 @@ Hasil terbaru belum mencakup pengujian manual end-to-end dengan MySQL.
 - [Lembar hasil KDT manual](../test-cases/keyword-test-cases.csv): 56 kasus; 7 PARTIAL, 49 NOT RUN. Isi hasil lengkap setelah pengujian manual.
 
 - [Filter stok dan logout](2026-11-28/stock-filter-review.md): lima bukti tambahan.
+
+- [1 Desember 2026 – session dan hak akses](2026-12-01/report.md): 11 skenario komponen HTTP lokal, 9 PASS dan 2 FAIL.
