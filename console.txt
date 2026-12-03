@@ -1,0 +1,14 @@
+Paket commit 4 Desember 2026; eksekusi persiapan 2 Desember 2026 WIB.
+$ python cleaning/tests/test_action_flows.py 4
+test_4_01_incoming (__main__.Flows.test_4_01_incoming) ... ok
+test_4_02_zero (__main__.Flows.test_4_02_zero) ... ok
+test_4_03_missing_item (__main__.Flows.test_4_03_missing_item) ... ok
+test_4_04_partial_receipt (__main__.Flows.test_4_04_partial_receipt) ... ok
+test_4_05_over_receipt (__main__.Flows.test_4_05_over_receipt) ... ok
+test_4_06_exact_remainder (__main__.Flows.test_4_06_exact_remainder) ... ok
+test_4_07_failed_insert (__main__.Flows.test_4_07_failed_insert) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.073s
+
+OK
