@@ -90,3 +90,8 @@ Source aplikasi disimpan di paket terpisah dari repository laporan QA.
 - Menjalankan ulang 88 pemeriksaan lokal dan menambahkan runner HTTP database asli (11 pemeriksaan; belum dieksekusi).
 - Menambahkan pencatat manual 56 KDT, lembar 308 langkah, paket review QA, laporan dan approval pending.
 - CI menyimpan artefak pengujian database dan integrasi.
+
+## 4 Desember 2026 – Bukti CI
+- Memperbaiki koneksi MariaDB CI dengan `--skip-ssl` pada loopback (commit ad39456).
+- Workflow #5 dan #6 sukses; artifact #6 berisi 12 DB dan 11 integrasi PASS.
+- Menambahkan bukti asli, pemetaan KDT, review defect dan pembaruan laporan. Status manual serta approval tetap pending.

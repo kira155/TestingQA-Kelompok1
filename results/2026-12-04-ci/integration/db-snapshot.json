@@ -1,0 +1,107 @@
+{
+  "barang": [
+    {
+      "id_barang": "3",
+      "nama_barang": "QA Request",
+      "kategori": "chemical",
+      "harga_barang": "1000",
+      "satuan": "pcs",
+      "stok_awal": "10",
+      "stok_sekarang": "15",
+      "created_at": "2026-12-04 15:49:33",
+      "gambar": null
+    },
+    {
+      "id_barang": "4",
+      "nama_barang": "QA Out",
+      "kategori": "peralatan",
+      "harga_barang": "2000",
+      "satuan": "pcs",
+      "stok_awal": "10",
+      "stok_sekarang": "7",
+      "created_at": "2026-12-04 15:49:33",
+      "gambar": null
+    },
+    {
+      "id_barang": "5",
+      "nama_barang": "QA Race",
+      "kategori": "chemical",
+      "harga_barang": "1000",
+      "satuan": "pcs",
+      "stok_awal": "5",
+      "stok_sekarang": "1",
+      "created_at": "2026-12-04 15:49:33",
+      "gambar": null
+    }
+  ],
+  "transaksi": [
+    {
+      "id_transaksi": "5",
+      "id_barang": "3",
+      "id_user": "1",
+      "jenis": "masuk",
+      "qty": "3",
+      "harga_satuan": "1000",
+      "total_harga": "3000",
+      "tanggal": "2026-12-04",
+      "notes": "REQ-1 | QA"
+    },
+    {
+      "id_transaksi": "6",
+      "id_barang": "3",
+      "id_user": "1",
+      "jenis": "masuk",
+      "qty": "2",
+      "harga_satuan": "1000",
+      "total_harga": "2000",
+      "tanggal": "2026-12-04",
+      "notes": "REQ-1 | QA"
+    },
+    {
+      "id_transaksi": "7",
+      "id_barang": "4",
+      "id_user": "1",
+      "jenis": "keluar",
+      "qty": "3",
+      "harga_satuan": "2000",
+      "total_harga": "6000",
+      "tanggal": "2026-12-04",
+      "notes": "QA"
+    },
+    {
+      "id_transaksi": "8",
+      "id_barang": "5",
+      "id_user": "1",
+      "jenis": "keluar",
+      "qty": "4",
+      "harga_satuan": "1000",
+      "total_harga": "4000",
+      "tanggal": "2026-12-04",
+      "notes": "QA"
+    }
+  ],
+  "permintaan": [
+    {
+      "id_permintaan": "1",
+      "id_barang": "3",
+      "id_user": "1",
+      "qty": "5",
+      "estimasi_harga": "1000",
+      "estimasi_total": "5000",
+      "tanggal": "2026-12-04",
+      "keterangan": "QA integration"
+    }
+  ],
+  "users": [
+    {
+      "id_user": "1",
+      "username": "qa_staff_a",
+      "role": "staff"
+    },
+    {
+      "id_user": "2",
+      "username": "qa_staff_b",
+      "role": "staff"
+    }
+  ]
+}

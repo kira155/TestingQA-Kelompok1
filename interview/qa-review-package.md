@@ -8,8 +8,8 @@
 |---|---|---|
 | Scope & requirement | Login, role, stok, permintaan, masuk/keluar, laporan telah dicakup dalam rancangan. | Apakah prioritas dan expected result sesuai kebutuhan pengguna? |
 | KDT | 56 kasus, 308 langkah, 25 keyword; integritas ID dan referensi lulus. | Apakah keyword cukup reusable dan prosedur mudah diulang? |
-| Evidence | 88 pemeriksaan lokal lulus; 32 file PHP lulus lint termasuk dua runner database. | Apakah bukti lokal memadai untuk scope lokal? Bukti integrasi apa yang wajib? |
-| Integrasi | Runner DB dan HTTP tersedia, belum dieksekusi dengan MySQL. | Apakah skenario saldo, persistensi, dua sesi dan laporan mencukupi? |
+| Evidence | 88 pemeriksaan lokal lulus; 32 file PHP lulus lint termasuk dua runner database. | Apakah bukti lokal memadai untuk scope lokal? Apakah bukti CI dan cakupan pengujian manual yang tersisa memadai? |
+| Integrasi | CI MariaDB dan HTTP: 23/23 PASS, bukti di `results/2026-12-04-ci/`. | Apakah skenario saldo, persistensi, dua sesi dan laporan mencukupi? |
 | Defect | 13 SRC; patch lima temuan terbaru lulus lokal, status integrasi belum ditutup. | Konfirmasi severity, acceptance criteria dan residual risk. |
 | Risiko tambahan dari inspeksi kode | `permintaan_action.php` membaca harga dengan fallback 0 jika ID tidak ditemukan; tabel `permintaan` tidak memiliki FK pada schema. Belum diuji di DB. | Uji ID barang yang tidak ada dan putuskan aturan validasi; jangan nyatakan bug runtime sebelum bukti. |
 | Manual & approval | 7 PARTIAL, 49 NOT RUN pada catatan historis; persetujuan belum ada. | Apakah ada deviasi yang dapat diterima secara eksplisit? |

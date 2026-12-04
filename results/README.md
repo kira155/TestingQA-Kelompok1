@@ -10,7 +10,7 @@
 - [28 November 2026](2026-11-28/report.md): 27 pemeriksaan komponen lokal, 25 PASS dan 2 FAIL, serta review kode PHP.
 - [Laporan Word pengujian awal](Test_Execution_Report.docx).
 
-Hasil terbaru belum mencakup pengujian manual end-to-end dengan MySQL.
+CI sudah mencakup empat assertion E2E otomatis; eksekusi manual end-to-end dengan browser dan database uji belum lengkap.
 
 - [28 November 2026 – dokumentasi tampilan website](2026-11-28/website-review.md): 14 screenshot dan catatan pengecekan lanjutan.
 
@@ -31,4 +31,7 @@ Hasil terbaru belum mencakup pengujian manual end-to-end dengan MySQL.
 - [6 Desember 2026 – perbaikan dan retest](2026-12-06/report.md): 64 PASS, 0 FAIL pada pemeriksaan lokal; disiapkan 2 Desember.
 
 ## Validasi akhir – 4 Desember 2026
-[Laporan sementara](2026-12-04-validation/report.md): retest 88/88 lokal lulus; database dan integrasi asli BLOCKED. Manual dan approval masih pending.
+[Laporan sementara](2026-12-04-validation/report.md): retest 88/88 lokal lulus; database dan integrasi CI lulus setelah perbaikan koneksi. Manual dan approval masih pending.
+
+## CI #6 – 4 Desember 2026
+[Workflow](https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47368928072) · [Laporan dan bukti](2026-12-04-ci/report.md): 12 DB PASS dan 11 integrasi PASS, 0 FAIL.

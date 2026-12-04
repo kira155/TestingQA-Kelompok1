@@ -1,7 +1,7 @@
 # Test Completion Report – Finalisasi & Validasi
 
 **Cleaning Service System | Kelompok 1 | UNPAM**  
-Tanggal pengujian: 4 Desember 2026. Basis: ZIP `TestingQA-Kelompok1-main (7)` ditambah patch README/merge 4 Desember. Status: **laporan akhir sementara, PENDING integrasi dan persetujuan**.
+Tanggal pengujian: 4 Desember 2026. Basis: ZIP `TestingQA-Kelompok1-main (7)` ditambah patch README/merge 4 Desember. Status: **laporan akhir sementara, CI lulus, PENDING manual dan persetujuan**.
 
 ## 1. Tujuan dan scope
 
@@ -21,22 +21,23 @@ Memverifikasi ulang fungsi aplikasi pengelolaan stok, hak akses, permintaan, pen
 | Login/registrasi HTTP | 9 | 0 | Dummy DB |
 | **Total retest lokal** | **88** | **0** | Bukan 88 KDT unik |
 | PHP lint | 32 | 0 | 30 file cleaning + 2 runner database |
-| Database asli | 0 | 0 | 12 assertion BLOCKED (mysqli tidak tersedia) |
-| Integrasi HTTP asli | 0 | 0 | 11 pemeriksaan belum dieksekusi (BLOCKED) |
+| Database MariaDB CI | 12 | 0 | Workflow #6 |
+| Integrasi HTTP CI | 11 | 0 | Workflow #6; 4 assertion E2E |
 
-Bukti: [local retest](local-retest.txt), [browser](browser-console.txt), [HTTP](http-console.txt), [lint](php-lint.txt), [DB](database-console.txt), [integrasi](integration-blocked.txt), [integritas](integrity.txt). 88 pemeriksaan ini merupakan pengulangan suite sebelumnya, bukan tambahan 88 kasus.
+Bukti: [local retest](local-retest.txt), [browser](browser-console.txt), [HTTP](http-console.txt), [lint](php-lint.txt), [DB CI](../2026-12-04-ci/database-console.txt), [integrasi CI](../2026-12-04-ci/integration-console.txt), [integritas](integrity.txt). 88 pemeriksaan ini merupakan pengulangan suite sebelumnya, bukan tambahan 88 kasus.
 
 ## 3. Database dan integrasi
 
-Schema dan runner DB diperiksa; penambahan runner HTTP memeriksa login dua staff, akses admin, persistensi permintaan, penerimaan 3+2, penolakan kelebihan, stok keluar, dua upaya keluar paralel, laporan bulanan dan ekspor, logout. Runner memakai DB `cleaning_qa_test` kosong dan dua server PHP loopback. 11 pemeriksaan adalah rancangan runner; belum terverifikasi runtime. Dua request paralel tidak membuktikan semua kemungkinan race condition. Ekspor HTML `.xls` diperiksa sebagai HTML dan attachment, bukan file workbook Excel native. Instalasi MariaDB tidak berhasil karena DNS/jaringan dibatasi; ekstensi mysqli tidak tersedia. Workflow CI disiapkan namun belum dijalankan di GitHub. [Panduan](../../testing/mysql/README.md).
+Workflow [#6](https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47368928072) menghasilkan 12/12 assertion database dan 11/11 pemeriksaan integrasi HTTP lulus. Bukti asli tersimpan pada [laporan CI](../2026-12-04-ci/report.md). Kegagalan lingkungan lokal (mysqli tidak tersedia) dipertahankan sebagai riwayat, bukan status terbaru. Runner memeriksa login Staff, HTTP 403, persistensi permintaan, penerimaan parsial, penolakan kelebihan, stok keluar, dua request paralel, laporan dan logout. Dua request paralel tidak membuktikan semua kemungkinan race condition. Ekspor HTML `.xls` diperiksa sebagai HTML dan attachment, bukan file workbook Excel native.
+
 
 ## 4. Manual KDT
 
-Status lembar asli: 7 PARTIAL, 49 NOT RUN, 0 PASS/FAIL manual lengkap. Seluruh 56 kasus dan 308 langkah tercantum pada preview prosedur dan lembar kerja. Pencatat interaktif menyimpan hasil operator dan bukti; tidak mengeksekusi klik atau menyatakan PASS otomatis. 46 kasus memiliki pemetaan bukti lokal historis. Pengujian branch coverage belum diukur. [Panduan manual](../../docs/manual-kdt-runbook.md).
+Status lembar asli: 7 PARTIAL, 49 NOT RUN, 0 PASS/FAIL manual lengkap. Seluruh 56 kasus dan 308 langkah tercantum pada preview prosedur dan lembar kerja. Pencatat interaktif menyimpan hasil operator dan bukti; tidak mengeksekusi klik atau menyatakan PASS otomatis. 46 kasus memiliki pemetaan bukti lokal historis; 15 kasus memiliki [bukti CI terkait](../2026-12-04-ci/kdt-ci-traceability.csv). Ini tidak mengubah status manual. Pengujian branch coverage belum diukur. [Panduan manual](../../docs/manual-kdt-runbook.md).
 
 ## 5. Defect, penyimpangan dan risiko
 
-13 laporan SRC tersedia. SRC-009–013 telah mendapat patch dan retest lokal; SRC-001–008 masih perlu validasi integrasi. Tidak ada penutupan resmi baru. Review sumber menemukan potensi validasi ID barang pada permintaan (harga fallback 0 dan schema tanpa FK permintaan); perlu skenario runtime tambahan sebelum disimpulkan. Risiko residual: integritas transaksi DB, konkurensi, role aktual, file laporan, deployment hosting dan bukti manual. Tidak dilakukan transaksi pada produksi.
+13 laporan SRC tersedia. SRC-009–013 telah mendapat patch dan retest lokal; SRC-004 dan SRC-005 mendapat bukti CI pada query REQ dan trigger schema; cakupan retest aplikasi penuh dan migrasi produksi belum diverifikasi. [Review defect](../2026-12-04-ci/defect-ci-review.md). Tidak ada penutupan resmi baru. Review sumber menemukan potensi validasi ID barang pada permintaan (harga fallback 0 dan schema tanpa FK permintaan); perlu skenario runtime tambahan sebelum disimpulkan. Risiko residual: integritas transaksi DB, konkurensi, role aktual, file laporan, deployment hosting dan bukti manual. Tidak dilakukan transaksi pada produksi.
 
 ## 6. QA professional validation
 
@@ -44,4 +45,4 @@ Paket review internal dan pertanyaan wawancara tersedia. Belum ada jawaban, nama
 
 ## 7. Kesimpulan dan approval
 
-Pengujian lokal ulang lulus pada scope terbatas. Rekomendasi: lanjutkan staging, jalankan workflow database, selesaikan KDT manual dan review defect. Tidak cukup bukti untuk menyatakan aplikasi siap release produksi atau seluruh tugas selesai. Laporan disusun dan siap direview; [lembar approval](../../docs/final-approval.md) menunggu persetujuan asli anggota dan reviewer. Tidak mengklaim kontribusi anggota yang belum dikonfirmasi.
+Pengujian lokal dan CI database/integrasi lulus pada scope yang diuji. Rekomendasi: selesaikan KDT manual pada staging, review defect dan persetujuan. Tidak cukup bukti untuk menyatakan aplikasi siap release produksi atau seluruh tugas selesai. Laporan disusun dan siap direview; [lembar approval](../../docs/final-approval.md) menunggu persetujuan asli anggota dan reviewer. Tidak mengklaim kontribusi anggota yang belum dikonfirmasi.

@@ -3,7 +3,7 @@
 **Kelompok 1 | Testing & Quality Assurance | Teknik Informatika – Universitas Pamulang**
 
 > **Status proyek: Tahap finalisasi dan validasi akhir**  
-> Update 4 Desember 2026 — dokumentasi, pengujian lokal dan perbaikan source sudah tersedia. Pekerjaan berikutnya difokuskan pada pengujian integrasi, validasi QA dan penyelesaian laporan.
+> Update 4 Desember 2026 — dokumentasi, pengujian lokal dan perbaikan source sudah tersedia. Database dan integrasi sudah lulus CI. Fokus terakhir: KDT manual, review QA dan persetujuan laporan.
 
 ## Anggota kelompok
 
@@ -22,9 +22,9 @@ Cleaning Service System merupakan aplikasi pengelolaan stok barang cleaning, mul
 
 ## Ringkasan progres
 
-| 56 test case KDT | 88/88 pemeriksaan lokal | 30/30 PHP lint | 13 laporan SRC |
+| 56 test case KDT | 88/88 pemeriksaan lokal | 23/23 DB & integrasi CI | 13 laporan SRC |
 | :---: | :---: | :---: | :---: |
-| Skenario tersedia | PASS pada laporan 4 Des | Lulus sintaks | Terdokumentasi |
+| Skenario tersedia | PASS pada laporan 4 Des | PASS pada workflow #6 | Terdokumentasi |
 
 ### Checklist pekerjaan
 
@@ -36,11 +36,12 @@ Cleaning Service System merupakan aplikasi pengelolaan stok barang cleaning, mul
 - [x] Perbaikan SRC-009 sampai SRC-013 serta retest lokal.
 - [x] Penyusunan bukti, laporan lokal dan runner pengujian database.
 - [x] Perapian repository dan penyelesaian sisa merge conflict.
-- [ ] Verifikasi GitHub Actions dan pengujian MySQL/MariaDB.
-- [ ] Eksekusi ulang KDT manual, E2E, retest integrasi bug dan pengukuran branch coverage.
+- [x] Verifikasi GitHub Actions dan pengujian MariaDB: 12 DB + 11 integrasi PASS.
+- [ ] Eksekusi ulang KDT manual termasuk E2E browser, retest defect tersisa dan pengukuran branch coverage.
 - [ ] Wawancara, validasi hasil oleh QA profesional dan persetujuan anggota.
 - [x] Penyusunan laporan akhir sementara dan lembar approval.
-- [ ] Review laporan setelah bukti integrasi dan persetujuan asli diterima.
+- [x] Memasukkan bukti integrasi ke laporan akhir sementara.
+- [ ] Review dan persetujuan asli laporan akhir.
 
 Checklist ini menunjukkan progres pekerjaan, bukan persentase kelulusan aplikasi.
 
@@ -50,14 +51,26 @@ Retest penuh: **88 PASS, 0 FAIL**; 32 file PHP lulus lint (30 aplikasi/driver + 
 
 | Tahap | Persiapan | Eksekusi / persetujuan |
 |---|---|---|
-| Database & Integration | 12 DB assertion + 11 pemeriksaan HTTP, CI dan panduan | BLOCKED lokal; menunggu Actions/XAMPP |
+| Database & Integration | 12 DB assertion + 11 pemeriksaan HTTP, CI dan panduan | **PASS 23/23 (CI #6)** |
 | Manual KDT | 56 kasus, 308 langkah; pencatat dan lembar kerja siap | 7 PARTIAL, 49 NOT RUN historis |
 | QA Professional Validation | Paket review internal, pertanyaan dan form siap | Belum ada validasi eksternal |
-| Final Report & Approval | Laporan sementara dan lembar approval siap | PENDING hasil integrasi dan persetujuan |
+| Final Report & Approval | Laporan sementara dan lembar approval siap | Bukti CI dilampirkan; persetujuan PENDING |
 
 - [Panduan database dan integrasi](testing/mysql/README.md)
 - [Panduan manual KDT](docs/manual-kdt-runbook.md) · [Lembar 308 langkah](test-cases/manual-kdt-step-worksheet.csv)
 - [Paket review QA](interview/qa-review-package.md) · [Approval](docs/final-approval.md)
+
+## Database & Integration Testing — PASS
+
+[Workflow #6](https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47368928072) · [Laporan CI](results/2026-12-04-ci/report.md) · [Evidence](results/2026-12-04-ci/)
+
+| Suite | PASS | FAIL |
+|---|---:|---:|
+| Database MariaDB | 12 | 0 |
+| Integration HTTP | 11 | 0 |
+| **Total CI** | **23** | **0** |
+
+Empat assertion E2E otomatis lulus. Status manual tetap 7 PARTIAL dan 49 NOT RUN. 88 pemeriksaan lokal dan 23 assertion CI dilaporkan terpisah karena cakupannya dapat tumpang tindih.
 
 ## Hasil pengujian terbaru
 
@@ -77,7 +90,7 @@ Retest penuh: **88 PASS, 0 FAIL**; 32 file PHP lulus lint (30 aplikasi/driver + 
 
 Setelah merge, enam script pengujian dijalankan kembali: **68 PASS, 0 FAIL**. Hasil ini merupakan pengujian ulang subset dari 88 pemeriksaan sebelumnya, bukan penambahan jumlah test case. [Bukti retest setelah merge](results/2026-12-04-final/post-merge-retest.txt).
 
-Pengujian tersebut menggunakan review statis, PHP lokal, HTTP dengan sesi dummy, mock database/SQLite dan Chromium offline. Hasil integrasi MySQL dan website hosting versi terbaru belum diverifikasi.
+Pengujian tersebut menggunakan review statis, PHP lokal, HTTP dengan sesi dummy, mock database/SQLite dan Chromium offline. Pengujian MariaDB dan HTTP integrasi pada CI lulus 23/23; hosting versi terbaru belum diverifikasi.
 
 ### Status keyword-driven testing
 
@@ -89,18 +102,18 @@ Pengujian tersebut menggunakan review statis, PHP lokal, HTTP dengan sesi dummy,
 | NOT RUN | 49 |
 | **Total** | **56** |
 
-Sebanyak 46 dari 56 test case sudah memiliki kaitan dengan bukti lokal tambahan; 10 belum memiliki bukti tambahan yang sesuai. Status manual tetap dipisahkan dari hasil otomatis. Pada pemetaan integrasi, 46 berstatus BLOCKED dan 10 NOT RUN. Bukti khusus TC-002 sudah tersedia berupa screenshot offline, bukan screenshot hosting.
+Sebanyak 46 dari 56 test case sudah memiliki kaitan dengan bukti lokal tambahan; 10 belum memiliki bukti tambahan yang sesuai. Status manual tetap dipisahkan dari hasil otomatis. Pemetaan historis lokal tetap disimpan. [Pemetaan CI terbaru](results/2026-12-04-ci/kdt-ci-traceability.csv) menautkan 15 dari 56 kasus ke assertion CI terkait; ini bukan 15 kelulusan manual. Bukti khusus TC-002 sudah tersedia berupa screenshot offline, bukan screenshot hosting.
 
 ### Status perbaikan bug
 
 | ID | Bagian | Status |
 |---|---|---|
 | SRC-001–004, 006–008 | Akses transaksi, stok, permintaan, histori dan CSRF | Patch tersedia; perlu retest integrasi |
-| SRC-005 | Trigger update transaksi | Migrasi tersedia; belum diverifikasi penerapannya |
+| SRC-005 | Trigger update transaksi | Trigger schema CI PASS; penerapan migrasi produksi belum diverifikasi |
 | SRC-009–011 | Session timeout, ID pengguna dan filter stok | Retest lokal PASS |
 | SRC-012–013 | Akses ekspor dan konsistensi guard session | Retest lokal PASS |
 
-Bug belum dinyatakan CLOSED sebelum hasil integrasi dikonfirmasi. Catatan D-01–D-09 tetap tersedia sebagai riwayat temuan.
+[Review defect setelah CI](results/2026-12-04-ci/defect-ci-review.md) mencatat bukti baru tanpa menutup defect otomatis. Catatan D-01–D-09 tetap tersedia sebagai riwayat temuan.
 
 ## Riwayat pengerjaan
 
@@ -147,7 +160,7 @@ Acuan yang tersedia adalah preview 14 halaman sampai klausul 5.2.1. Klausul 6–
 
 | Prioritas | Pekerjaan tersisa | Bukti yang diperlukan |
 |---|---|---|
-| 1 | Jalankan CI dan MySQL pada database uji | Log 12 assertion database; hasil job component/database |
+| 1 | Database & integrasi CI — selesai | [23 PASS, 0 FAIL](results/2026-12-04-ci/report.md) |
 | 2 | Uji KDT manual dan E2E pada staging | Actual result, status, tester, tanggal dan screenshot; retest bug |
 | 3 | Review White Box dan branch coverage | Hasil pengukuran coverage; validasi cabang kritis |
 | 4 | Wawancara dan validasi QA | Jawaban narasumber asli dan tindak lanjut |
@@ -164,4 +177,4 @@ python cleaning/tests/test_action_flows.py
 
 Pengujian database: ikuti [panduan MySQL](testing/mysql/README.md) atau buka GitHub Actions → **QA runtime checks** ([workflow](.github/workflows/qa-runtime.yml)). Gunakan database uji terisolasi, bukan database produksi. Jangan deploy fixture atau script pengujian ke hosting.
 
-**Kesimpulan sementara:** pengujian lokal menunjukkan hasil yang baik dan repository siap memasuki validasi integrasi. Keputusan release dan laporan final masih menunggu bukti pengujian langsung serta review kelompok.
+**Kesimpulan sementara:** pengujian lokal dan CI database/integrasi lulus pada scope yang dijalankan. Keputusan release dan laporan final masih menunggu KDT manual, verifikasi risiko, review QA dan persetujuan kelompok.

@@ -17,7 +17,7 @@ Cleaning Service System — Kelompok 1, Testing & Quality Assurance, Universitas
 - [x] Test plan, test case, keyword dan traceability tersedia.
 - [x] Retest lokal 88 pemeriksaan lulus dan PHP lint lulus.
 - [x] Laporan akhir sementara disusun dengan batasan yang jelas.
-- [ ] Lampirkan hasil database dan integration testing asli.
+- [x] Lampirkan [hasil database dan integration testing asli](../results/2026-12-04-ci/report.md): 23/23 PASS.
 - [ ] Selesaikan 56 manual KDT atau dokumentasikan deviasi yang disetujui.
 - [ ] Verifikasi status defect, coverage, dan risiko tersisa.
 - [ ] Catat review QA profesional dan jawaban wawancara sebenarnya.
