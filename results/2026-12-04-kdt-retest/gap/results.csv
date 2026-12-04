@@ -1,0 +1,9 @@
+ID,Expected,Actual,Status,Evidence,Scope
+TC-008,"Ringkasan, menu, dan tabel transaksi tersedia","{'Ringkasan Sistem': True, 'Total Barang': True, '10 Transaksi Terakhir': True, 'Stok Barang': True, 'table': True}",PASS,evidence/TC-008.png,DOM fixture; dashboard tanpa data stok kritis
+TC-013,Href menu dan judul halaman sesuai,"[['/cleaning/pages/permintaan.php', 'Permintaan Barang'], ['/cleaning/pages/transaksi_masuk.php', 'Barang Masuk'], ['/cleaning/pages/transaksi_keluar.php', 'Barang Keluar']]",PASS,evidence/TC-013.png,Href dan render target; bukan navigasi HTTP live
+TC-018,Catatan kosong dan terisi valid,"[True, True]",PASS,evidence/TC-018.png,"Validitas browser, tanpa submit"
+TC-025,Catatan kosong dan terisi valid,"[True, True]",PASS,evidence/TC-025.png,"Validitas browser, tanpa submit"
+TC-029,"max berubah 35, 2, lalu kosong","['35', '2', None]",PASS,evidence/TC-029.png,Stok fixture sesuai data historis
+TC-030,"Valid, tidak valid, valid setelah perubahan barang","[True, False, True]",PASS,evidence/TC-030.png,JS asli; stok fixture 35 dan 2
+REG-003,Footer tidak melebihi lebar viewport,"[{'width': 375, 'left': 8, 'right': 367, 'overflow': False}, {'width': 768, 'left': 248, 'right': 760, 'overflow': False}]",PASS,evidence/REG-003.png,"Geometri CSS offline; aset CDN tidak dimuat, keterbacaan visual belum dinilai manusia"
+FU-008,Judul tidak overflow dan berada di viewport,"[{'width': 1840, 'text': 'Cleaning Service System', 'left': 752.453125, 'right': 1087.53125, 'overflow': False}, {'width': 375, 'text': 'Cleaning Service System', 'left': 19.953125, 'right': 355.03125, 'overflow': False}]",PASS,evidence/FU-008.png,Geometri offline; tidak menilai tumpang tindih visual secara menyeluruh

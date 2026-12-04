@@ -1,0 +1,57 @@
+﻿ID,Skenario,Status manual (tetap),Bukti lokal sebelumnya,Bukti CI #6,Pemeriksaan tambahan,Status pemetaan,Batasan
+TC-001,Inspeksi halaman login,NOT RUN,browser-results.csv: TC-001,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-002,Inspeksi struktur form login,NOT RUN,browser-results.csv: TC-002,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-003,Login dengan seluruh field kosong,NOT RUN,browser-results.csv: TC-003; http-results.csv: H01,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-004,Login tanpa username,NOT RUN,browser-results.csv: TC-004,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-005,Login tanpa password,NOT RUN,browser-results.csv: TC-005; http-results.csv: H02,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-006,Login menggunakan kredensial salah,NOT RUN,http-results.csv: H03–H04,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-007,Login menggunakan kredensial benar,NOT RUN,http-results.csv: H05,INT-01,,BUKTI TERKAIT,Login Staff dan redirect dashboard; langkah manual belum lengkap.
+TC-008,Inspeksi dashboard dan menu,NOT RUN,,,gap/results.csv: TC-008 PASS,BUKTI TERKAIT,DOM fixture; dashboard tanpa data stok kritis; prosedur manual tetap belum lengkap.
+TC-009,Menampilkan halaman stok barang,NOT RUN,test_stock_filter.txt: ST-R01,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-010,Filter kategori stok barang,PARTIAL,test_stock_filter.txt: ST-R02–03,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-011,Pencarian nama barang,NOT RUN,test_stock_filter.txt: ST-R04–06,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-012,Reset filter stok,NOT RUN,test_stock_filter.txt: ST-R13,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-013,Navigasi menu transaksi,NOT RUN,,,gap/results.csv: TC-013 PASS,BUKTI TERKAIT,Href dan render target; bukan navigasi HTTP live; prosedur manual tetap belum lengkap.
+TC-014,Inspeksi form permintaan barang,NOT RUN,browser-results.csv: TC-014,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-015,Validasi jumlah permintaan barang,NOT RUN,browser-results.csv: TC-014-qty; test_action_flows.txt: test_3_01–02,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-016,Validasi pilihan barang pada permintaan,NOT RUN,test_action_flows.txt: test_3_03,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-017,Validasi tanggal permintaan,NOT RUN,browser-results.csv: TC-014-date,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-018,Validasi catatan permintaan,NOT RUN,,,gap/results.csv: TC-018 PASS,BUKTI TERKAIT,"Validitas browser, tanpa submit; prosedur manual tetap belum lengkap."
+TC-019,Inspeksi halaman barang masuk,NOT RUN,test_action_flows.txt: test_4_01–07,INT-04; INT-05; E2E-001,,BUKTI TERKAIT,Alur penerimaan dan persistensi; inspeksi halaman manual masih diperlukan.
+TC-020,Inspeksi halaman barang keluar,NOT RUN,test_action_flows.txt: test_5_01–07,E2E-002; INT-06,,BUKTI TERKAIT,Alur keluar dan penolakan kelebihan; inspeksi halaman belum lengkap.
+TC-021,Inspeksi form barang keluar,NOT RUN,browser-results.csv: TC-021,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-022,Validasi jumlah barang keluar,NOT RUN,browser-results.csv: TC-021-qty; test_action_flows.txt: test_5_04,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-023,Validasi pilihan barang keluar,NOT RUN,test_action_flows.txt: test_4_03,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-024,Validasi tanggal barang keluar,NOT RUN,browser-results.csv: TC-021-date,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+TC-025,Validasi keterangan barang keluar,NOT RUN,,,gap/results.csv: TC-025 PASS,BUKTI TERKAIT,"Validitas browser, tanpa submit; prosedur manual tetap belum lengkap."
+TC-026,Inspeksi batas maksimum stok barang keluar,NOT RUN,test_action_flows.txt: test_5_02–03,INT-06,,BUKTI TERKAIT,Batas stok backend; atribut max UI belum diuji.
+TC-027,Validasi batas maksimum stok Baygon / HIT,NOT RUN,test_action_flows.txt: test_5_02–03,INT-06,,BUKTI TERKAIT,Batas backend barang dummy; bukan Baygon/HIT.
+TC-028,Validasi batas stok Chinoff 50 EC,NOT RUN,test_action_flows.txt: test_5_02–03,INT-06,,BUKTI TERKAIT,Batas backend barang dummy; bukan Chinoff.
+TC-029,Validasi perubahan pilihan barang,NOT RUN,,,gap/results.csv: TC-029 PASS,BUKTI TERKAIT,Stok fixture sesuai data historis; prosedur manual tetap belum lengkap.
+TC-030,Validasi jumlah setelah mengganti barang,NOT RUN,,,gap/results.csv: TC-030 PASS,BUKTI TERKAIT,JS asli; stok fixture 35 dan 2; prosedur manual tetap belum lengkap.
+REG-001,Footer dashboard,NOT RUN,test_source_regressions.txt,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+REG-002,Footer halaman login,PARTIAL,test_source_regressions.txt; browser-results.csv: TC-001,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+REG-003,Responsive,NOT RUN,,,gap/results.csv: REG-003 PASS,BUKTI TERKAIT,"Geometri CSS offline; aset CDN tidak dimuat, keterbacaan visual belum dinilai manusia; prosedur manual tetap belum lengkap."
+REG-004,Menu seluler,NOT RUN,test_source_regressions.txt,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+REG-005,Registrasi Staff,NOT RUN,http-results.csv: H09,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+REG-006,Tolak role Admin dari registrasi,NOT RUN,http-results.csv: H09,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+REG-007,Akses setup admin via HTTP,NOT RUN,test_source_regressions.txt,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+REG-008,Setup admin CLI,NOT RUN,,,,BELUM ADA PEMETAAN,Belum ada bukti CI terkait; jalankan prosedur manual.
+REG-009,Redirect registrasi,NOT RUN,http-results.csv: H07,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+REG-010,Regression utama,NOT RUN,test_auth_session.txt; test_stock_filter.txt; test_action_flows.txt,INT-01–06; E2E-001–004; FU-004,,BUKTI TERKAIT,"Regresi alur inti HTTP, bukan seluruh TC-001–030."
+FU-001,Transaksi tanpa login,NOT RUN,test_defect_patches.txt,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+FU-002,Staff membuka Kelola User,NOT RUN,http-results.csv: H06,INT-02,,BUKTI TERKAIT,HTTP 403 pada Staff dengan database nyata.
+FU-003,Tambah barang dan stok negatif,NOT RUN,test_defect_patches.txt,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+FU-004,Transaksi keluar bersamaan,NOT RUN,test_defect_patches.txt; test_action_flows.txt: test_5_03,FU-004,,BUKTI TERKAIT,"Dua HTTP paralel; satu qty 4 tersimpan, stok 1."
+FU-005,Pencocokan ID permintaan,NOT RUN,test_defect_patches.txt; test_action_flows.txt: test_4_04–06,DB-09,,BUKTI TERKAIT,Query uji REQ-1 vs REQ-12 lulus; halaman dan action untuk dua REQ belum diuji bersama.
+FU-006,Stok antarhalaman,NOT RUN,test_stock_filter.txt: ST-R11,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+FU-007,Stok negatif di Kelola Barang,NOT RUN,test_action_flows.txt: test_5_03,INT-06; FU-004,,BUKTI TERKAIT,Stok negatif dicegah pada skenario transaksi dummy; Kelola Barang belum diuji.
+FU-008,Keterbacaan judul login,PARTIAL,,,gap/results.csv: FU-008 PASS,BUKTI TERKAIT,Geometri offline; tidak menilai tumpang tindih visual secara menyeluruh; prosedur manual tetap belum lengkap.
+FU-009,Jumlah permintaan pending,NOT RUN,,,,BELUM ADA PEMETAAN,Belum ada bukti CI terkait; jalankan prosedur manual.
+E2E-001,Permintaan sampai barang masuk,NOT RUN,test_action_flows.txt: test_4_04–06,INT-03; INT-04; E2E-001,,BUKTI TERKAIT,"Request 5, masuk 3+2, stok 15; assertion otomatis lulus."
+E2E-002,Barang keluar tersimpan,NOT RUN,test_action_flows.txt: test_5_01,E2E-002,,BUKTI TERKAIT,"Keluar 3, stok 7, histori qty 3; assertion otomatis lulus."
+E2E-003,Laporan bulanan dan ekspor,NOT RUN,test_private_routes.txt,E2E-003,,BUKTI TERKAIT,Isi halaman dan ekspor HTML .xls sama; admin dan buka Excel manual belum dibuktikan.
+E2E-004,Logout dan akses ulang,PARTIAL,http-results.csv: H08; test_auth_session.txt: test_08,E2E-004,,BUKTI TERKAIT,Logout dan redirect 302 ke login; assertion otomatis lulus.
+ST-001,Filter status stok Menipis,PARTIAL,test_stock_filter.txt: ST-R08,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+ST-002,Filter status stok Cukup,PARTIAL,test_stock_filter.txt: ST-R09,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
+ST-003,Filter status stok Habis,PARTIAL,test_stock_filter.txt: ST-R07,,,BUKTI TERKAIT,Belum ada bukti CI terkait; jalankan prosedur manual.
