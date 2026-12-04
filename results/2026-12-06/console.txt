@@ -1,0 +1,134 @@
+Paket commit 6 Desember 2026; eksekusi persiapan 2 Desember 2026 WIB.
+$ python cleaning/tests/test_auth_session.py
+test_01_guest_login_guard (__main__.AuthSessionTests.test_01_guest_login_guard) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_02_guest_admin_guard (__main__.AuthSessionTests.test_02_guest_admin_guard) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_03_staff_login_guard (__main__.AuthSessionTests.test_03_staff_login_guard) ...   HTTP 200; Location: -
+ok
+test_04_staff_admin_guard (__main__.AuthSessionTests.test_04_staff_admin_guard) ...   HTTP 403; Location: -
+ok
+test_05_admin_guard (__main__.AuthSessionTests.test_05_admin_guard) ...   HTTP 200; Location: -
+ok
+test_06_logged_in_login_redirect (__main__.AuthSessionTests.test_06_logged_in_login_redirect) ...   HTTP 302; Location: /cleaning/pages/dashboard.php
+ok
+test_07_logged_in_register_redirect (__main__.AuthSessionTests.test_07_logged_in_register_redirect) ...   HTTP 302; Location: /cleaning/pages/dashboard.php
+ok
+test_08_logout_and_reuse_cookie (__main__.AuthSessionTests.test_08_logout_and_reuse_cookie) ...   HTTP 200; Location: -
+  HTTP 302; Location: /cleaning/auth/login.php?logout=success
+  HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_09_alternate_guard_expired (__main__.AuthSessionTests.test_09_alternate_guard_expired) ...   HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+ok
+test_10_main_guard_expired (__main__.AuthSessionTests.test_10_main_guard_expired) ...   HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+ok
+test_11_main_guard_zero_id (__main__.AuthSessionTests.test_11_main_guard_zero_id) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_12_main_guard_negative_id (__main__.AuthSessionTests.test_12_main_guard_negative_id) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.308s
+
+OK
+Exit code: 0
+$ python cleaning/tests/test_stock_filter.py
+Pengujian komponen stok | PHP CLI + SQLite fixture (bukan MySQL)
+ST-R01 PASS | Semua barang | baris=['Kain Pel', 'Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan', 'Sapu', 'Sikat']; jumlah=6
+ST-R02 PASS | Kategori Chemical | baris=['Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan']; jumlah=3
+ST-R03 PASS | Kategori Peralatan | baris=['Kain Pel', 'Sapu', 'Sikat']; jumlah=3
+ST-R04 PASS | Cari nama Sabun | baris=['Sabun Lantai', 'Sabun Tangan']; jumlah=2
+ST-R05 PASS | Pencarian tidak ditemukan | baris=0; pesan kosong desktop+mobile=2
+ST-R06 PASS | Spasi pencarian | baris=['Sabun Lantai', 'Sabun Tangan']; jumlah=2
+ST-R07 PASS | Status Habis | baris=['Pembersih & Kaca', 'Sikat']; jumlah=2
+ST-R08 PASS | Status Menipis | baris=['Kain Pel', 'Sabun Lantai', 'Sabun Tangan']; jumlah=3
+ST-R09 PASS | Status Cukup | baris=['Sapu']; jumlah=1
+ST-R10 PASS | Kombinasi kategori, nama dan status | baris=['Sabun Lantai', 'Sabun Tangan']; jumlah=2
+ST-R11 PASS | Hitung stok dari riwayat | awal/masuk/keluar/akhir=['5', '+5', '-6', '4'] (cache dummy=99)
+ST-R12 PASS | Batas status 0,1,4,5 | {'Sikat': ('0', 'Habis'), 'Sabun Lantai': ('1', 'Menipis'), 'Kain Pel': ('4', 'Menipis'), 'Sapu': ('5', 'Cukup')}
+ST-R13 PASS | Reset melalui URL | hasil sebelum=2, setelah URL reset=6
+ST-R14 PASS | Data kartu mobile vs tabel | nama kartu=['Kain Pel', 'Sabun Lantai', 'Sabun Tangan']
+ST-R15 PASS | Nama berkarakter ampersand | baris=['Pembersih & Kaca']; HTML escaped=True
+ST-R16 PASS | Parameter nama berbentuk array | exit=0; tidak ada TypeError
+ST-R17 PASS | Parameter kategori berbentuk array | baris=['Kain Pel', 'Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan', 'Sapu', 'Sikat']; jumlah=6
+ST-R18 PASS | Parameter status berbentuk array | baris=['Kain Pel', 'Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan', 'Sapu', 'Sikat']; jumlah=6
+TOTAL 18 | PASS 18 | FAIL 0
+Exit code: 0
+$ python cleaning/tests/test_action_flows.py
+test_3_01_create (__main__.Flows.test_3_01_create) ... ok
+test_3_02_zero_qty (__main__.Flows.test_3_02_zero_qty) ... ok
+test_3_03_missing_item (__main__.Flows.test_3_03_missing_item) ... ok
+test_3_04_delete_unused (__main__.Flows.test_3_04_delete_unused) ... ok
+test_3_05_delete_received (__main__.Flows.test_3_05_delete_received) ... ok
+test_3_06_invalid_csrf (__main__.Flows.test_3_06_invalid_csrf) ... ok
+test_3_07_unknown_action (__main__.Flows.test_3_07_unknown_action) ... ok
+test_3_08_get_denied (__main__.Flows.test_3_08_get_denied) ... ok
+test_4_01_incoming (__main__.Flows.test_4_01_incoming) ... ok
+test_4_02_zero (__main__.Flows.test_4_02_zero) ... ok
+test_4_03_missing_item (__main__.Flows.test_4_03_missing_item) ... ok
+test_4_04_partial_receipt (__main__.Flows.test_4_04_partial_receipt) ... ok
+test_4_05_over_receipt (__main__.Flows.test_4_05_over_receipt) ... ok
+test_4_06_exact_remainder (__main__.Flows.test_4_06_exact_remainder) ... ok
+test_4_07_failed_insert (__main__.Flows.test_4_07_failed_insert) ... ok
+test_5_01_outgoing (__main__.Flows.test_5_01_outgoing) ... ok
+test_5_02_exact_stock (__main__.Flows.test_5_02_exact_stock) ... ok
+test_5_03_over_stock (__main__.Flows.test_5_03_over_stock) ... ok
+test_5_04_negative (__main__.Flows.test_5_04_negative) ... ok
+test_5_05_invalid_type (__main__.Flows.test_5_05_invalid_type) ... ok
+test_5_06_staff_delete (__main__.Flows.test_5_06_staff_delete) ... ok
+test_5_07_failed_insert (__main__.Flows.test_5_07_failed_insert) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.210s
+
+OK
+Exit code: 0
+$ python cleaning/tests/test_source_regressions.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+Exit code: 0
+$ python cleaning/tests/test_defect_patches.py
+test_d01_transaksi_wajib_login_sebelum_insert (__main__.DefectPatchChecks.test_d01_transaksi_wajib_login_sebelum_insert) ... ok
+test_d02_staff_ditolak_403_sebelum_output_html (__main__.DefectPatchChecks.test_d02_staff_ditolak_403_sebelum_output_html) ... ok
+test_d03_binding_dan_validasi_tambah_barang (__main__.DefectPatchChecks.test_d03_binding_dan_validasi_tambah_barang) ... ok
+test_d04_transaksi_atomik_dengan_lock (__main__.DefectPatchChecks.test_d04_transaksi_atomik_dengan_lock) ... ok
+test_d05_pencocokan_permintaan_tidak_substring (__main__.DefectPatchChecks.test_d05_pencocokan_permintaan_tidak_substring) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+Exit code: 0
+No syntax errors detected in cleaning/includes/_form_barang.php
+No syntax errors detected in cleaning/includes/csrf.php
+No syntax errors detected in cleaning/includes/sidebar.php
+No syntax errors detected in cleaning/includes/header.php
+No syntax errors detected in cleaning/includes/footer.php
+No syntax errors detected in cleaning/includes/auth.php
+No syntax errors detected in cleaning/pages/laporan.php
+No syntax errors detected in cleaning/pages/dashboard.php
+No syntax errors detected in cleaning/pages/stok.php
+No syntax errors detected in cleaning/pages/export_laporan.php
+No syntax errors detected in cleaning/pages/permintaan.php
+No syntax errors detected in cleaning/pages/transaksi_masuk.php
+No syntax errors detected in cleaning/pages/transaksi_keluar.php
+No syntax errors detected in cleaning/pages/users.php
+No syntax errors detected in cleaning/pages/barang.php
+No syntax errors detected in cleaning/pages/laporan_bulanan.php
+No syntax errors detected in cleaning/tests/action_test_driver.php
+No syntax errors detected in cleaning/tests/stock_test_driver.php
+No syntax errors detected in cleaning/auth/login.php
+No syntax errors detected in cleaning/auth/register.php
+No syntax errors detected in cleaning/auth/logout.php
+No syntax errors detected in cleaning/scripts/create_admin.php
+No syntax errors detected in cleaning/actions/permintaan_action.php
+No syntax errors detected in cleaning/actions/admin_action.php
+No syntax errors detected in cleaning/actions/barang_action.php
+No syntax errors detected in cleaning/actions/user_action.php
+No syntax errors detected in cleaning/actions/transaksi_action.php
+No syntax errors detected in cleaning/index.php
+No syntax errors detected in cleaning/middleware/auth.php
+No syntax errors detected in cleaning/config/db.php

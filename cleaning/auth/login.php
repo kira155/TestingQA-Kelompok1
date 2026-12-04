@@ -3,7 +3,7 @@
 session_start();
 
 // Cek apakah user sudah login
-if (isset($_SESSION['id_user']) && !isset($_GET['logout'])) {
+if (filter_var($_SESSION['id_user'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) !== false && (!isset($_SESSION['login_time']) || time() - (int)$_SESSION['login_time'] <= 28800) && !isset($_GET['logout'])) {
     header("Location: /cleaning/pages/dashboard.php");
     exit();
 }

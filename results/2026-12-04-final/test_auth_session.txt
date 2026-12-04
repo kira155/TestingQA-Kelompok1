@@ -1,0 +1,33 @@
+  HTTP 302; Location: /cleaning/auth/login.php
+  HTTP 302; Location: /cleaning/auth/login.php
+  HTTP 200; Location: -
+  HTTP 403; Location: -
+  HTTP 200; Location: -
+  HTTP 302; Location: /cleaning/pages/dashboard.php
+  HTTP 302; Location: /cleaning/pages/dashboard.php
+  HTTP 200; Location: -
+  HTTP 302; Location: /cleaning/auth/login.php?logout=success
+  HTTP 302; Location: /cleaning/auth/login.php
+  HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+  HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+  HTTP 302; Location: /cleaning/auth/login.php
+  HTTP 302; Location: /cleaning/auth/login.php
+test_01_guest_login_guard (__main__.AuthSessionTests.test_01_guest_login_guard) ... ok
+test_02_guest_admin_guard (__main__.AuthSessionTests.test_02_guest_admin_guard) ... ok
+test_03_staff_login_guard (__main__.AuthSessionTests.test_03_staff_login_guard) ... ok
+test_04_staff_admin_guard (__main__.AuthSessionTests.test_04_staff_admin_guard) ... ok
+test_05_admin_guard (__main__.AuthSessionTests.test_05_admin_guard) ... ok
+test_06_logged_in_login_redirect (__main__.AuthSessionTests.test_06_logged_in_login_redirect) ... ok
+test_07_logged_in_register_redirect (__main__.AuthSessionTests.test_07_logged_in_register_redirect) ... ok
+test_08_logout_and_reuse_cookie (__main__.AuthSessionTests.test_08_logout_and_reuse_cookie) ... ok
+test_09_alternate_guard_expired (__main__.AuthSessionTests.test_09_alternate_guard_expired) ... ok
+test_10_main_guard_expired (__main__.AuthSessionTests.test_10_main_guard_expired) ... ok
+test_11_main_guard_zero_id (__main__.AuthSessionTests.test_11_main_guard_zero_id) ... ok
+test_12_main_guard_negative_id (__main__.AuthSessionTests.test_12_main_guard_negative_id) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.252s
+
+OK
+
+EXIT=0

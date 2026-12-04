@@ -79,6 +79,28 @@ def check():
         problems.append('Referensi keyword atau ID tidak dikenal.')
     print(f'KDT: {len(cases)} kasus, {len(steps)} langkah, {len(keywords)} keyword')
 
+    # Cegah terulangnya salah upload file kosong atau nama folder tanggal ber-spasi.
+    for path in (ROOT / 'results').iterdir():
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}\s*', path.name):
+            if not path.is_dir() or path.name != path.name.strip():
+                problems.append('Folder tanggal tidak valid: ' + path.name)
+            elif not (path / 'report.md').is_file():
+                problems.append('Laporan harian hilang: ' + path.name)
+    for path in (ROOT / 'cleaning/actions').iterdir():
+        if path.name.startswith('test_') or path.name.endswith('_test_driver.php'):
+            problems.append('Script pengujian salah folder: ' + path.name)
+    latest = ROOT / 'results/2026-12-04-final'
+    if latest.is_dir():
+        with (latest / 'kdt-traceability.csv').open(encoding='utf-8-sig', newline='') as f:
+            mapped = list(csv.DictReader(f))
+        if len(mapped) != 56 or {x['ID'] for x in mapped} != case_ids:
+            problems.append('Pemetaan KDT lokal tidak lengkap.')
+        with (latest / 'browser-results.csv').open(encoding='utf-8', newline='') as f:
+            for row in csv.DictReader(f):
+                img = latest / row['Evidence']
+                if not img.is_file() or img.read_bytes()[:8] != b'\x89PNG\r\n\x1a\n':
+                    problems.append('Bukti DOM offline tidak valid: ' + row['ID'])
+
     screenshots = list((ROOT / 'evidence').glob('*.png'))
     print(f'Test case CSV: {len(rows)} | ID unik: {len(set(ids))}')
     print(f'Evidence tercantum: {len(evidence_ref)} | PNG tersedia: {len(screenshots)}')

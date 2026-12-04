@@ -1,11 +1,8 @@
 <?php
 session_start();
+require_once __DIR__ . '/../middleware/auth.php';
+requireLogin();
 require_once __DIR__ . '/../config/db.php';
-
-if (!isset($_SESSION['id_user'])) {
-    header('Location: /cleaning/auth/login.php');
-    exit;
-}
 
 require_once __DIR__ . '/../includes/csrf.php';
 cleaning_require_post_csrf();

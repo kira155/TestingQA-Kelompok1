@@ -1,5 +1,7 @@
 <?php
 // export_laporan.php
+require_once __DIR__ . '/../middleware/auth.php';
+requireLogin();
 require_once __DIR__ . '/../config/db.php';
 
 function formatAngka($angka) {

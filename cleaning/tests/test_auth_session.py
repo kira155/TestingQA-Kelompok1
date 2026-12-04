@@ -122,6 +122,9 @@ class AuthSessionTests(unittest.TestCase):
     def test_11_main_guard_zero_id(self):
         self.check_response('/cleaning/login_guard.php', self.seed(user_id=0), 302, LOGIN)
 
+    def test_12_main_guard_negative_id(self):
+        self.check_response('/cleaning/login_guard.php', self.seed(user_id=-1), 302, LOGIN)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

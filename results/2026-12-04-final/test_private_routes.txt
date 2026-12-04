@@ -1,0 +1,17 @@
+  HTTP 302; Location: /cleaning/auth/login.php
+  HTTP 302; Location: /cleaning/auth/login.php
+  HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+  HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+  HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+  HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+test_13_export_without_login (__main__.PrivateRoutes.test_13_export_without_login) ... ok
+test_14_export_expired (__main__.PrivateRoutes.test_14_export_expired) ... ok
+test_15_request_expired (__main__.PrivateRoutes.test_15_request_expired) ... ok
+test_16_admin_action_expired (__main__.PrivateRoutes.test_16_admin_action_expired) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.173s
+
+OK
+
+EXIT=0

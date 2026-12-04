@@ -1,0 +1,10 @@
+Tanggal eksekusi: 4 Desember 2026 (WIB)
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+Copyright (c) The PHP Group
+Built by Debian
+Zend Engine v4.4.24, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.24, Copyright (c), by Zend Technologies
+3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+Chromium 144.0.7559.96 built on Debian GNU/Linux 13 (trixie)
+
+MySQL/MariaDB dan mysqli: tidak tersedia. Browser live dibatasi; offline DOM digunakan.

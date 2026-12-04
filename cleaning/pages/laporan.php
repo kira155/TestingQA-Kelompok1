@@ -2,9 +2,9 @@
 $pageTitle = 'Laporan Bulanan';
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../middleware/auth.php';
+requireAdmin();
 require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/../includes/sidebar.php';
-requireAdmin();
 
 // Filter bulan
 $bulan = $_GET['bulan'] ?? date('Y-m');

@@ -33,3 +33,6 @@
 **Jangan membuat jawaban atau validasi narasumber secara fiktif.**
 
 Pertanyaan tambahan: Apakah keyword yang digunakan sudah jelas dan dapat dipakai ulang? Bagaimana narasumber memisahkan hasil uji manual dari otomatisasi dan menilai kecukupan bukti?
+
+## Status 4 Desember
+Belum ada narasumber/jawaban yang dikonfirmasi. Kirim pertanyaan dan minta izin publikasi; lampirkan hanya jawaban yang benar-benar diterima.

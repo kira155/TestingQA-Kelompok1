@@ -1,4 +1,37 @@
+# Update aktual 4 Desember 2026
+
+- Memperbaiki nama folder, menghapus duplikasi script di actions, memulihkan laporan 3 Desember dan menggabungkan paket jadwal 3–6 Desember.
+- Menerapkan patch session/filter SRC-009–011; memperbaiki guard ekspor dan action (SRC-012–013).
+- Menjalankan 88 pemeriksaan lokal, seluruhnya lulus; 30 file PHP lulus lint. Menyimpan screenshot offline TC-002.
+- Menambahkan runner MySQL, workflow QA, laporan completion lokal dan pemetaan KDT. MySQL, E2E, wawancara dan approval tetap pending.
+- Entri jadwal 5/6 Desember di bawah merupakan paket yang disiapkan 2 Desember, bukan riwayat commit yang diverifikasi.
+
 # Catatan Perubahan
+
+## 6 Desember 2026
+
+- Menyiapkan perbaikan SRC-009, SRC-010 dan SRC-011.
+- Menjalankan 64 pemeriksaan regresi lokal, seluruhnya PASS.
+- Cek sintaks 30 file PHP tanpa error.
+- Retest integrasi MySQL dan browser masih diperlukan.
+
+## 5 Desember 2026
+
+- Menguji pengeluaran barang, batas stok, akses hapus transaksi dan rollback.
+- 7 skenario komponen lokal PASS; MySQL dan browser belum diuji.
+- Menambahkan catatan hasil dan memperbarui script pengujian.
+
+## 4 Desember 2026
+
+- Menguji penerimaan langsung, penerimaan sebagian, batas sisa permintaan dan rollback.
+- 7 skenario komponen lokal PASS; MySQL dan browser belum diuji.
+- Menambahkan catatan hasil dan memperbarui script pengujian.
+
+## 3 Desember 2026
+
+- Menguji tambah permintaan, validasi jumlah, hapus permintaan, csrf dan metode http.
+- 8 skenario komponen lokal PASS; MySQL dan browser belum diuji.
+- Menambahkan catatan hasil dan memperbarui script pengujian.
 
 ## 2 Desember 2026
 

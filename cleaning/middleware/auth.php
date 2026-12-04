@@ -8,8 +8,15 @@ if (session_status() === PHP_SESSION_NONE) {
  * Jika belum, redirect ke login.
  */
 function requireLogin() {
-    if (!isset($_SESSION['id_user'])) {
+    if (filter_var($_SESSION['id_user'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false) {
         header("Location: /cleaning/auth/login.php");
+        exit;
+    }
+    // Samakan batas usia sesi dengan guard alternatif (8 jam).
+    if (isset($_SESSION['login_time']) && time() - (int)$_SESSION['login_time'] > 28800) {
+        $_SESSION = [];
+        session_destroy();
+        header("Location: /cleaning/auth/login.php?timeout=1");
         exit;
     }
 }

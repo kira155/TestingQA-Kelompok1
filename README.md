@@ -21,6 +21,17 @@ Website: https://axioo-production.my.id/cleaning/auth/login.php
 
 Metode utama yang digunakan adalah Black Box dan White Box. Black Box berfokus pada input dan hasil yang ditampilkan aplikasi, sedangkan White Box melihat alur pada source code PHP. Pengujian ulang dilakukan setelah ada perubahan aplikasi. Langkah test case disusun menggunakan keyword-driven testing sesuai acuan ISO/IEC/IEEE 29119-5:2024. Playwright dan script lokal adalah bukti pengujian tambahan yang sudah ada.
 
+## Update 4 Desember 2026
+
+Repository dirapikan dan paket jadwal 3–6 Desember digabung pada 4 Desember. Retest: **88 PASS / 0 FAIL** (pemeriksaan lokal, statis, HTTP dummy, mock/SQLite dan Chromium offline), 30 file PHP lolos lint. Jumlah ini bukan 88 KDT unik. SRC-009–011 diperbaiki dan SRC-012–013 ditambahkan. Semua masih perlu retest integrasi.
+
+- [Test Completion Report – hasil lokal](results/2026-12-04-final/report.md)
+- [Pemetaan 56 KDT terhadap hasil lokal](results/2026-12-04-final/kdt-traceability.csv)
+- [Checklist penyelesaian dan upload](docs/final-handoff.md)
+- [Runner uji database asli](testing/mysql/README.md) dan [workflow QA runtime](.github/workflows/qa-runtime.yml)
+
+Status manual KDT: 7 PARTIAL, 49 NOT RUN. Pengujian MySQL asli dan E2E belum dijalankan, wawancara QA belum dilakukan, dan laporan belum ditandatangani. Bukti TC-002 baru berupa screenshot offline. Laporan dan workbook lama dipertahankan sebagai catatan historis; status aktual terbaru ada pada dokumen update.
+
 ## Progres pengujian
 
 | Tanggal | Kegiatan | Hasil |

@@ -1,0 +1,52 @@
+name: QA runtime checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  component:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - run: |
+          python scripts/verify_repository.py
+          for f in cleaning/tests/test_*.py; do python "$f" || exit 1; done
+          find cleaning -name '*.php' -print0 | xargs -0 -n 1 php -l
+  database:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: qa_ci_only
+          MARIADB_DATABASE: cleaning_qa_test
+          MARIADB_USER: qa_runner
+          MARIADB_PASSWORD: qa_ci_only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      CLEANING_DB_HOST: 127.0.0.1
+      CLEANING_DB_USER: qa_runner
+      CLEANING_DB_PASS: qa_ci_only
+      CLEANING_DB_NAME: cleaning_qa_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mysqli
+          coverage: none
+      - run: sudo apt-get update && sudo apt-get install -y mariadb-client
+      - run: |
+          mariadb -h "$CLEANING_DB_HOST" -u "$CLEANING_DB_USER" -p"$CLEANING_DB_PASS" "$CLEANING_DB_NAME" < cleaning/database/schema.sql
+          php testing/mysql/test_database.php

@@ -1,0 +1,12 @@
+TC-001 PASS Login | Cleaning Stock Management
+TC-002 PASS {'method': 'post', 'action': None, 'user': True, 'password': True, 'submit': True}
+TC-003 PASS False
+TC-004 PASS False
+TC-005 PASS False
+TC-014 PASS {'item': True, 'qty': True, 'date': True, 'submit': True}
+TC-014-qty PASS [False, False, False, True, True]
+TC-014-date PASS [False, True]
+TC-021 PASS {'item': True, 'qty': True, 'date': True, 'submit': True}
+TC-021-qty PASS [False, False, False, True, True]
+TC-021-date PASS [False, True]
+TOTAL 11 PASS 11 FAIL 0

@@ -1,0 +1,22 @@
+Pengujian komponen stok | PHP CLI + SQLite fixture (bukan MySQL)
+ST-R01 PASS | Semua barang | baris=['Kain Pel', 'Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan', 'Sapu', 'Sikat']; jumlah=6
+ST-R02 PASS | Kategori Chemical | baris=['Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan']; jumlah=3
+ST-R03 PASS | Kategori Peralatan | baris=['Kain Pel', 'Sapu', 'Sikat']; jumlah=3
+ST-R04 PASS | Cari nama Sabun | baris=['Sabun Lantai', 'Sabun Tangan']; jumlah=2
+ST-R05 PASS | Pencarian tidak ditemukan | baris=0; pesan kosong desktop+mobile=2
+ST-R06 PASS | Spasi pencarian | baris=['Sabun Lantai', 'Sabun Tangan']; jumlah=2
+ST-R07 PASS | Status Habis | baris=['Pembersih & Kaca', 'Sikat']; jumlah=2
+ST-R08 PASS | Status Menipis | baris=['Kain Pel', 'Sabun Lantai', 'Sabun Tangan']; jumlah=3
+ST-R09 PASS | Status Cukup | baris=['Sapu']; jumlah=1
+ST-R10 PASS | Kombinasi kategori, nama dan status | baris=['Sabun Lantai', 'Sabun Tangan']; jumlah=2
+ST-R11 PASS | Hitung stok dari riwayat | awal/masuk/keluar/akhir=['5', '+5', '-6', '4'] (cache dummy=99)
+ST-R12 PASS | Batas status 0,1,4,5 | {'Sikat': ('0', 'Habis'), 'Sabun Lantai': ('1', 'Menipis'), 'Kain Pel': ('4', 'Menipis'), 'Sapu': ('5', 'Cukup')}
+ST-R13 PASS | Reset melalui URL | hasil sebelum=2, setelah URL reset=6
+ST-R14 PASS | Data kartu mobile vs tabel | nama kartu=['Kain Pel', 'Sabun Lantai', 'Sabun Tangan']
+ST-R15 PASS | Nama berkarakter ampersand | baris=['Pembersih & Kaca']; HTML escaped=True
+ST-R16 PASS | Parameter nama berbentuk array | exit=0; tidak ada TypeError
+ST-R17 PASS | Parameter kategori berbentuk array | baris=['Kain Pel', 'Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan', 'Sapu', 'Sikat']; jumlah=6
+ST-R18 PASS | Parameter status berbentuk array | baris=['Kain Pel', 'Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan', 'Sapu', 'Sikat']; jumlah=6
+TOTAL 18 | PASS 18 | FAIL 0
+
+EXIT=0

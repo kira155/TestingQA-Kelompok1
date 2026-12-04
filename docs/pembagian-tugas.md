@@ -29,3 +29,14 @@ Setiap anggota mengisi catatan sesuai pekerjaan yang benar-benar dilakukan. Comm
 ## Pembagian kasus KDT (usulan)
 
 Anggota 1: TP-01; anggota 2: TP-02; anggota 3: TP-03 dan review kode; anggota 4: TP-04 dan kompilasi laporan. Review silang antarpengujian. Isi nama, tanggal dan hasil nyata setelah dikerjakan.
+
+## Usulan PIC (belum disepakati)
+
+| PIC | Bagian |
+|---|---|
+| Abdul Kholik | Retest source, bug dan CI |
+| Ahmad Reza | Manual login, akses dan responsive |
+| Akbar Rusmanto | MySQL, stok, transaksi dan E2E |
+| Adjie Febrianto | Wawancara QA, bukti dan review dokumen |
+
+Tidak mengklaim anggota telah melakukan pekerjaan sampai log atau commit nyata tersedia.

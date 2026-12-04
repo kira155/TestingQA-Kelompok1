@@ -5,9 +5,9 @@ require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/../includes/sidebar.php';
 
 // ── Filter ───────────────────────────────────────────────────────────────────
-$filterKategori = $_GET['kategori'] ?? '';
-$filterNama     = trim($_GET['nama'] ?? '');
-$filterStatus   = $_GET['status'] ?? '';
+$filterKategori = is_string($_GET['kategori'] ?? null) ? $_GET['kategori'] : '';
+$filterNama     = is_string($_GET['nama'] ?? null) ? trim($_GET['nama']) : '';
+$filterStatus   = is_string($_GET['status'] ?? null) ? $_GET['status'] : '';
 
 $where  = [];
 $params = [];

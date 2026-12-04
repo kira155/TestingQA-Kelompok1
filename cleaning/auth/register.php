@@ -3,7 +3,7 @@
 session_start();
 
 // Jika sudah login, redirect ke dashboard
-if (isset($_SESSION['id_user'])) {
+if (filter_var($_SESSION['id_user'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) !== false && (!isset($_SESSION['login_time']) || time() - (int)$_SESSION['login_time'] <= 28800)) {
     header("Location: /cleaning/pages/dashboard.php");
     exit();
 }

@@ -1,0 +1,12 @@
+test_d01_transaksi_wajib_login_sebelum_insert (__main__.DefectPatchChecks.test_d01_transaksi_wajib_login_sebelum_insert) ... ok
+test_d02_staff_ditolak_403_sebelum_output_html (__main__.DefectPatchChecks.test_d02_staff_ditolak_403_sebelum_output_html) ... ok
+test_d03_binding_dan_validasi_tambah_barang (__main__.DefectPatchChecks.test_d03_binding_dan_validasi_tambah_barang) ... ok
+test_d04_transaksi_atomik_dengan_lock (__main__.DefectPatchChecks.test_d04_transaksi_atomik_dengan_lock) ... ok
+test_d05_pencocokan_permintaan_tidak_substring (__main__.DefectPatchChecks.test_d05_pencocokan_permintaan_tidak_substring) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+
+EXIT=0

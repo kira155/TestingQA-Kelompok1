@@ -130,6 +130,8 @@ def main():
       ('ST-R14','Data kartu mobile vs tabel',mobile),
       ('ST-R15','Nama berkarakter ampersand',escaping),
       ('ST-R16','Parameter nama berbentuk array',invalid_array),
+      ('ST-R17','Parameter kategori berbentuk array',lambda:names({'kategori[]':'chemical'},ALL)),
+      ('ST-R18','Parameter status berbentuk array',lambda:names({'status[]':'habis'},ALL)),
     ]
     print('Pengujian komponen stok | PHP CLI + SQLite fixture (bukan MySQL)')
     fail = 0

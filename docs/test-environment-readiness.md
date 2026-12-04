@@ -13,3 +13,7 @@
 | Test case dan bukti | Dokumen tersedia; bukti TC-002 belum ditemukan | PARTIAL |
 
 Sebelum eksekusi, siapkan database uji, catat versi aplikasi dan browser, buat akun admin dan staff, serta periksa koneksi dan akses halaman.
+
+## Update 4 Desember 2026
+
+PHP CLI 8.4 dan Chromium offline digunakan, sqlite tersedia melalui Python; MySQL/MariaDB dan mysqli tidak tersedia. 88 tes lokal lulus. Runner database dan workflow CI disiapkan tetapi belum diverifikasi. Akun dummy fixture tidak sama dengan akun staging. Detail versi dan hasil di `results/2026-12-04-final/`.
