@@ -1,5 +1,11 @@
 # Catatan Perubahan
 
+## 3 Desember 2026
+
+- Menguji tambah permintaan, validasi jumlah, hapus permintaan, csrf dan metode http.
+- 8 skenario komponen lokal PASS; MySQL dan browser belum diuji.
+- Menambahkan catatan hasil dan memperbarui script pengujian.
+
 ## 2 Desember 2026
 
 - Menyiapkan hasil retest stok, pencarian dan filter untuk commit 2 Desember (dijalankan 1 Desember malam WIB).
