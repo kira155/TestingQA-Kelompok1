@@ -1,6 +1,9 @@
 # Testing QA – Cleaning Service System
 
-Tugas kelompok 1 mata kuliah Testing & Quality Assurance, Teknik Informatika, Universitas Pamulang.
+**Kelompok 1 | Testing & Quality Assurance | Teknik Informatika – Universitas Pamulang**
+
+> **Status proyek: Tahap finalisasi dan validasi akhir**  
+> Update 4 Desember 2026 — dokumentasi, pengujian lokal dan perbaikan source sudah tersedia. Pekerjaan berikutnya difokuskan pada pengujian integrasi, validasi QA dan penyelesaian laporan.
 
 ## Anggota kelompok
 
@@ -13,72 +16,136 @@ Tugas kelompok 1 mata kuliah Testing & Quality Assurance, Teknik Informatika, Un
 
 ## Tentang aplikasi
 
-Cleaning Service System digunakan untuk mengelola stok, permintaan barang, barang masuk dan barang keluar. Tujuan pengujian ini untuk mengetahui apakah fitur tersebut berjalan sesuai dengan fungsinya dan mencari kesalahan yang masih ada.
+Cleaning Service System merupakan aplikasi pengelolaan stok barang cleaning, mulai dari permintaan, penerimaan hingga pengeluaran barang. Pengujian dilakukan untuk memastikan fungsi aplikasi sesuai kebutuhan, mengurangi kesalahan pencatatan stok dan memeriksa hak akses pengguna.
 
-Website: https://axioo-production.my.id/cleaning/auth/login.php
+**Website:** [Cleaning Service System](https://axioo-production.my.id/cleaning/auth/login.php)
 
-## Metode pengujian
+## Ringkasan progres
 
-Metode utama yang digunakan adalah Black Box dan White Box. Black Box berfokus pada input dan hasil yang ditampilkan aplikasi, sedangkan White Box melihat alur pada source code PHP. Pengujian ulang dilakukan setelah ada perubahan aplikasi. Langkah test case disusun menggunakan keyword-driven testing sesuai acuan ISO/IEC/IEEE 29119-5:2024. Playwright dan script lokal adalah bukti pengujian tambahan yang sudah ada.
+| 56 test case KDT | 88/88 pemeriksaan lokal | 30/30 PHP lint | 13 laporan SRC |
+| :---: | :---: | :---: | :---: |
+| Skenario tersedia | PASS pada laporan 4 Des | Lulus sintaks | Terdokumentasi |
 
-## Update 4 Desember 2026
+### Checklist pekerjaan
 
-Repository dirapikan dan paket jadwal 3–6 Desember digabung pada 4 Desember. Retest: **88 PASS / 0 FAIL** (pemeriksaan lokal, statis, HTTP dummy, mock/SQLite dan Chromium offline), 30 file PHP lolos lint. Jumlah ini bukan 88 KDT unik. SRC-009–011 diperbaiki dan SRC-012–013 ditambahkan. Semua masih perlu retest integrasi.
+- [x] Penyusunan test plan, test case dan matriks kebutuhan.
+- [x] Penyusunan keyword library (25 keyword) dan keyword steps (308 langkah).
+- [x] Dokumentasi pengujian Black Box awal dan review White Box.
+- [x] Pengujian lokal login, session, hak akses, stok dan transaksi.
+- [x] Regression testing lokal dan pencatatan temuan bug.
+- [x] Perbaikan SRC-009 sampai SRC-013 serta retest lokal.
+- [x] Penyusunan bukti, laporan lokal dan runner pengujian database.
+- [x] Perapian repository dan penyelesaian sisa merge conflict.
+- [ ] Verifikasi GitHub Actions dan pengujian MySQL/MariaDB.
+- [ ] Eksekusi ulang KDT manual, E2E, retest integrasi bug dan pengukuran branch coverage.
+- [ ] Wawancara, validasi hasil oleh QA profesional dan persetujuan anggota.
+- [ ] Review dan finalisasi laporan berdasarkan hasil integrasi.
 
-- [Test Completion Report – hasil lokal](results/2026-12-04-final/report.md)
-- [Pemetaan 56 KDT terhadap hasil lokal](results/2026-12-04-final/kdt-traceability.csv)
-- [Checklist penyelesaian dan upload](docs/final-handoff.md)
-- [Runner uji database asli](testing/mysql/README.md) dan [workflow QA runtime](.github/workflows/qa-runtime.yml)
+Checklist ini menunjukkan progres pekerjaan, bukan persentase kelulusan aplikasi.
 
-Status manual KDT: 7 PARTIAL, 49 NOT RUN. Pengujian MySQL asli dan E2E belum dijalankan, wawancara QA belum dilakukan, dan laporan belum ditandatangani. Bukti TC-002 baru berupa screenshot offline. Laporan dan workbook lama dipertahankan sebagai catatan historis; status aktual terbaru ada pada dokumen update.
+## Hasil pengujian terbaru
 
-## Progres pengujian
+| Bagian | PASS | FAIL |
+|---|---:|---:|
+| Review source dan regresi | 7 | 0 |
+| Review perbaikan defect | 5 | 0 |
+| Session dan hak akses | 12 | 0 |
+| Stok dan filter | 18 | 0 |
+| Permintaan barang | 8 | 0 |
+| Barang masuk | 7 | 0 |
+| Barang keluar | 7 | 0 |
+| Akses halaman privat | 4 | 0 |
+| Pemeriksaan form Chromium offline | 11 | 0 |
+| Login, logout dan registrasi (HTTP fixture) | 9 | 0 |
+| **Total pemeriksaan lokal** | **88** | **0** |
 
-| Tanggal | Kegiatan | Hasil |
+Setelah merge, enam script pengujian dijalankan kembali: **68 PASS, 0 FAIL**. Hasil ini merupakan pengujian ulang subset dari 88 pemeriksaan sebelumnya, bukan penambahan jumlah test case. [Bukti retest setelah merge](results/2026-12-04-final/post-merge-retest.txt).
+
+Pengujian tersebut menggunakan review statis, PHP lokal, HTTP dengan sesi dummy, mock database/SQLite dan Chromium offline. Hasil integrasi MySQL dan website hosting versi terbaru belum diverifikasi.
+
+### Status keyword-driven testing
+
+| Status manual | Jumlah |
+|---|---:|
+| PASS | 0 |
+| FAIL | 0 |
+| PARTIAL | 7 |
+| NOT RUN | 49 |
+| **Total** | **56** |
+
+Sebanyak 46 dari 56 test case sudah memiliki kaitan dengan bukti lokal tambahan; 10 belum memiliki bukti tambahan yang sesuai. Status manual tetap dipisahkan dari hasil otomatis. Pada pemetaan integrasi, 46 berstatus BLOCKED dan 10 NOT RUN. Bukti khusus TC-002 sudah tersedia berupa screenshot offline, bukan screenshot hosting.
+
+### Status perbaikan bug
+
+| ID | Bagian | Status |
 |---|---|---|
-| 23 November 2026 | Pengujian fitur login, stok dan transaksi menggunakan Playwright | 29 PASS, 0 FAIL, 1 warning |
-| 24 November 2026 | Perubahan footer, registrasi dan navigasi; cek sintaks PHP | 27 file PHP lolos; uji fungsi belum lengkap |
-| 28 November 2026 | Pengujian komponen lokal dan pengecekan source code | 25 PASS, 2 FAIL; 5 temuan kode (2 di antaranya juga muncul saat pengujian lokal) |
-| 28 November 2026 | Dokumentasi tampilan 9 halaman website | 4 catatan untuk dicek ulang |
+| SRC-001–004, 006–008 | Akses transaksi, stok, permintaan, histori dan CSRF | Patch tersedia; perlu retest integrasi |
+| SRC-005 | Trigger update transaksi | Migrasi tersedia; belum diverifikasi penerapannya |
+| SRC-009–011 | Session timeout, ID pengguna dan filter stok | Retest lokal PASS |
+| SRC-012–013 | Akses ekspor dan konsistensi guard session | Retest lokal PASS |
 
-Total daftar test case awal adalah 30. Tidak semuanya dijalankan pada sesi Playwright 23 November. Bukti khusus TC-002 belum ditemukan.
+Bug belum dinyatakan CLOSED sebelum hasil integrasi dikonfirmasi. Catatan D-01–D-09 tetap tersedia sebagai riwayat temuan.
 
-## Update terakhir
+## Riwayat pengerjaan
 
-Dari screenshot terbaru, tampilan sembilan halaman dan lima hasil filter/logout sudah didokumentasikan. Ada perbedaan angka stok antarhalaman dan beberapa hal yang perlu dicek ulang. [Catatan screenshot](results/2026-11-28/website-review.md).
+| Tanggal / jadwal | Kegiatan | Hasil |
+|---|---|---|
+| 23 Nov | Black Box menggunakan Playwright | 29 PASS, 0 FAIL, 1 warning |
+| 24 Nov | Revisi footer, registrasi dan navigasi | 27 PHP lint PASS |
+| 28 Nov | Review White Box, komponen lokal, dokumentasi KDT | 25 PASS, 2 FAIL; 5 temuan kode |
+| 30 Nov | Retest source | 12 pemeriksaan statis PASS |
+| 1 Des | Login, session dan hak akses | 9 PASS, 2 FAIL |
+| 2 Des | Stok dan pencarian | 15 PASS, 1 FAIL |
+| 3 Des (jadwal) | Permintaan barang | 8 PASS lokal |
+| 4 Des (jadwal) | Barang masuk | 7 PASS lokal |
+| 5 Des (jadwal) | Barang keluar | 7 PASS lokal |
+| 6 Des (jadwal) | Bug fixing dan regression | 64 PASS lokal |
+| 4 Des (aktual) | Konsolidasi hasil, perbaikan dan review repository | 88 PASS lokal; 30 PHP lint PASS |
+| 4 Des (aktual) | Perbaikan sisa merge conflict | 68 PASS pada retest enam script |
 
-Pada pengujian lokal versi 24 November, terdapat dua skenario yang belum sesuai: akses halaman kelola user dan transaksi tanpa sesi login. Dari pengecekan kode, ada tiga risiko tambahan pada proses tambah barang, perubahan stok dan pencocokan permintaan barang.
+Paket jadwal 3–6 Desember disiapkan pada 2 Desember dan dikonsolidasikan 4 Desember. Tanggal jadwal bukan klaim tanggal eksekusi/commit GitHub. Hasil historis disimpan terpisah dan tidak dijumlahkan dengan hasil terbaru.
 
-| Pekerjaan | Status |
+## Dokumen dan bukti pengujian
+
+| Dokumen | File |
 |---|---|
-| Test case awal | 30 skenario tersedia |
-| Black Box manual pada versi terbaru | Bukti filter dan logout tersedia; uji fungsi belum selesai |
-| White Box (review kode) | 10 pemeriksaan, 5 temuan |
-| Regression testing | Sebagian |
-| Perbaikan bug dan tes ulang | Belum dilakukan |
-| Wawancara QA | Belum dilakukan |
+| Perencanaan | [Test Plan](docs/test-plan.md) · [Metodologi](docs/methodology-and-standard.md) |
+| Test Case | [Excel](test-cases/test-cases.xlsx) · [CSV awal](test-cases/test-cases.csv) · [KDT](test-cases/keyword-test-cases.csv) |
+| Keyword-driven testing | [Keyword Library](test-cases/keyword-library.csv) · [Keyword Steps](test-cases/keyword-steps.csv) · [Prosedur](docs/test-procedures.md) |
+| Traceability | [RTM](docs/requirements-traceability-matrix.md) · [Pemetaan hasil KDT](results/2026-12-04-final/kdt-traceability.csv) |
+| Hasil terbaru | [Test Completion Report lokal](results/2026-12-04-final/report.md) · [Retest setelah merge](results/2026-12-04-final/post-merge-retest.txt) |
+| Hasil historis | [Daftar laporan](results/README.md) · [Laporan awal](results/Test_Execution_Report.docx) |
+| Bug & evidence | [Bug reports](bug-reports/) · [Screenshot awal](evidence/) · [Screenshot offline terbaru](results/2026-12-04-final/evidence/) |
+| Validasi QA | [Pertanyaan wawancara](interview/qa-interview-questions.md) · [Form validasi](interview/qa-validation-template.md) |
+| Pengerjaan | [Changelog](docs/CHANGELOG.md) · [Pembagian tugas](docs/pembagian-tugas.md) · [Handoff](docs/final-handoff.md) |
 
-Hasil 28 November berasal dari 3 uji HTTP biasa, 19 uji HTTP dengan database simulasi dan 5 pemeriksaan tampilan offline. MySQL belum tersedia di lingkungan tersebut. Jadi, hasil ini belum menjadi hasil pengujian manual pada website versi terbaru dengan database asli.
+## Metode dan acuan
 
-## File pengujian
+- Black Box: validasi input, output, navigasi dan fungsi aplikasi.
+- White Box: penelusuran kondisi, query, alur source PHP dan pemeriksaan regresi; branch coverage belum diukur.
+- Keyword-driven testing: penyusunan langkah menggunakan keyword sesuai konsep ISO/IEC/IEEE 29119-5:2024 (*Software testing — Part 5: Keyword-driven testing*).
 
-- [Test plan](docs/test-plan.md) dan [acuan metode](docs/methodology-and-standard.md)
-- [Daftar test case (Excel)](test-cases/test-cases.xlsx) / [CSV](test-cases/test-cases.csv)
-- [Hasil pengujian awal](results/test-execution-report.md)
-- [Hasil pengujian 28 November](results/2026-11-28/report.md)
-- [Temuan screenshot terbaru](bug-reports/website-findings-2026-11-28.md)
-- [Daftar bug](bug-reports/defects-2026-11-28.md) dan [status regression](results/2026-11-28/regression-status.csv)
-- [Screenshot](evidence/), [riwayat perubahan](docs/CHANGELOG.md), dan [rencana pembagian tugas](docs/pembagian-tugas.md)
-- [Pertanyaan wawancara QA](interview/qa-interview-questions.md)
+Acuan yang tersedia adalah preview 14 halaman sampai klausul 5.2.1. Klausul 6–8 dan lampiran hanya terlihat pada daftar isi. Proyek menggunakan konsep yang dapat diperiksa pada klausul 3–5 dan tidak mengklaim kesesuaian penuh atau tailored conformance terhadap standar.
 
-## Revisi acuan 28 November
+## Tahap penyelesaian
 
-- [Keyword library](test-cases/keyword-library.csv), [56 test case manual](test-cases/keyword-test-cases.csv), [langkah keyword](test-cases/keyword-steps.csv), dan [test procedure](docs/test-procedures.md).
-- [Workbook Excel](test-cases/test-cases.xlsx) berisi kasus historis dan lembar KDT baru.
-- 30 kasus awal, 10 regresi, 9 cek ulang defect, 4 end-to-end dan 3 filter status. Tujuh kasus memiliki bukti sebagian (PARTIAL); 49 belum dijalankan (NOT RUN). Hasil historis tetap dipisahkan.
+| Prioritas | Pekerjaan tersisa | Bukti yang diperlukan |
+|---|---|---|
+| 1 | Jalankan CI dan MySQL pada database uji | Log 12 assertion database; hasil job component/database |
+| 2 | Uji KDT manual dan E2E pada staging | Actual result, status, tester, tanggal dan screenshot; retest bug |
+| 3 | Review White Box dan branch coverage | Hasil pengukuran coverage; validasi cabang kritis |
+| 4 | Wawancara dan validasi QA | Jawaban narasumber asli dan tindak lanjut |
+| 5 | Finalisasi laporan | Update workbook, laporan Word, referensi, kontribusi dan persetujuan anggota |
 
-Acuan: ISO/IEC/IEEE 29119-5:2024, *Software and systems engineering — Software testing — Part 5: Keyword-driven testing*, edisi ke-2, Desember 2024. Acuan yang tersedia adalah preview 14 halaman (sampai klausul 5.2.1). Klausul 6–8 dan lampiran hanya terlihat pada daftar isi. Kelompok menggunakan konsep yang dapat diperiksa pada klausul 3, 4 dan 5; belum mengklaim full maupun tailored conformance karena persyaratan klausul 7 belum dapat diperiksa.
+### Menjalankan pengecekan
 
-## Cek filter stok dan logout
+Dari root repository, dengan Python dan PHP CLI tersedia:
 
-Lima screenshot tambahan: Peralatan 28, Menipis 13, Cukup 25, Habis 13, dan pesan logout. [Hasil pengamatan dan langkah lanjutan](results/2026-11-28/stock-filter-review.md).
+```bash
+python scripts/verify_repository.py
+python cleaning/tests/test_action_flows.py
+```
+
+Pengujian database: ikuti [panduan MySQL](testing/mysql/README.md) atau buka GitHub Actions → **QA runtime checks** ([workflow](.github/workflows/qa-runtime.yml)). Gunakan database uji terisolasi, bukan database produksi. Jangan deploy fixture atau script pengujian ke hosting.
+
+**Kesimpulan sementara:** pengujian lokal menunjukkan hasil yang baik dan repository siap memasuki validasi integrasi. Keputusan release dan laporan final masih menunggu bukti pengujian langsung serta review kelompok.

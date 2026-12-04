@@ -1,5 +1,7 @@
 # Update aktual 4 Desember 2026
 
+- Membersihkan sisa penanda merge conflict pada script transaksi dan dua dokumen. Enam script diuji kembali: 68 PASS, 0 FAIL. README diperbarui untuk tahap finalisasi.
+
 - Memperbaiki nama folder, menghapus duplikasi script di actions, memulihkan laporan 3 Desember dan menggabungkan paket jadwal 3–6 Desember.
 - Menerapkan patch session/filter SRC-009–011; memperbaiki guard ekspor dan action (SRC-012–013).
 - Menjalankan 88 pemeriksaan lokal, seluruhnya lulus; 30 file PHP lulus lint. Menyimpan screenshot offline TC-002.
@@ -8,7 +10,6 @@
 
 # Catatan Perubahan
 
-<<<<<<< HEAD
 ## 6 Desember 2026
 
 - Menyiapkan perbaikan SRC-009, SRC-010 dan SRC-011.
@@ -28,8 +29,6 @@
 - 7 skenario komponen lokal PASS; MySQL dan browser belum diuji.
 - Menambahkan catatan hasil dan memperbarui script pengujian.
 
-=======
->>>>>>> b025cf850d7291fc1bbd2f47f1d8948679436ead
 ## 3 Desember 2026
 
 - Menguji tambah permintaan, validasi jumlah, hapus permintaan, csrf dan metode http.
