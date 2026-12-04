@@ -21,9 +21,12 @@ Hasil terbaru belum mencakup pengujian manual end-to-end dengan MySQL.
 - [2 Desember 2026 – stok dan filter](2026-12-02/report.md): 16 skenario komponen PHP dengan adapter SQLite, 15 PASS dan 1 FAIL. Disiapkan 1 Desember malam untuk commit berikutnya.
 
 - [3 Desember 2026 – Permintaan barang](2026-12-03/report.md): paket disiapkan dan diuji 2 Desember; hasil lokal, bukan E2E MySQL.
+<<<<<<< HEAD
 
 - [4 Desember 2026 – Barang masuk](2026-12-04/report.md): paket disiapkan dan diuji 2 Desember; hasil lokal, bukan E2E MySQL.
 
 - [5 Desember 2026 – Barang keluar](2026-12-05/report.md): paket disiapkan dan diuji 2 Desember; hasil lokal, bukan E2E MySQL.
 
 - [6 Desember 2026 – perbaikan dan retest](2026-12-06/report.md): 64 PASS, 0 FAIL pada pemeriksaan lokal; disiapkan 2 Desember.
+=======
+>>>>>>> b025cf850d7291fc1bbd2f47f1d8948679436ead

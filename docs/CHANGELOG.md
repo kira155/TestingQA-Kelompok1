@@ -8,6 +8,7 @@
 
 # Catatan Perubahan
 
+<<<<<<< HEAD
 ## 6 Desember 2026
 
 - Menyiapkan perbaikan SRC-009, SRC-010 dan SRC-011.
@@ -27,6 +28,8 @@
 - 7 skenario komponen lokal PASS; MySQL dan browser belum diuji.
 - Menambahkan catatan hasil dan memperbarui script pengujian.
 
+=======
+>>>>>>> b025cf850d7291fc1bbd2f47f1d8948679436ead
 ## 3 Desember 2026
 
 - Menguji tambah permintaan, validasi jumlah, hapus permintaan, csrf dan metode http.

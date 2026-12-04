@@ -81,6 +81,7 @@ class Flows(unittest.TestCase):
         self.check(self.receive(3,received=2),'success',13,2)
     def test_4_07_failed_insert(self):
         r=self.move('masuk',2,fail=True); self.check(r,'danger'); self.assertIn('rollback',r['events'])
+<<<<<<< HEAD
     def test_5_01_outgoing(self):
         r=self.move('keluar',3); self.check(r,'success',7,1); self.assertEqual(records(r['state']['transaksi'])[0]['total_harga'],7500)
     def test_5_02_exact_stock(self):
@@ -95,6 +96,8 @@ class Flows(unittest.TestCase):
         r=run('transaksi',dict(action='hapus_transaksi',id_transaksi=1),received=2); self.check(r,'danger',10,1); self.assertEqual(r['events'],[])
     def test_5_07_failed_insert(self):
         r=self.move('keluar',2,fail=True); self.check(r,'danger'); self.assertIn('rollback',r['events'])
+=======
+>>>>>>> b025cf850d7291fc1bbd2f47f1d8948679436ead
 
 
 if __name__=='__main__':
