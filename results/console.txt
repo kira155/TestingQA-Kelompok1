@@ -1,15 +1,14 @@
-Paket commit 3 Desember 2026; eksekusi persiapan 2 Desember 2026 WIB.
-$ python cleaning/tests/test_action_flows.py 3
-test_3_01_create (__main__.Flows.test_3_01_create) ... ok
-test_3_02_zero_qty (__main__.Flows.test_3_02_zero_qty) ... ok
-test_3_03_missing_item (__main__.Flows.test_3_03_missing_item) ... ok
-test_3_04_delete_unused (__main__.Flows.test_3_04_delete_unused) ... ok
-test_3_05_delete_received (__main__.Flows.test_3_05_delete_received) ... ok
-test_3_06_invalid_csrf (__main__.Flows.test_3_06_invalid_csrf) ... ok
-test_3_07_unknown_action (__main__.Flows.test_3_07_unknown_action) ... ok
-test_3_08_get_denied (__main__.Flows.test_3_08_get_denied) ... ok
+Paket commit 5 Desember 2026; eksekusi persiapan 2 Desember 2026 WIB.
+$ python cleaning/tests/test_action_flows.py 5
+test_5_01_outgoing (__main__.Flows.test_5_01_outgoing) ... ok
+test_5_02_exact_stock (__main__.Flows.test_5_02_exact_stock) ... ok
+test_5_03_over_stock (__main__.Flows.test_5_03_over_stock) ... ok
+test_5_04_negative (__main__.Flows.test_5_04_negative) ... ok
+test_5_05_invalid_type (__main__.Flows.test_5_05_invalid_type) ... ok
+test_5_06_staff_delete (__main__.Flows.test_5_06_staff_delete) ... ok
+test_5_07_failed_insert (__main__.Flows.test_5_07_failed_insert) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.078s
+Ran 7 tests in 0.060s
 
 OK
