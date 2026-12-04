@@ -24,3 +24,5 @@ Cleaning Service System — Kelompok 1, Testing & Quality Assurance, Universitas
 - [ ] Konfirmasi kontribusi dan persetujuan semua anggota.
 
 Keputusan saat ini: siap untuk pengujian staging, belum ada approval release produksi atau penerimaan final tugas.
+
+Update 4 Desember: 102 pemeriksaan lokal, 34 lint PASS dan 23 CI historis. Konfirmasi CI patch terbaru (REG-008, FU-009, SRC-015, coverage) sebelum approval.

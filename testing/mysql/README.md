@@ -30,3 +30,6 @@ python testing\mysql\test_integration.py --php C:\xampp\php\php.exe --out result
 ```
 
 Runner menolak DB yang tidak kosong, host non-loopback atau nama selain `cleaning_qa_test`. Pastikan schema telah diimpor tanpa demo data. Runner membuat akun dummy dengan password acak, dua server HTTP loopback, dan tiga barang; fixture tertinggal untuk audit, sehingga **buat ulang DB uji** sebelum rerun. Jangan gunakan DB produksi. Hasil berupa CSV, summary JSON, snapshot dummy dan HTML laporan (token CSRF field disamarkan). Jangan unggah data yang tidak diizinkan. Tes 11 skenario tersebut lulus melalui MariaDB GitHub Actions #6; workflow GitHub Actions menjalankan 12 DB assertion, kemudian runner integrasi, lalu menyimpan artifact `qa-database-integration-evidence` meskipun gagal. Periksa job `database` dan unduh artifact sebelum menyatakan hasil PASS.
+
+## Retest patch 4 Desember
+Runner kini memiliki 14 assertion HTTP/CLI (11 sebelumnya + SRC-015, REG-008, FU-009). CI #6 sebelumnya 11 PASS; tiga skenario tambahan belum dijalankan pada MariaDB. Opsi Xdebug lihat [coverage](../coverage/README.md).

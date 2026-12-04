@@ -45,7 +45,7 @@ jobs:
         with:
           php-version: '8.4'
           extensions: mysqli
-          coverage: none
+          coverage: xdebug
       - run: sudo apt-get update && sudo apt-get install -y mariadb-client
       - uses: actions/setup-python@v5
         with:
@@ -56,7 +56,10 @@ jobs:
           mariadb --skip-ssl -h "$CLEANING_DB_HOST" -u "$CLEANING_DB_USER" -p"$CLEANING_DB_PASS" "$CLEANING_DB_NAME" < cleaning/database/schema.sql
           set -o pipefail
           php testing/mysql/test_database.php 2>&1 | tee qa-ci-evidence/database-console.txt
-          python testing/mysql/test_integration.py --out qa-ci-evidence/integration 2>&1 | tee qa-ci-evidence/integration-console.txt
+          python testing/mysql/test_integration.py --out qa-ci-evidence/integration --coverage-dir qa-ci-evidence/coverage-raw 2>&1 | tee qa-ci-evidence/integration-console.txt
+      - name: Summarize Xdebug coverage
+        if: always()
+        run: python testing/coverage/summarize.py qa-ci-evidence/coverage-raw qa-ci-evidence/coverage-summary.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

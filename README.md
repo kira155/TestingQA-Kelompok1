@@ -3,7 +3,7 @@
 **Kelompok 1 | Testing & Quality Assurance | Teknik Informatika – Universitas Pamulang**
 
 > **Status proyek: Tahap finalisasi dan validasi akhir**  
-> Update 4 Desember 2026 — dokumentasi, pengujian lokal dan perbaikan source sudah tersedia. Database dan integrasi sudah lulus CI. Fokus terakhir: KDT manual, review QA dan persetujuan laporan.
+> Update 4 Desember 2026 — dokumentasi, pengujian lokal dan perbaikan source sudah tersedia. Database dan integrasi sudah lulus CI. Fokus terakhir: CI versi patch (REG-008, FU-009, SRC-015 dan coverage), KDT manual, review QA dan persetujuan laporan.
 
 ## Anggota kelompok
 
@@ -22,9 +22,9 @@ Cleaning Service System merupakan aplikasi pengelolaan stok barang cleaning, mul
 
 ## Ringkasan progres
 
-| 56 test case KDT | 88/88 pemeriksaan lokal | 23/23 DB & integrasi CI | 13 laporan SRC |
+| 56 test case KDT | 102/102 pemeriksaan lokal | 23/23 DB & integrasi CI | 15 laporan SRC |
 | :---: | :---: | :---: | :---: |
-| Skenario tersedia | PASS pada laporan 4 Des | PASS pada workflow #6 | Terdokumentasi |
+| Skenario tersedia | PASS pada retest patch 4 Des | PASS pada workflow #6 | Terdokumentasi |
 
 ### Checklist pekerjaan
 
@@ -47,7 +47,7 @@ Checklist ini menunjukkan progres pekerjaan, bukan persentase kelulusan aplikasi
 
 ## Paket validasi akhir (4 Desember)
 
-Retest penuh: **88 PASS, 0 FAIL**; 32 file PHP lulus lint (30 aplikasi/driver + 2 runner DB). Angka ini bukan penambahan test case baru. [Laporan akhir sementara](results/2026-12-04-validation/report.md).
+Retest patch terbaru: **102 PASS, 0 FAIL**; 34 file PHP lulus lint (termasuk runner). Bukti CI #6: 23/23 PASS pada versi sebelum patch ini. [Laporan terbaru](results/2026-12-04-hardening/report.md).
 
 | Tahap | Persiapan | Eksekusi / persetujuan |
 |---|---|---|
@@ -70,7 +70,7 @@ Retest penuh: **88 PASS, 0 FAIL**; 32 file PHP lulus lint (30 aplikasi/driver + 
 | Integration HTTP | 11 | 0 |
 | **Total CI** | **23** | **0** |
 
-Empat assertion E2E otomatis lulus. Status manual tetap 7 PARTIAL dan 49 NOT RUN. 88 pemeriksaan lokal dan 23 assertion CI dilaporkan terpisah karena cakupannya dapat tumpang tindih.
+Empat assertion E2E otomatis lulus. Status manual tetap 7 PARTIAL dan 49 NOT RUN. 102 pemeriksaan lokal terbaru dan 23 assertion CI historis dilaporkan terpisah karena cakupannya dapat tumpang tindih.
 
 ## Hasil pengujian terbaru
 
@@ -80,17 +80,25 @@ Empat assertion E2E otomatis lulus. Status manual tetap 7 PARTIAL dan 49 NOT RUN
 | Review perbaikan defect | 5 | 0 |
 | Session dan hak akses | 12 | 0 |
 | Stok dan filter | 18 | 0 |
-| Permintaan barang | 8 | 0 |
+| Permintaan barang | 11 | 0 |
 | Barang masuk | 7 | 0 |
 | Barang keluar | 7 | 0 |
 | Akses halaman privat | 4 | 0 |
 | Pemeriksaan form Chromium offline | 11 | 0 |
 | Login, logout dan registrasi (HTTP fixture) | 9 | 0 |
-| **Total pemeriksaan lokal** | **88** | **0** |
+| Ringkasan pending (SQLite) | 3 | 0 |
+| Browser tambahan | 8 | 0 |
+| **Total pemeriksaan lokal** | **102** | **0** |
 
 Setelah merge, enam script pengujian dijalankan kembali: **68 PASS, 0 FAIL**. Hasil ini merupakan pengujian ulang subset dari 88 pemeriksaan sebelumnya, bukan penambahan jumlah test case. [Bukti retest setelah merge](results/2026-12-04-final/post-merge-retest.txt).
 
 Pengujian tersebut menggunakan review statis, PHP lokal, HTTP dengan sesi dummy, mock database/SQLite dan Chromium offline. Pengujian MariaDB dan HTTP integrasi pada CI lulus 23/23; hosting versi terbaru belum diverifikasi.
+
+### Validasi patch terbaru
+
+- [x] Perbaikan ringkasan pending dan validasi ID/qty, retest lokal 102/102.
+- [ ] CI patch terbaru: 12 DB + 14 integrasi (termasuk tiga assertion baru), Xdebug coverage.
+- [ ] Verifikasi manual/QA dan persetujuan.
 
 ### Status keyword-driven testing
 
@@ -102,7 +110,7 @@ Pengujian tersebut menggunakan review statis, PHP lokal, HTTP dengan sesi dummy,
 | NOT RUN | 49 |
 | **Total** | **56** |
 
-Sebanyak 46 dari 56 test case sudah memiliki kaitan dengan bukti lokal tambahan; 10 belum memiliki bukti tambahan yang sesuai. Status manual tetap dipisahkan dari hasil otomatis. Pemetaan historis lokal tetap disimpan. [Pemetaan CI terbaru](results/2026-12-04-ci/kdt-ci-traceability.csv) menautkan 15 dari 56 kasus ke assertion CI terkait; ini bukan 15 kelulusan manual. Bukti khusus TC-002 sudah tersedia berupa screenshot offline, bukan screenshot hosting.
+Sebanyak **55 dari 56** test case memiliki pemetaan bukti terkait (termasuk FU-009 query lokal). REG-008 menunggu eksekusi CI valid/duplikat. [Pemetaan terbaru](results/2026-12-04-hardening/kdt-evidence-review.csv). Status manual tetap dipisahkan dari hasil otomatis. Pemetaan historis lokal tetap disimpan. [Pemetaan CI terbaru](results/2026-12-04-ci/kdt-ci-traceability.csv) menautkan 15 dari 56 kasus ke assertion CI terkait; ini bukan 15 kelulusan manual. Bukti khusus TC-002 sudah tersedia berupa screenshot offline, bukan screenshot hosting.
 
 ### Status perbaikan bug
 
@@ -112,6 +120,7 @@ Sebanyak 46 dari 56 test case sudah memiliki kaitan dengan bukti lokal tambahan;
 | SRC-005 | Trigger update transaksi | Trigger schema CI PASS; penerapan migrasi produksi belum diverifikasi |
 | SRC-009–011 | Session timeout, ID pengguna dan filter stok | Retest lokal PASS |
 | SRC-012–013 | Akses ekspor dan konsistensi guard session | Retest lokal PASS |
+| SRC-014–015 | Ringkasan pending dan validasi ID/qty | Patch dan 6 pemeriksaan lokal PASS; menunggu CI |
 
 [Review defect setelah CI](results/2026-12-04-ci/defect-ci-review.md) mencatat bukti baru tanpa menutup defect otomatis. Catatan D-01–D-09 tetap tersedia sebagai riwayat temuan.
 
@@ -139,10 +148,10 @@ Paket jadwal 3–6 Desember disiapkan pada 2 Desember dan dikonsolidasikan 4 Des
 | Dokumen | File |
 |---|---|
 | Perencanaan | [Test Plan](docs/test-plan.md) · [Metodologi](docs/methodology-and-standard.md) |
-| Test Case | [Excel](test-cases/test-cases.xlsx) · [CSV awal](test-cases/test-cases.csv) · [KDT](test-cases/keyword-test-cases.csv) |
+| Test Case | [Excel historis](test-cases/test-cases.xlsx) · [Excel pemetaan terbaru](results/2026-12-04-hardening/KDT_Evidence_Latest.xlsx) · [CSV awal](test-cases/test-cases.csv) · [KDT](test-cases/keyword-test-cases.csv) |
 | Keyword-driven testing | [Keyword Library](test-cases/keyword-library.csv) · [Keyword Steps](test-cases/keyword-steps.csv) · [Prosedur](docs/test-procedures.md) |
 | Traceability | [RTM](docs/requirements-traceability-matrix.md) · [Pemetaan hasil KDT](results/2026-12-04-final/kdt-traceability.csv) |
-| Hasil terbaru | [Test Completion Report lokal](results/2026-12-04-final/report.md) · [Retest setelah merge](results/2026-12-04-final/post-merge-retest.txt) |
+| Hasil terbaru | [Test Completion Report terbaru (Word)](results/2026-12-04-hardening/Test_Completion_Report.docx) · [Laporan teknis](results/2026-12-04-hardening/report.md) · [Laporan lokal historis](results/2026-12-04-final/report.md) · [Retest setelah merge](results/2026-12-04-final/post-merge-retest.txt) |
 | Hasil historis | [Daftar laporan](results/README.md) · [Laporan awal](results/Test_Execution_Report.docx) |
 | Bug & evidence | [Bug reports](bug-reports/) · [Screenshot awal](evidence/) · [Screenshot offline terbaru](results/2026-12-04-final/evidence/) |
 | Validasi QA | [Pertanyaan wawancara](interview/qa-interview-questions.md) · [Form validasi](interview/qa-validation-template.md) |
@@ -151,7 +160,7 @@ Paket jadwal 3–6 Desember disiapkan pada 2 Desember dan dikonsolidasikan 4 Des
 ## Metode dan acuan
 
 - Black Box: validasi input, output, navigasi dan fungsi aplikasi.
-- White Box: penelusuran kondisi, query, alur source PHP dan pemeriksaan regresi; branch coverage belum diukur.
+- White Box: penelusuran kondisi, query, alur source PHP dan pemeriksaan regresi; branch coverage Xdebug disiapkan untuk CI; belum ada hasil aktual.
 - Keyword-driven testing: penyusunan langkah menggunakan keyword sesuai konsep ISO/IEC/IEEE 29119-5:2024 (*Software testing — Part 5: Keyword-driven testing*).
 
 Acuan yang tersedia adalah preview 14 halaman sampai klausul 5.2.1. Klausul 6–8 dan lampiran hanya terlihat pada daftar isi. Proyek menggunakan konsep yang dapat diperiksa pada klausul 3–5 dan tidak mengklaim kesesuaian penuh atau tailored conformance terhadap standar.
@@ -160,8 +169,8 @@ Acuan yang tersedia adalah preview 14 halaman sampai klausul 5.2.1. Klausul 6–
 
 | Prioritas | Pekerjaan tersisa | Bukti yang diperlukan |
 |---|---|---|
-| 1 | Database & integrasi CI — selesai | [23 PASS, 0 FAIL](results/2026-12-04-ci/report.md) |
-| 2 | Uji KDT manual dan E2E pada staging | Actual result, status, tester, tanggal dan screenshot; retest bug |
+| 1 | Database & integrasi CI #6 — lulus (versi sebelumnya) | [23 PASS, 0 FAIL](results/2026-12-04-ci/report.md) |
+| 2 | Uji KDT manual dan E2E browser pada staging; konfirmasi CI patch terbaru | Actual result, status, tester, tanggal dan screenshot; retest bug |
 | 3 | Review White Box dan branch coverage | Hasil pengukuran coverage; validasi cabang kritis |
 | 4 | Wawancara dan validasi QA | Jawaban narasumber asli dan tindak lanjut |
 | 5 | Finalisasi laporan | Update workbook, laporan Word, referensi, kontribusi dan persetujuan anggota |

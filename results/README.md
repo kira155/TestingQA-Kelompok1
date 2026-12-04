@@ -35,3 +35,6 @@ CI sudah mencakup empat assertion E2E otomatis; eksekusi manual end-to-end denga
 
 ## CI #6 – 4 Desember 2026
 [Workflow](https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47368928072) · [Laporan dan bukti](2026-12-04-ci/report.md): 12 DB PASS dan 11 integrasi PASS, 0 FAIL.
+
+## Finalisasi teknis – 4 Desember
+[Retest patch terbaru](2026-12-04-hardening/report.md): 102 PASS, 34 PHP lint PASS, 55/56 pemetaan bukti. CI #6 historis 23 PASS; CI patch dan coverage masih pending.

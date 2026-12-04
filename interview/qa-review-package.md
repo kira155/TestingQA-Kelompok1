@@ -19,3 +19,5 @@
 Selamat malam, Kak/Pak/Bu. Kami mahasiswa Teknik Informatika Universitas Pamulang sedang menyelesaikan tugas Testing & Quality Assurance untuk aplikasi Cleaning Service System. Apakah berkenan membantu review singkat test plan, skenario KDT, hasil testing lokal dan bug report kami? Kami ingin meminta masukan terkait kesesuaian pengujian dengan praktik QA di industri. Kami hanya akan mencatat jawaban dan identitas yang diizinkan untuk laporan kuliah. Terima kasih.
 
 Lampirkan `docs/test-plan.md`, `test-cases/keyword-test-cases.csv`, `results/2026-12-04-validation/report.md`, dan contoh bug report. Gunakan `qa-interview-questions.md` dan `qa-validation-template.md` untuk pencatatan jawaban asli. Catat persetujuan publikasi bukti, tanpa menyalin data pribadi yang tidak diperlukan.
+
+Update 4 Desember: [laporan teknis terbaru](../results/2026-12-04-hardening/report.md) mencatat 102 lokal PASS, 15 SRC (dua patch baru menunggu CI), 55/56 pemetaan bukti. Status review eksternal tetap pending.

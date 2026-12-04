@@ -8,9 +8,14 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[2]
-P=argparse.ArgumentParser(); P.add_argument('--php',default='php'); P.add_argument('--out',required=True); a=P.parse_args()
+P=argparse.ArgumentParser(); P.add_argument('--php',default='php'); P.add_argument('--out',required=True); P.add_argument('--coverage-dir'); a=P.parse_args()
 OUT=Path(a.out).resolve(); OUT.mkdir(parents=True,exist_ok=True)
 rows=[]; env={**os.environ,'QA_FIXTURE_PASSWORD':secrets.token_urlsafe(24)}
+php_args=[a.php]
+if a.coverage_dir:
+    coverage=Path(a.coverage_dir).resolve(); coverage.mkdir(parents=True,exist_ok=True)
+    env.update(QA_COVERAGE_DIR=str(coverage),XDEBUG_MODE='coverage')
+    php_args += ['-d','auto_prepend_file='+str(ROOT/'testing/coverage/collect.php')]
 def record(id,expected,actual,ok):
     rows.append([id,expected,str(actual),'PASS' if ok else 'FAIL']); print(*rows[-1],sep=' | ',flush=True)
 def fixture(mode):
@@ -52,7 +57,7 @@ try:
             for i in range(2):
                 with socket.socket() as sock: sock.bind(('127.0.0.1',0)); port=sock.getsockname()[1]
                 log=(OUT/f'php-server-{i+1}.log').open('w'); logs.append(log)
-                p=subprocess.Popen([a.php,'-d',f'session.save_path={tmp}','-S',f'127.0.0.1:{port}','-t',str(ROOT)],env=env,stdout=log,stderr=log); procs.append(p)
+                p=subprocess.Popen([*php_args,'-d',f'session.save_path={tmp}','-S',f'127.0.0.1:{port}','-t',str(ROOT)],env=env,stdout=log,stderr=log); procs.append(p)
                 for j in range(60):
                     try:
                         with socket.create_connection(('127.0.0.1',port),timeout=.2): break
@@ -97,6 +102,35 @@ try:
             expected=[['10','5','5','-','15'],['10','-','-','3','7']]
             actual={'page':pg,'export':exp,'attachment':x.headers.get('Content-Disposition','')}
             record('E2E-003','Monthly page and HTML .xls export quantities agree; attachment',actual,r.status_code==200 and x.status_code==200 and pg==expected and exp==expected and 'attachment' in actual['attachment'])
+            # Invalid item must be rejected by action without DB mutation or HTTP 500.
+            before=fixture('snapshot'); nonexistent=max(int(x['id_barang']) for x in before['barang'])+10000
+            bad=post(s,base,'permintaan',{'action':'buat_permintaan','id_barang':nonexistent,'qty':2,'tanggal':day},pt)
+            bad_page=get(s,base,'pages/permintaan.php'); after=fixture('snapshot')
+            save('invalid-item',bad_page)
+            record('SRC-015','Unknown item redirects with warning; requests unchanged',{'status':bad.status_code,'unchanged':before==after},bad.status_code==302 and bad_page.status_code==200 and 'Barang tidak ditemukan.' in bad_page.text and before==after)
+            # CLI provisioning: valid account, password hash, duplicate rejection, browser guard.
+            env.update(CLEANING_ADMIN_USER='qa_cli_admin',CLEANING_ADMIN_PASSWORD=env['QA_FIXTURE_PASSWORD'])
+            cmd=[*php_args,str(ROOT/'cleaning/scripts/create_admin.php')]
+            created=subprocess.run(cmd,env=env,capture_output=True,text=True,timeout=15)
+            duplicate=subprocess.run(cmd,env=env,capture_output=True,text=True,timeout=15)
+            check=fixture('admin-check'); admin=new_session(); admin_ok=login(admin,base,'qa_cli_admin')
+            blocked=get(admin,base,'scripts/create_admin.php').status_code
+            cli_actual={'created':created.returncode,'duplicate':duplicate.returncode,'role':check['role'],'hash_ok':check['hash_ok'],'login':admin_ok,'http_guard':blocked}
+            record('REG-008','CLI creates hashed admin, rejects duplicate and web access; admin can log in',cli_actual,created.returncode==0 and duplicate.returncode==1 and 'sudah terdaftar' in duplicate.stderr and check=={'role':'admin','hash_ok':True} and admin_ok and blocked==403 and env['CLEANING_ADMIN_PASSWORD'] not in created.stdout+created.stderr+duplicate.stdout+duplicate.stderr)
+            # >60 requests: oldest partial must be counted even outside visible history.
+            snap=fixture('pending-seed')
+            r=get(s,base,'pages/permintaan.php'); incoming=get(s,base,'pages/transaksi_masuk.php'); save('pending-request',r); save('pending-incoming',incoming)
+            def card(resp,label):
+                for c in BeautifulSoup(resp.text,'html.parser').select('.summary-card'):
+                    if c.select_one('small') and c.select_one('small').get_text(strip=True)==label:
+                        return int(c.select_one('strong').get_text(strip=True).replace(',',''))
+                return None
+            expected=[0,0]
+            for req in snap['permintaan']:
+                ref='REQ-'+str(req['id_permintaan']); received=sum(int(tx['qty']) for tx in snap['transaksi'] if tx['jenis']=='masuk' and tx['id_barang']==req['id_barang'] and ((tx['notes'] or '')==ref or (tx['notes'] or '').startswith(ref+' | ')))
+                remaining=max(0,int(req['qty'])-received); expected[0]+=int(remaining>0); expected[1]+=remaining
+            actual={'request':[card(r,'Pending Request'),card(r,'Sisa Belum Masuk')],'incoming':[card(incoming,'Pending Request'),card(incoming,'Total Qty Pending')],'db':expected,'requests':len(snap['permintaan'])}
+            record('FU-009','Both pages equal DB [64,129] with >60 requests and old partial',actual,r.status_code==200 and incoming.status_code==200 and actual['requests']>60 and actual['request']==actual['incoming']==expected==[64,129])
             get(s,base,'auth/logout.php'); r=get(s,base,'pages/dashboard.php'); record('E2E-004','Private dashboard redirects after logout',f'{r.status_code} {r.headers.get("Location")}',r.status_code==302 and r.headers.get('Location')=='/cleaning/auth/login.php')
             (OUT/'db-snapshot.json').write_text(json.dumps(fixture('snapshot'),indent=2),encoding='utf-8')
         finally:

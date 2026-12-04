@@ -21,6 +21,28 @@ if ($mode==='seed') {
         $conn->query("INSERT INTO barang(nama_barang,kategori,satuan,harga_barang,stok_awal,stok_sekarang) VALUES ('QA Request','chemical','pcs',1000,10,10),('QA Out','peralatan','pcs',2000,10,10),('QA Race','chemical','pcs',1000,5,5)");
         $conn->commit();
     } catch (Throwable $e) { $conn->rollback(); throw $e; }
+ } elseif ($mode==='pending-seed') {
+    // Hanya dipanggil setelah skenario integrasi utama, di DB sementara.
+    $user=(int)$conn->query("SELECT id_user FROM users WHERE username='qa_staff_a'")->fetch_assoc()['id_user'];
+    $item=(int)$conn->query("SELECT id_barang FROM barang WHERE nama_barang='QA Out'")->fetch_assoc()['id_barang'];
+    $conn->begin_transaction();
+    try {
+        $ids=[];
+        for ($i=0;$i<65;$i++) {
+            $qty=$i===0?5:2;
+            $conn->query("INSERT INTO permintaan(id_barang,id_user,qty,estimasi_harga,estimasi_total,tanggal,keterangan) VALUES ($item,$user,$qty,2000,".($qty*2000).",CURDATE(),'QA pending fixture')");
+            $ids[]=$conn->insert_id;
+        }
+        foreach ([$ids[0],$ids[64]] as $id) {
+            $conn->query("INSERT INTO transaksi(id_barang,id_user,jenis,qty,harga_satuan,total_harga,tanggal,notes) VALUES ($item,$user,'masuk',2,2000,4000,CURDATE(),'REQ-$id | QA fixture')");
+        }
+        $conn->commit();
+    } catch (Throwable $e) { $conn->rollback(); throw $e; }
+} elseif ($mode==='admin-check') {
+    $st=$conn->prepare("SELECT role,password FROM users WHERE username=?");
+    $username=getenv('CLEANING_ADMIN_USER'); $st->bind_param('s',$username); $st->execute(); $row=$st->get_result()->fetch_assoc();
+    echo json_encode(['role'=>$row['role']??null,'hash_ok'=>$row && $row['password']!==getenv('CLEANING_ADMIN_PASSWORD') && password_verify(getenv('CLEANING_ADMIN_PASSWORD'),$row['password'])],JSON_THROW_ON_ERROR).PHP_EOL;
+    exit;
 } elseif ($mode!=='snapshot') { exit(2); }
 $data=[];
 foreach (['barang','transaksi','permintaan'] as $t) $data[$t]=$conn->query("SELECT * FROM `$t` ORDER BY 1")->fetch_all(MYSQLI_ASSOC);

@@ -47,10 +47,26 @@ function rupiah($angka) {
     return 'Rp ' . number_format($angka, 0, ',', '.');
 }
 
-$totalRequest = count($riwayat);
-$totalQtyDiminta = array_sum(array_column($riwayat, 'diminta'));
-$totalQtyMasuk = array_sum(array_column($riwayat, 'sudah_masuk'));
-$totalSisa = $totalQtyDiminta - $totalQtyMasuk;
+// Ringkasan global: jangan gunakan $riwayat yang dibatasi 60 baris.
+$summary = $conn->query("
+    SELECT COUNT(*) AS total_request,
+           COALESCE(SUM(diminta), 0) AS total_qty,
+           COALESCE(SUM(CASE WHEN diminta > sudah_masuk THEN diminta - sudah_masuk ELSE 0 END), 0) AS total_sisa,
+           COALESCE(SUM(CASE WHEN diminta > sudah_masuk THEN 1 ELSE 0 END), 0) AS total_pending
+    FROM (
+        SELECT p.id_permintaan, p.qty AS diminta, COALESCE(SUM(t.qty), 0) AS sudah_masuk
+        FROM permintaan p
+        JOIN barang b ON b.id_barang = p.id_barang
+        JOIN users u ON u.id_user = p.id_user
+        LEFT JOIN transaksi t ON t.id_barang = p.id_barang AND t.jenis = 'masuk'
+            AND (t.notes = CONCAT('REQ-', p.id_permintaan) OR t.notes LIKE CONCAT('REQ-', p.id_permintaan, ' | %'))
+        GROUP BY p.id_permintaan, p.qty
+    ) AS request_totals
+")->fetch_assoc() ?? [];
+$totalRequest = (int)($summary['total_request'] ?? 0);
+$totalQtyDiminta = (int)($summary['total_qty'] ?? 0);
+$totalSisa = (int)($summary['total_sisa'] ?? 0);
+$totalPending = (int)($summary['total_pending'] ?? 0);
 ?>
 
 <style>
@@ -135,7 +151,7 @@ body {
 
 .summary-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 16px;
 }
@@ -557,6 +573,10 @@ textarea.form-control {
                 <small>Sisa Belum Masuk</small>
                 <strong><?= number_format($totalSisa) ?></strong>
             </div>
+            <div class="summary-card">
+                <small>Pending Request</small>
+                <strong><?= number_format($totalPending) ?></strong>
+            </div>
         </div>
 
         <?php if ($flash): ?>
@@ -657,7 +677,7 @@ textarea.form-control {
                             <i class="bi bi-list-check me-2 text-primary"></i>
                             Riwayat Permintaan
                         </span>
-                        <span class="badge bg-secondary"><?= count($riwayat) ?></span>
+                        <span class="badge bg-secondary" title="Maksimal 60 permintaan terbaru"><?= count($riwayat) ?> terakhir</span>
                     </div>
 
                     <div class="card-body p-0">

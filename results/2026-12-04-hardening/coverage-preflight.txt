@@ -1,0 +1,1 @@
+PASS: coverage summarizer synthetic JSON fixture (line, block, edge union); PHP and Python syntax checked. BLOCKED: actual Xdebug and mysqli not installed locally. Actual coverage awaits CI.

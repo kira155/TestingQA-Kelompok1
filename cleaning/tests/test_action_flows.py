@@ -67,6 +67,23 @@ class Flows(unittest.TestCase):
         r=self.request('unknown'); self.check(r,'danger'); self.assertEqual(r['events'],[])
     def test_3_08_get_denied(self):
         r=run('permintaan',dict(action='buat_permintaan'),method='GET'); self.assertEqual(r['http'],405); self.assertEqual(r['events'],[])
+    def test_3_09_unknown_item(self):
+        r=run('permintaan',dict(action='buat_permintaan',id_barang=99,qty=3)); self.check(r,'danger')
+        self.assertEqual(r['flash']['msg'],'Barang tidak ditemukan.')
+        self.assertEqual(len(records(r['state']['permintaan'])),1)
+        self.assertFalse(any(x.startswith('INSERT INTO permintaan') for x in r['events']))
+    def test_3_10_invalid_item_shape(self):
+        for invalid in (-1, '1abc', [1], '1.5'):
+            with self.subTest(invalid=invalid):
+                r=run('permintaan',dict(action='buat_permintaan',id_barang=invalid,qty=3)); self.check(r,'danger')
+                self.assertEqual(r['events'],[])
+                self.assertEqual(len(records(r['state']['permintaan'])),1)
+    def test_3_11_invalid_qty_shape(self):
+        for invalid in ([3], '3abc', '1.5', -1):
+            with self.subTest(invalid=invalid):
+                r=run('permintaan',dict(action='buat_permintaan',id_barang=1,qty=invalid)); self.check(r,'danger')
+                self.assertEqual(r['events'],[])
+                self.assertEqual(len(records(r['state']['permintaan'])),1)
     def test_4_01_incoming(self):
         r=self.move('masuk',3); self.check(r,'success',13,1); self.assertEqual(records(r['state']['transaksi'])[0]['total_harga'],7500); self.assertIn('commit',r['events'])
     def test_4_02_zero(self):

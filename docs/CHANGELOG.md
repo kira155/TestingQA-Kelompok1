@@ -95,3 +95,9 @@ Source aplikasi disimpan di paket terpisah dari repository laporan QA.
 - Memperbaiki koneksi MariaDB CI dengan `--skip-ssl` pada loopback (commit ad39456).
 - Workflow #5 dan #6 sukses; artifact #6 berisi 12 DB dan 11 integrasi PASS.
 - Menambahkan bukti asli, pemetaan KDT, review defect dan pembaruan laporan. Status manual serta approval tetap pending.
+
+## 4 Desember – finalisasi teknis aktual
+- CI #6 lulus 23/23 pada versi sebelumnya.
+- Perbaiki SRC-014 ringkasan pending dan SRC-015 validasi ID/qty; retest lokal 102 PASS, 34 lint PASS.
+- Siapkan REG-008, FU-009, SRC-015 runtime di CI dan Xdebug coverage; belum dieksekusi versi patch.
+- Pemetaan terkait 55/56; manual dan approval tetap pending.

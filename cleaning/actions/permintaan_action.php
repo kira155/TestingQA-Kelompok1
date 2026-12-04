@@ -12,8 +12,8 @@ $action = $_POST['action'] ?? '';
 
 // ── 1. BUAT PERMINTAAN ─────────────────────────────────────────────────────
 if ($action === 'buat_permintaan') {
-    $id_barang  = (int)($_POST['id_barang'] ?? 0);
-    $qty        = (int)($_POST['qty'] ?? 0);
+    $id_barang  = filter_var($_POST['id_barang'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1, 'max_range'=>2147483647]]);
+    $qty        = filter_var($_POST['qty'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1, 'max_range'=>2147483647]]);
     $tanggal    = $_POST['tanggal'] ?? date('Y-m-d');
     $keterangan = trim($_POST['keterangan'] ?? '');
 
@@ -23,8 +23,17 @@ if ($action === 'buat_permintaan') {
         exit;
     }
 
-    $harga = $conn->query("SELECT harga_barang FROM barang WHERE id_barang = $id_barang")->fetch_assoc();
-    $estimasi_harga = $harga['harga_barang'] ?? 0;
+    $lookup = $conn->prepare('SELECT harga_barang FROM barang WHERE id_barang = ?');
+    $lookup->bind_param('i', $id_barang);
+    $lookup->execute();
+    $harga = $lookup->get_result()->fetch_assoc();
+    $lookup->close();
+    if (!$harga) {
+        $_SESSION['flash'] = ['type' => 'danger', 'msg' => 'Barang tidak ditemukan.'];
+        header('Location: ' . $BACK);
+        exit;
+    }
+    $estimasi_harga = (int)($harga['harga_barang'] ?? 0);
     $estimasi_total = $qty * $estimasi_harga;
 
     $stmt = $conn->prepare(
