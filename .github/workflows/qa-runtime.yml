@@ -53,7 +53,7 @@ jobs:
       - run: python -m pip install requests beautifulsoup4
       - run: |
           mkdir -p qa-ci-evidence
-          mariadb -h "$CLEANING_DB_HOST" -u "$CLEANING_DB_USER" -p"$CLEANING_DB_PASS" "$CLEANING_DB_NAME" < cleaning/database/schema.sql
+          mariadb --skip-ssl -h "$CLEANING_DB_HOST" -u "$CLEANING_DB_USER" -p"$CLEANING_DB_PASS" "$CLEANING_DB_NAME" < cleaning/database/schema.sql
           set -o pipefail
           php testing/mysql/test_database.php 2>&1 | tee qa-ci-evidence/database-console.txt
           python testing/mysql/test_integration.py --out qa-ci-evidence/integration 2>&1 | tee qa-ci-evidence/integration-console.txt
