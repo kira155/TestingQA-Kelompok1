@@ -1,0 +1,26 @@
+# Persetujuan laporan akhir
+
+Cleaning Service System — Kelompok 1, Testing & Quality Assurance, Universitas Pamulang.
+
+**Status: PENDING.** Ini lembar persetujuan, bukan tanda tangan atau pernyataan bahwa anggota telah menyetujui laporan.
+
+| Pihak | Nama | Keputusan (setuju/revisi/ditolak) | Tanggal | Catatan / bukti persetujuan |
+|---|---|---|---|---|
+| Anggota 1 | Abdul Kholik | PENDING | — | — |
+| Anggota 2 | Ahmad Reza | PENDING | — | — |
+| Anggota 3 | Akbar Rusmanto | PENDING | — | — |
+| Anggota 4 | Adjie Febrianto | PENDING | — | — |
+| QA profesional | Belum dikonfirmasi | PENDING | — | — |
+
+## Checklist sebelum approval
+
+- [x] Test plan, test case, keyword dan traceability tersedia.
+- [x] Retest lokal 88 pemeriksaan lulus dan PHP lint lulus.
+- [x] Laporan akhir sementara disusun dengan batasan yang jelas.
+- [ ] Lampirkan hasil database dan integration testing asli.
+- [ ] Selesaikan 56 manual KDT atau dokumentasikan deviasi yang disetujui.
+- [ ] Verifikasi status defect, coverage, dan risiko tersisa.
+- [ ] Catat review QA profesional dan jawaban wawancara sebenarnya.
+- [ ] Konfirmasi kontribusi dan persetujuan semua anggota.
+
+Keputusan saat ini: siap untuk pengujian staging, belum ada approval release produksi atau penerimaan final tugas.

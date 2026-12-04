@@ -1,0 +1,5 @@
+KDT: 56 kasus, 308 langkah, 25 keyword
+Test case CSV: 30 | ID unik: 30
+Evidence tercantum: 36 | PNG tersedia: 37
+Pemeriksaan: ID, status, referensi evidence, tanda tangan PNG, dan tautan Markdown.
+LULUS: konsistensi repository terverifikasi secara lokal.

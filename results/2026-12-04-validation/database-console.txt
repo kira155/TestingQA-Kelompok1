@@ -1,0 +1,2 @@
+BLOCKED: mysqli tidak tersedia
+Exit code: 2

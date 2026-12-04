@@ -39,9 +39,25 @@ Cleaning Service System merupakan aplikasi pengelolaan stok barang cleaning, mul
 - [ ] Verifikasi GitHub Actions dan pengujian MySQL/MariaDB.
 - [ ] Eksekusi ulang KDT manual, E2E, retest integrasi bug dan pengukuran branch coverage.
 - [ ] Wawancara, validasi hasil oleh QA profesional dan persetujuan anggota.
-- [ ] Review dan finalisasi laporan berdasarkan hasil integrasi.
+- [x] Penyusunan laporan akhir sementara dan lembar approval.
+- [ ] Review laporan setelah bukti integrasi dan persetujuan asli diterima.
 
 Checklist ini menunjukkan progres pekerjaan, bukan persentase kelulusan aplikasi.
+
+## Paket validasi akhir (4 Desember)
+
+Retest penuh: **88 PASS, 0 FAIL**; 32 file PHP lulus lint (30 aplikasi/driver + 2 runner DB). Angka ini bukan penambahan test case baru. [Laporan akhir sementara](results/2026-12-04-validation/report.md).
+
+| Tahap | Persiapan | Eksekusi / persetujuan |
+|---|---|---|
+| Database & Integration | 12 DB assertion + 11 pemeriksaan HTTP, CI dan panduan | BLOCKED lokal; menunggu Actions/XAMPP |
+| Manual KDT | 56 kasus, 308 langkah; pencatat dan lembar kerja siap | 7 PARTIAL, 49 NOT RUN historis |
+| QA Professional Validation | Paket review internal, pertanyaan dan form siap | Belum ada validasi eksternal |
+| Final Report & Approval | Laporan sementara dan lembar approval siap | PENDING hasil integrasi dan persetujuan |
+
+- [Panduan database dan integrasi](testing/mysql/README.md)
+- [Panduan manual KDT](docs/manual-kdt-runbook.md) · [Lembar 308 langkah](test-cases/manual-kdt-step-worksheet.csv)
+- [Paket review QA](interview/qa-review-package.md) · [Approval](docs/final-approval.md)
 
 ## Hasil pengujian terbaru
 

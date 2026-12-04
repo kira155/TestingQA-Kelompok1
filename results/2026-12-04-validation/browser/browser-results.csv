@@ -1,0 +1,12 @@
+ID,Expected,Actual,Status,Evidence
+TC-001,Login tampil (HTML offline),Login | Cleaning Stock Management,PASS,evidence/TC-001.png
+TC-002,POST ke halaman sendiri; field dan submit tersedia,"{'method': 'post', 'action': None, 'user': True, 'password': True, 'submit': True}",PASS,evidence/TC-002.png
+TC-003,Form tidak valid,False,PASS,evidence/TC-003.png
+TC-004,Form tidak valid,False,PASS,evidence/TC-004.png
+TC-005,Form tidak valid,False,PASS,evidence/TC-005.png
+TC-014,"Form memiliki barang, jumlah, tanggal dan submit","{'item': True, 'qty': True, 'date': True, 'submit': True}",PASS,evidence/TC-014.png
+TC-014-qty,"[False, False, False, True, True]","[False, False, False, True, True]",PASS,evidence/TC-014-qty.png
+TC-014-date,"[False, True]","[False, True]",PASS,evidence/TC-014-date.png
+TC-021,"Form memiliki barang, jumlah, tanggal dan submit","{'item': True, 'qty': True, 'date': True, 'submit': True}",PASS,evidence/TC-021.png
+TC-021-qty,"[False, False, False, True, True]","[False, False, False, True, True]",PASS,evidence/TC-021-qty.png
+TC-021-date,"[False, True]","[False, True]",PASS,evidence/TC-021-date.png

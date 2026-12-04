@@ -1,0 +1,6 @@
+{
+  "executed": 0,
+  "pass": 0,
+  "fail": 0,
+  "error": "BLOCKED: mysqli, local host and cleaning_qa_test required"
+}

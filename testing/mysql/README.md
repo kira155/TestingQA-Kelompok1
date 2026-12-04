@@ -15,3 +15,18 @@ C:\xampp\php\php.exe testing\mysql\test_database.php
 Gunakan user/password database uji sendiri. Runner menolak DB selain `cleaning_qa_test` atau tabel yang tidak kosong, menggunakan transaksi dan rollback; nomor auto-increment mungkin bertambah. 12 assertion: insert/update/delete trigger, perubahan jenis/item, foreign key, REQ-1 vs REQ-12, saldo, savepoint, dan rollback. Hasil console harus disimpan. Ini belum menguji konkurensi dua sesi HTTP atau E2E aplikasi. GitHub Actions `qa-runtime.yml` disiapkan agar pengujian database juga dapat berjalan pada layanan MariaDB terisolasi. Workflow belum pernah dijalankan di GitHub; status harus dicek setelah upload.
 
 Untuk manual E2E, buat database uji kedua (bukan database runner), import schema dan demo_data, buat akun dengan `cleaning/scripts/create_admin.php` dan registrasi staff, jalankan aplikasi via XAMPP. Uji permintaan 5 unit, terima 3 lalu 2, tolak penerimaan lebih; barang keluar 3 dari stok 10; cek laporan dan file ekspor; uji dua sesi yang meminta stok yang sama. Lakukan 56 KDT menurut `docs/test-procedures.md` dan simpan bukti. Jangan deploy folder pengujian atau fixture ke hosting.
+
+## Runner integrasi HTTP (tambahan 4 Desember)
+
+Setelah `test_database.php` lulus dan tabel tetap kosong, jalankan dari root repository:
+
+```cmd
+set CLEANING_DB_HOST=127.0.0.1
+set CLEANING_DB_NAME=cleaning_qa_test
+set CLEANING_DB_USER=root
+set CLEANING_DB_PASS=
+python -m pip install requests beautifulsoup4
+python testing\mysql\test_integration.py --php C:\xampp\php\php.exe --out results\integration-run
+```
+
+Runner menolak DB yang tidak kosong, host non-loopback atau nama selain `cleaning_qa_test`. Pastikan schema telah diimpor tanpa demo data. Runner membuat akun dummy dengan password acak, dua server HTTP loopback, dan tiga barang; fixture tertinggal untuk audit, sehingga **buat ulang DB uji** sebelum rerun. Jangan gunakan DB produksi. Hasil berupa CSV, summary JSON, snapshot dummy dan HTML laporan (token CSRF field disamarkan). Jangan unggah data yang tidak diizinkan. Tes 11 skenario tersebut belum dijalankan pada MariaDB/MySQL dalam lingkungan pembuat paket; workflow GitHub Actions menjalankan 12 DB assertion, kemudian runner integrasi, lalu menyimpan artifact `qa-database-integration-evidence` meskipun gagal. Periksa job `database` dan unduh artifact sebelum menyatakan hasil PASS.

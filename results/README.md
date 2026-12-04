@@ -29,3 +29,6 @@ Hasil terbaru belum mencakup pengujian manual end-to-end dengan MySQL.
 - [5 Desember 2026 – Barang keluar](2026-12-05/report.md): paket disiapkan dan diuji 2 Desember; hasil lokal, bukan E2E MySQL.
 
 - [6 Desember 2026 – perbaikan dan retest](2026-12-06/report.md): 64 PASS, 0 FAIL pada pemeriksaan lokal; disiapkan 2 Desember.
+
+## Validasi akhir – 4 Desember 2026
+[Laporan sementara](2026-12-04-validation/report.md): retest 88/88 lokal lulus; database dan integrasi asli BLOCKED. Manual dan approval masih pending.
