@@ -1,0 +1,15 @@
+Paket commit 3 Desember 2026; eksekusi persiapan 2 Desember 2026 WIB.
+$ python cleaning/tests/test_action_flows.py 3
+test_3_01_create (__main__.Flows.test_3_01_create) ... ok
+test_3_02_zero_qty (__main__.Flows.test_3_02_zero_qty) ... ok
+test_3_03_missing_item (__main__.Flows.test_3_03_missing_item) ... ok
+test_3_04_delete_unused (__main__.Flows.test_3_04_delete_unused) ... ok
+test_3_05_delete_received (__main__.Flows.test_3_05_delete_received) ... ok
+test_3_06_invalid_csrf (__main__.Flows.test_3_06_invalid_csrf) ... ok
+test_3_07_unknown_action (__main__.Flows.test_3_07_unknown_action) ... ok
+test_3_08_get_denied (__main__.Flows.test_3_08_get_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.078s
+
+OK
