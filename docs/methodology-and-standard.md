@@ -1,5 +1,7 @@
 # Acuan dan metode pengujian
 
+Hasil teknis 5 Desember 2026 tersedia pada [laporan verifikasi](../results/2026-12-05-verifikasi/report.md). Status manual pada catatan di bawah mengikuti pelaksanaan yang didokumentasikan saat itu.
+
 Acuan: ISO/IEC/IEEE 29119-5:2024, *Software and systems engineering — Software testing — Part 5: Keyword-driven testing*, edisi ke-2, Desember 2024.
 
 Acuan yang tersedia adalah preview 14 halaman (sampai klausul 5.2.1). Klausul 6–8 dan lampiran hanya terlihat pada daftar isi. Kelompok menggunakan konsep yang dapat diperiksa pada klausul 3, 4 dan 5; belum mengklaim full maupun tailored conformance karena persyaratan klausul 7 belum dapat diperiksa.

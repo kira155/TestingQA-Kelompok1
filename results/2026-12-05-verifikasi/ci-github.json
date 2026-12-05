@@ -1,0 +1,76 @@
+[
+  {
+    "name": "QA non-performance checks",
+    "run_number": 1,
+    "html_url": "https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47464207358",
+    "head_sha": "cc5a2ff3961c6801eae6d1708a722b4d817da26f",
+    "conclusion": "success",
+    "updated_at": "2026-12-05T01:55:27Z",
+    "jobs": [
+      {
+        "name": "browser (webkit)",
+        "conclusion": "success",
+        "html_url": "https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47464207358/job/145496845384",
+        "failed_steps": []
+      },
+      {
+        "name": "contracts",
+        "conclusion": "success",
+        "html_url": "https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47464207358/job/145496845602",
+        "failed_steps": []
+      },
+      {
+        "name": "browser (firefox)",
+        "conclusion": "success",
+        "html_url": "https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47464207358/job/145496845656",
+        "failed_steps": []
+      },
+      {
+        "name": "browser (chromium)",
+        "conclusion": "success",
+        "html_url": "https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47464207358/job/145496845678",
+        "failed_steps": []
+      }
+    ]
+  },
+  {
+    "name": "QA Repository Integrity",
+    "run_number": 47,
+    "html_url": "https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47464207355",
+    "head_sha": "cc5a2ff3961c6801eae6d1708a722b4d817da26f",
+    "conclusion": "success",
+    "updated_at": "2026-12-05T01:53:47Z",
+    "jobs": [
+      {
+        "name": "Verify QA files",
+        "conclusion": "success",
+        "html_url": "https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47464207355/job/145496845319",
+        "failed_steps": []
+      }
+    ]
+  },
+  {
+    "name": "QA runtime checks",
+    "run_number": 12,
+    "html_url": "https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47464207285",
+    "head_sha": "cc5a2ff3961c6801eae6d1708a722b4d817da26f",
+    "conclusion": "failure",
+    "updated_at": "2026-12-05T01:54:52Z",
+    "jobs": [
+      {
+        "name": "component",
+        "conclusion": "failure",
+        "html_url": "https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47464207285/job/145496845151",
+        "failed_steps": [
+          "Run python scripts/verify_repository.py"
+        ]
+      },
+      {
+        "name": "database",
+        "conclusion": "success",
+        "html_url": "https://github.com/kira155/TestingQA-Kelompok1/actions/runs/47464207285/job/145496845409",
+        "failed_steps": []
+      }
+    ]
+  }
+]

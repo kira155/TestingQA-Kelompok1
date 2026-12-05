@@ -1,0 +1,41 @@
+[
+  {
+    "id": "REC-01",
+    "expected": "Login 302",
+    "actual": 302,
+    "status": "PASS"
+  },
+  {
+    "id": "REC-02",
+    "expected": "Dashboard 200",
+    "actual": 200,
+    "status": "PASS"
+  },
+  {
+    "id": "REC-03",
+    "expected": "Stopped server unavailable",
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "id": "REC-04",
+    "expected": "Dashboard restored using persistent test session",
+    "actual": 200,
+    "status": "PASS"
+  },
+  {
+    "id": "REC-05",
+    "expected": "Logout invalidates access",
+    "actual": 302,
+    "status": "PASS"
+  },
+  {
+    "id": "REC-06",
+    "expected": "New login after recovery",
+    "actual": {
+      "login": 302,
+      "dashboard": 200
+    },
+    "status": "PASS"
+  }
+]

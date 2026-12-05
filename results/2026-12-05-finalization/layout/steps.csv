@@ -1,0 +1,67 @@
+ID,Urutan,Keyword,Parameter,Status,Actual,Evidence
+TC-008,1,PeriksaHalaman,Dashboard; terbuka,PASS,Dashboard; target PHP pages/dashboard.php,
+TC-008,2,PeriksaElemen,"menu, ringkasan, tabel stok, transaksi terakhir; terlihat",PASS,"Menu, ringkasan, tabel tersedia",
+TC-008,3,PeriksaHasil,Dashboard dan menu utama tampil dan dapat dikenali.,PASS,Assertion sebelumnya lulus; hanya DOM fixture,
+TC-008,4,SimpanBukti,TC-008,PASS,Screenshot,evidence/TC-008.png
+TC-013,1,BukaHalaman,Permintaan Barang,PASS,Permintaan Barang,
+TC-013,2,PeriksaHalaman,Permintaan Barang; URL sesuai,PARTIAL,Permintaan Barang; target PHP pages/permintaan.php,
+TC-013,3,BukaHalaman,Barang Masuk,PASS,Barang Masuk,
+TC-013,4,PeriksaHalaman,Barang Masuk; URL sesuai,PARTIAL,Barang Masuk; target PHP pages/transaksi_masuk.php,
+TC-013,5,BukaHalaman,Barang Keluar,PASS,Barang Keluar,
+TC-013,6,PeriksaHalaman,Barang Keluar; URL sesuai,PARTIAL,Barang Keluar; target PHP pages/transaksi_keluar.php,
+TC-013,7,PeriksaHasil,Setiap menu membuka halaman sesuai label.,PASS,Assertion sebelumnya lulus; hanya DOM fixture,
+TC-013,8,SimpanBukti,TC-013,PASS,Screenshot,evidence/TC-013.png
+TC-019,1,CekTampilan,"Barang Masuk; heading, navigasi, dua tabel dan header",PASS,"['Tanggal', 'Barang', 'Diminta', 'Masuk', 'Sisa', 'Status', 'Aksi', 'Tanggal', 'Barang', 'Qty', 'Total', 'Dari', 'Input Oleh']",
+TC-019,2,PeriksaHasil,Halaman tampil dan tabel informasi barang masuk tersedia.,PASS,Assertion sebelumnya lulus; hanya DOM fixture,
+TC-019,3,SimpanBukti,TC-019,PASS,Screenshot,evidence/TC-019.png
+REG-001,1,MasukAkun,staff uji; password,PARTIAL,Sesi fixture Staff disiapkan; login aktual tidak dieksekusi pada suite DOM,
+REG-001,2,CekTampilan,"Dashboard; footer Cleaning Stock Management, tanpa kredit kelompok",PASS,"Cleaning Stock Management
+Sistem Inventaris & Operasional
+Manajemen stok terintegrasi
+© 2026 Cleaning Stock Management",
+REG-001,3,CekTampilan,"Stok Barang; footer Cleaning Stock Management, tanpa kredit kelompok",PASS,"Cleaning Stock Management
+Sistem Inventaris & Operasional
+Manajemen stok terintegrasi
+© 2026 Cleaning Stock Management",
+REG-001,4,CekTampilan,"Permintaan Barang; footer Cleaning Stock Management, tanpa kredit kelompok",PASS,"Cleaning Stock Management
+Sistem Inventaris & Operasional
+Manajemen stok terintegrasi
+© 2026 Cleaning Stock Management",
+REG-001,5,CekTampilan,"Barang Masuk; footer Cleaning Stock Management, tanpa kredit kelompok",PASS,"Cleaning Stock Management
+Sistem Inventaris & Operasional
+Manajemen stok terintegrasi
+© 2026 Cleaning Stock Management",
+REG-001,6,CekTampilan,"Barang Keluar; footer Cleaning Stock Management, tanpa kredit kelompok",PASS,"Cleaning Stock Management
+Sistem Inventaris & Operasional
+Manajemen stok terintegrasi
+© 2026 Cleaning Stock Management",
+REG-001,7,PeriksaHasil,"Footer konsisten, menampilkan “Cleaning Stock Management”, dan tidak menampilkan kredit kelompok",PASS,Assertion sebelumnya lulus; hanya DOM fixture,
+REG-001,8,SimpanBukti,REG-001,PASS,Screenshot,evidence/REG-001.png
+REG-002,1,CekTampilan,"Login; footer baru dan tahun sesuai server, tanpa kredit kelompok",PASS,"Cleaning Stock Management
+Sistem Inventaris & Operasional
+© 2026 Cleaning Stock Management",
+REG-002,2,PeriksaHasil,"Footer produk tampil, tahun sesuai server, tidak ada teks “Created by Kelompok 1”",PASS,Assertion sebelumnya lulus; hanya DOM fixture,
+REG-002,3,SimpanBukti,REG-002,PASS,Screenshot,evidence/REG-002.png
+REG-003,1,UbahViewport,375,PASS,"{'width': 375, 'height': 800}",
+REG-003,2,PeriksaElemen,"footer; terbaca, tidak overflow",PARTIAL,"{'left': 8, 'right': 367, 'width': 375, 'overflow': False, 'text': 'Cleaning Stock Management\nSistem Inventaris & Operasional\nManajemen stok terintegrasi\n© 2026 Cleaning Stock Management'}",
+REG-003,3,UbahViewport,768,PASS,"{'width': 768, 'height': 800}",
+REG-003,4,PeriksaElemen,"footer; terbaca, tidak overflow",PARTIAL,"{'left': 248, 'right': 760, 'width': 768, 'overflow': False, 'text': 'Cleaning Stock Management\nSistem Inventaris & Operasional\nManajemen stok terintegrasi\n© 2026 Cleaning Stock Management'}",
+REG-003,5,PeriksaHasil,Teks footer terbaca; tidak menutup konten; tidak memunculkan horizontal overflow dari footer,PASS,Assertion sebelumnya lulus; hanya DOM fixture,
+REG-003,6,SimpanBukti,REG-003,PASS,Screenshot,evidence/REG-003.png
+REG-004,1,UbahViewport,375,PASS,"{'width': 375, 'height': 800}",
+REG-004,2,KlikTombol,Menu mobile,PASS,true,
+REG-004,3,PeriksaElemen,aria-expanded; true,PASS,true,
+REG-004,4,TekanTombol,Escape,PASS,Escape,
+REG-004,5,PeriksaElemen,aria-expanded; false,PASS,false,
+REG-004,6,KlikTombol,Menu mobile,PASS,true,
+REG-004,7,KlikTombol,area luar,PASS,Outside click event,
+REG-004,8,PeriksaElemen,aria-expanded; false,PASS,false,
+REG-004,9,PeriksaHasil,Menu menutup; atribut `aria-expanded` konsisten,PASS,Assertion sebelumnya lulus; hanya DOM fixture,
+REG-004,10,SimpanBukti,REG-004,PASS,Screenshot,evidence/REG-004.png
+FU-008,1,BukaHalaman,Login,PASS,Login | Cleaning Stock Management,
+FU-008,2,UbahViewport,desktop sekitar 1840,PASS,"{'width': 1840, 'height': 800}",
+FU-008,3,PeriksaElemen,judul; utuh,PARTIAL,"{'left': 752.453125, 'right': 1087.53125, 'width': 1840, 'overflow': False, 'text': 'Cleaning Service System'}",
+FU-008,4,UbahViewport,375,PASS,"{'width': 375, 'height': 800}",
+FU-008,5,PeriksaElemen,judul; utuh,PARTIAL,"{'left': 19.953125, 'right': 355.03125, 'width': 375, 'overflow': False, 'text': 'Cleaning Service System'}",
+FU-008,6,PeriksaHasil,Judul login terbaca utuh tanpa tumpang tindih,PASS,Assertion sebelumnya lulus; hanya DOM fixture,
+FU-008,7,SimpanBukti,FU-008,PASS,Screenshot,evidence/FU-008.png

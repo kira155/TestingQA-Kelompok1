@@ -1,0 +1,23 @@
+{
+  "barang": {
+    "baris": 3,
+    "sha256": "820b0fb65daf2ab31095bee03ffee6a551158906e43131907f383d0cf41f84a6"
+  },
+  "permintaan": {
+    "baris": 66,
+    "sha256": "e7422499dea79510fc079a15de438b352e5f71690acb02328f75da6eb6bf3783"
+  },
+  "transaksi": {
+    "baris": 6,
+    "sha256": "acd9df6b7fffa4b38bbb0a0fd079528de0821354627d06c22a3f89b168cca8e2"
+  },
+  "users": {
+    "baris": 3,
+    "sha256": "2f8c21fc0ae40b313579632644033ec795e3b210e81a1ebe076adb843d84e42a"
+  },
+  "trigger": [
+    "after_transaksi_delete",
+    "after_transaksi_insert",
+    "after_transaksi_update"
+  ]
+}

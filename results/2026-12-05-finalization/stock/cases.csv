@@ -1,0 +1,8 @@
+ID,Status,StepsPassed,StepsTotal,Evidence,Scope
+TC-009,PASS,3,3,evidence/TC-009.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting
+TC-010,PASS,11,11,evidence/TC-010.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting
+TC-011,PASS,8,8,evidence/TC-011.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting
+TC-012,PASS,8,8,evidence/TC-012.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting
+ST-001,PASS,6,6,evidence/ST-001.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting
+ST-002,PASS,6,6,evidence/ST-002.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting
+ST-003,PASS,6,6,evidence/ST-003.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting

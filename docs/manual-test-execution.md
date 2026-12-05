@@ -1,5 +1,7 @@
 # Test Case Manual – Black Box dan Regression (NOT RUN)
 
+Hasil teknis 5 Desember 2026 tersedia pada [laporan verifikasi](../results/2026-12-05-verifikasi/report.md). Status manual pada catatan di bawah mengikuti pelaksanaan yang didokumentasikan saat itu.
+
 **Instruksi:** jalankan pada salinan DB/staging, bukan data produksi. Isi kolom tanggal, tester, Actual Result, Status (PASS/FAIL/BLOCKED), screenshot ID, dan Bug ID berdasarkan fakta. Expected Result adalah **usulan test basis** yang harus ditinjau pemilik aplikasi.
 
 | ID | Requirement | Langkah manual inti | Expected Result | Prioritas | Status |

@@ -1,4 +1,6 @@
 # Gray Box, system dan recovery testing
+
+Untuk hasil versi terbaru, lihat [verifikasi lokal](../../results/2026-12-05-verifikasi/report.md).
 Penguji mengetahui aturan schema, query dan saldo, kemudian memeriksa hasil antarmuka/HTTP. Pemetaan berikut merujuk bukti aktual, bukan tambahan PASS baru.
 
 | ID | Input / tindakan | Cross-check / hasil | Evidence |

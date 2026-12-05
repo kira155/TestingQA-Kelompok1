@@ -1,0 +1,27 @@
+API-01 | 302 dashboard | 302 | PASS
+API-02 | Admin login 302 | 302 | PASS
+API-03 | Guest redirected to login | [302, '/cleaning/auth/login.php'] | PASS
+API-04 | Guest redirected to login | [302, '/cleaning/auth/login.php'] | PASS
+API-05 | Guest redirected to login | [302, '/cleaning/auth/login.php'] | PASS
+API-06 | Guest redirected to login | [302, '/cleaning/auth/login.php'] | PASS
+API-07 | Guest redirected to login | [302, '/cleaning/auth/login.php'] | PASS
+SEC-01 | Staff denied 403 | 403 | PASS
+SEC-02 | Staff denied 403 | 403 | PASS
+SEC-03 | Staff denied 403 | 403 | PASS
+SEC-04 | Staff denied 403 | 403 | PASS
+API-08 | GET mutation 405 | 405 | PASS
+API-09 | GET mutation 405 | 405 | PASS
+SEC-05 | Wrong CSRF 403 | 403 | PASS
+SEC-06 | Wrong CSRF 403 | 403 | PASS
+SEC-07 | Wrong CSRF 403 | 403 | PASS
+SEC-08 | Wrong CSRF 403 | 403 | PASS
+SEC-09 | Wrong CSRF 403 | 403 | PASS
+SEC-10 | No login; marker passed as one bound value | [200, True] | PASS
+SEC-11 | Escaped reflected text, no raw marker | [200, True] | PASS
+SEC-12 | Malformed login rejected without 500 | 200 | PASS
+SEC-13 | Malformed login rejected without 500 | 200 | PASS
+SEC-14 | Malformed registration rejected without 500 | 200 | PASS
+SEC-15 | Non-image rejected before INSERT | [302, True] | PASS
+SEC-16 | Non-image rejected before INSERT | [302, True] | PASS
+SEC-17 | Old session rejected after logout | 302 | PASS
+TOTAL 26 PASS 26 FAIL 0

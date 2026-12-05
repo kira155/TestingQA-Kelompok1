@@ -1,0 +1,85 @@
+<html><head><meta charset="UTF-8"><title>Laporan Bulanan</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+    }
+
+    h3, h4 {
+        text-align: center;
+        margin: 4px 0;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th {
+        background: #d9eaf7;
+        color: #000;
+        font-weight: bold;
+        text-align: center;
+        vertical-align: middle;
+        border: 1px solid #000;
+    }
+
+    td {
+        border: 1px solid #000;
+        padding: 4px;
+        vertical-align: middle;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .text-left {
+        text-align: left;
+    }
+
+    .kategori {
+        background: #eaf2fb;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    .total {
+        background: #d9d9d9;
+        font-weight: bold;
+    }
+
+.uang {
+    mso-number-format:"\@";
+    text-align: right;
+    white-space: nowrap;
+}
+</style>
+</head><body><h3>LAPORAN BARANG CLEANING SERVICE </h3><h4>Desember 2026</h4><br><table><thead>
+<tr>
+    <th rowspan="2">No</th>
+    <th rowspan="2">Kategori</th>
+    <th rowspan="2">Nama Barang</th>
+    <th rowspan="2">Satuan</th>
+    <th rowspan="2">Harga</th>
+    <th rowspan="2">Stok Awal</th>
+    <th colspan="2">Diminta</th>
+    <th colspan="2">Masuk</th>
+    <th colspan="2">Keluar</th>
+    <th colspan="2">Sisa</th>
+</tr>
+<tr>
+    <th>Qty</th>
+    <th>Nilai</th>
+    <th>Qty</th>
+    <th>Nilai</th>
+    <th>Qty</th>
+    <th>Nilai</th>
+    <th>Qty</th>
+    <th>Nilai</th>
+</tr>
+</thead><tbody><tr><td colspan="14" class="kategori text-left">CHEMICAL</td></tr><tr><td class="text-center">1</td><td class="text-left">chemical</td><td class="text-left">Baygon / HIT</td><td class="text-center">pcs</td><td class="uang">&nbsp;Rp 1.000</td><td class="text-right">35</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">35</td><td class="uang">&nbsp;Rp 35.000</td></tr><tr><td class="text-center">2</td><td class="text-left">chemical</td><td class="text-left">Bersama Praktikum</td><td class="text-center">pcs</td><td class="uang">&nbsp;Rp 1.000</td><td class="text-right">5</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">4</td><td class="uang">&nbsp;Rp 4.000</td><td class="text-right">1</td><td class="uang">&nbsp;Rp 1.000</td></tr><tr><td class="text-center">3</td><td class="text-left">chemical</td><td class="text-left">Cairan Praktikum</td><td class="text-center">liter</td><td class="uang">-</td><td class="text-right">5</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">5</td><td class="uang">-</td></tr><tr><td class="text-center">4</td><td class="text-left">chemical</td><td class="text-left">Chinoff 50 EC</td><td class="text-center">pcs</td><td class="uang">&nbsp;Rp 1.000</td><td class="text-right">2</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">2</td><td class="uang">&nbsp;Rp 2.000</td></tr><tr><td class="text-center">5</td><td class="text-left">chemical</td><td class="text-left">Detergen/rinso</td><td class="text-center">pcs</td><td class="uang">&nbsp;Rp 1.000</td><td class="text-right">10</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">2</td><td class="uang">&nbsp;Rp 2.000</td><td class="text-right">8</td><td class="uang">&nbsp;Rp 8.000</td></tr><tr><td class="text-center">6</td><td class="text-left">chemical</td><td class="text-left">Kamper bola</td><td class="text-center">pcs</td><td class="uang">&nbsp;Rp 1.000</td><td class="text-right">4</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">4</td><td class="uang">&nbsp;Rp 4.000</td></tr><tr><td class="text-center">7</td><td class="text-left">chemical</td><td class="text-left">Sabun tangan</td><td class="text-center">pcs</td><td class="uang">&nbsp;Rp 1.000</td><td class="text-right">6</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">6</td><td class="uang">&nbsp;Rp 6.000</td></tr><tr><td class="text-center">8</td><td class="text-left">chemical</td><td class="text-left">Terima Praktikum</td><td class="text-center">pcs</td><td class="uang">&nbsp;Rp 1.000</td><td class="text-right">10</td><td class="text-right">5</td><td class="uang">&nbsp;Rp 5.000</td><td class="text-right">5</td><td class="uang">&nbsp;Rp 5.000</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">15</td><td class="uang">&nbsp;Rp 15.000</td></tr><tr><td colspan="14" class="kategori text-left">PERALATAN</td></tr><tr><td class="text-center">9</td><td class="text-left">peralatan</td><td class="text-left">Keluar Praktikum</td><td class="text-center">pcs</td><td class="uang">&nbsp;Rp 1.000</td><td class="text-right">10</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">3</td><td class="uang">&nbsp;Rp 3.000</td><td class="text-right">7</td><td class="uang">&nbsp;Rp 7.000</td></tr><tr><td class="text-center">10</td><td class="text-left">peralatan</td><td class="text-left">Kifa</td><td class="text-center">pcs</td><td class="uang">&nbsp;Rp 1.000</td><td class="text-right">8</td><td class="text-right">4</td><td class="uang">-</td><td class="text-right">2</td><td class="uang">&nbsp;Rp 2.000</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">10</td><td class="uang">&nbsp;Rp 10.000</td></tr><tr><td class="text-center">11</td><td class="text-left">peralatan</td><td class="text-left">Sapu lantai</td><td class="text-center">pcs</td><td class="uang">&nbsp;Rp 1.000</td><td class="text-right">2</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">-</td><td class="uang">-</td><td class="text-right">2</td><td class="uang">&nbsp;Rp 2.000</td></tr><tr class="total"><td colspan="6" class="text-right">TOTAL</td><td class="text-right">9</td><td class="uang">&nbsp;Rp 5.000</td><td class="text-right">7</td><td class="uang">&nbsp;Rp 7.000</td><td class="text-right">9</td><td class="uang">&nbsp;Rp 9.000</td><td class="text-center">-</td><td class="text-center">-</td></tr></tbody></table><br><br><div>Dicetak: 05/12/2026 14:07:46</div></body></html>

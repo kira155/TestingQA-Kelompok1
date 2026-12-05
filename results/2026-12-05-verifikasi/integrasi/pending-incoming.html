@@ -1,0 +1,3089 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Barang Masuk</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+<style>
+        :root {
+            --sidebar-width: 240px;
+            --sidebar-bg: #1a1f2e;
+            --sidebar-hover: #2d3448;
+            --sidebar-active: #0d6efd;
+            --topbar-height: 56px;
+        }
+
+        body {
+            background: #f4f6fb;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* ── Sidebar ── */
+        #sidebar {
+            width: var(--sidebar-width);
+            min-height: 100vh;
+            background: var(--sidebar-bg);
+            position: fixed;
+            top: 0; left: 0;
+            z-index: 1000;
+            transition: transform .25s ease;
+        }
+
+        #sidebar .brand {
+            height: var(--topbar-height);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        #sidebar .brand span {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: .3px;
+        }
+
+        #sidebar .nav-section {
+            padding: 18px 12px 4px;
+            font-size: .68rem;
+            color: rgba(255,255,255,.35);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #sidebar .nav-link {
+            color: rgba(255,255,255,.65);
+            border-radius: 8px;
+            padding: 9px 14px;
+            margin: 2px 8px;
+            font-size: .875rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all .15s;
+        }
+
+        #sidebar .nav-link:hover {
+            background: var(--sidebar-hover);
+            color: #fff;
+        }
+
+        #sidebar .nav-link.active {
+            background: var(--sidebar-active);
+            color: #fff;
+        }
+
+        #sidebar .nav-link i {
+            font-size: 1rem;
+            width: 18px;
+            text-align: center;
+        }
+
+        /* ── Main area ── */
+        #main-wrapper {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── Topbar ── */
+        #topbar {
+            height: var(--topbar-height);
+            background: #fff;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            gap: 12px;
+        }
+
+        #topbar .page-title {
+            font-weight: 600;
+            font-size: .95rem;
+            color: #212529;
+            flex: 1;
+        }
+
+        #topbar .user-badge {
+            background: #f0f2f5;
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: .8rem;
+            color: #495057;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #topbar .role-badge {
+            font-size: .68rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* ── Content ── */
+        #content {
+            padding: 28px 28px;
+            flex: 1;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 767.98px) {
+            #sidebar { transform: translateX(-100%); }
+            #sidebar.show { transform: translateX(0); }
+            #main-wrapper { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+<div id="sidebar">
+<div class="brand">
+<span><i aria-hidden="true" class="bi bi-box-seam me-2"></i>Cleaning Stock</span>
+</div>
+<!-- Menu Utama -->
+<div class="nav-section">Menu</div>
+<nav aria-label="Menu utama">
+<a class="nav-link" href="/cleaning/pages/dashboard.php">
+<i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+<a class="nav-link" href="/cleaning/pages/stok.php">
+<i class="bi bi-box-seam"></i> Stok Barang
+        </a>
+</nav>
+<!-- Transaksi (staff & admin) -->
+<div class="nav-section">Transaksi</div>
+<nav aria-label="Menu transaksi">
+<a class="nav-link" href="/cleaning/pages/permintaan.php">
+<i class="bi bi-cart-plus"></i> Permintaan Barang
+        </a>
+<a aria-current="page" class="nav-link active" href="/cleaning/pages/transaksi_masuk.php">
+<i class="bi bi-arrow-down-circle"></i> Barang Masuk
+        </a>
+<a class="nav-link" href="/cleaning/pages/transaksi_keluar.php">
+<i class="bi bi-arrow-up-circle"></i> Barang Keluar
+        </a>
+</nav>
+<!-- Admin only -->
+<div style="position:absolute;bottom:0;width:100%;padding:12px 8px;border-top:1px solid rgba(255,255,255,.07);">
+<a class="nav-link text-danger" href="/cleaning/auth/logout.php">
+<i class="bi bi-box-arrow-left"></i> Logout
+        </a>
+</div>
+</div>
+<style>
+:root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --line: #e5eaf1;
+    --success: #198754;
+    --success-soft: #ecfdf3;
+    --warning-soft: #fef3c7;
+    --danger-soft: #fee2e2;
+}
+
+body {
+    background: var(--bg);
+}
+
+#main-wrapper,
+#content {
+    overflow-x: hidden;
+}
+
+#content {
+    padding: 22px;
+}
+
+#topbar {
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 22px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.page-title {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--text);
+}
+
+.user-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    color: #374151;
+}
+
+.role-badge {
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-size: 0.72rem;
+}
+
+.page-intro {
+    margin-bottom: 16px;
+}
+
+.page-intro h5 {
+    color: var(--text);
+    font-size: 1.25rem;
+}
+
+.page-intro small {
+    color: var(--muted);
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.summary-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+}
+
+.summary-card small {
+    display: block;
+    color: var(--muted);
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.summary-card strong {
+    font-size: 1.35rem;
+    color: var(--text);
+}
+
+.modern-card {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+}
+
+.modern-card .card-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+    padding: 16px 18px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.modern-card .card-body {
+    padding: 18px;
+}
+
+.alert {
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+
+.table-responsive-mobile {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table {
+    margin-bottom: 0;
+    font-size: 0.88rem;
+}
+
+.table thead th {
+    background: #f8fafc;
+    color: var(--muted);
+    font-weight: 800;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+    padding: 13px 14px;
+}
+
+.table tbody td {
+    padding: 14px;
+    vertical-align: middle;
+    color: #374151;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.badge {
+    border-radius: 999px;
+    font-weight: 800;
+    padding: 6px 9px;
+}
+
+.badge-soft-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-soft-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-soft-info {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.barang-clickable {
+    cursor: pointer;
+    color: var(--text);
+    font-weight: 800;
+    transition: all 0.2s ease;
+}
+
+.barang-clickable:hover {
+    color: var(--success);
+}
+
+.detail-icon {
+    font-size: 0.78rem;
+    margin-left: 4px;
+    opacity: 0.55;
+}
+
+.btn {
+    border-radius: 12px;
+    font-weight: 700;
+    min-height: 42px;
+}
+
+.btn-sm {
+    border-radius: 999px;
+    min-height: 34px;
+}
+
+.empty-state {
+    padding: 34px 15px;
+    color: #9ca3af;
+}
+
+.form-label {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #374151;
+}
+
+.form-control,
+.form-select {
+    border-radius: 14px;
+    border: 1px solid #dfe5ee;
+    font-size: 0.9rem;
+    padding: 10px 12px;
+    min-height: 44px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--success);
+    box-shadow: 0 0 0 0.18rem rgba(25, 135, 84, 0.12);
+}
+
+.total-box {
+    background: var(--success-soft);
+    border: 1px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-weight: 900;
+    color: #166534;
+}
+
+.modal-content {
+    border: 0;
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 20px;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--line);
+    padding: 16px 20px;
+}
+
+.modal-img {
+    max-width: 100%;
+    max-height: 210px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+}
+
+.detail-table td {
+    padding: 9px 4px;
+    color: #374151;
+}
+
+.detail-table td:first-child {
+    color: var(--muted);
+}
+
+.info-box {
+    border: 1px solid #bbf7d0;
+    border-radius: 16px;
+    background: var(--success-soft);
+    color: #166534;
+}
+
+@media (max-width: 992px) {
+    #content {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    #topbar {
+        padding: 12px 14px;
+    }
+
+    #content {
+        padding: 12px;
+    }
+
+    .page-title {
+        font-size: 1rem;
+    }
+
+    .page-intro {
+        margin-bottom: 14px;
+    }
+
+    .page-intro h5 {
+        font-size: 1.05rem;
+    }
+
+    .page-intro small {
+        font-size: 0.8rem;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 14px;
+    }
+
+    .modern-card {
+        border-radius: 16px;
+    }
+
+    .modern-card .card-header {
+        padding: 14px;
+        font-size: 0.92rem;
+    }
+
+    .modern-card .card-body {
+        padding: 14px;
+    }
+
+    .user-badge {
+        padding: 6px 9px;
+        font-size: 0.78rem;
+        gap: 6px;
+    }
+
+    .role-badge {
+        font-size: 0.65rem;
+        padding: 3px 6px;
+    }
+
+    .table-responsive-mobile {
+        overflow: visible;
+    }
+
+    .table,
+    .table thead,
+    .table tbody,
+    .table th,
+    .table td,
+    .table tr {
+        display: block;
+        width: 100%;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table tbody tr {
+        background: #ffffff;
+        margin: 12px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        padding: 14px;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, .045);
+    }
+
+    .table tbody td {
+        border: none;
+        padding: 8px 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: right !important;
+    }
+
+    .table tbody td::before {
+        content: attr(data-label);
+        font-weight: 800;
+        color: var(--muted);
+        text-align: left;
+        flex: 0 0 38%;
+    }
+
+    .table tbody td.primary-cell {
+        display: block;
+        text-align: left !important;
+        border-bottom: 1px solid #eef2f7;
+        padding-bottom: 12px;
+        margin-bottom: 6px;
+    }
+
+    .table tbody td.primary-cell::before {
+        display: none;
+    }
+
+    .btn-sm,
+    .mobile-full-btn {
+        width: 100%;
+        min-height: 42px;
+        border-radius: 12px;
+    }
+
+    .empty-state {
+        display: block !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        margin: 0 !important;
+    }
+
+    .empty-state td {
+        display: block;
+        text-align: center !important;
+    }
+
+    .empty-state td::before {
+        display: none;
+    }
+
+    .modal-dialog {
+        margin: 10px;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 0.88rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .row {
+        --bs-gutter-x: 0.8rem;
+        --bs-gutter-y: 0.8rem;
+    }
+
+    .user-badge span:first-of-type {
+        max-width: 82px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .modal-body {
+        padding: 16px;
+    }
+
+    .modal-footer {
+        flex-direction: column;
+    }
+
+    .modal-footer .btn {
+        width: 100%;
+    }
+}
+</style>
+<div id="main-wrapper">
+<div class="d-flex align-items-center justify-content-between gap-2" id="topbar">
+<div class="d-flex align-items-center gap-2">
+<button class="btn btn-sm btn-light d-md-none" id="sidebarToggle" type="button">
+<i class="bi bi-list fs-5"></i>
+</button>
+<div class="page-title">Barang Masuk</div>
+</div>
+<div class="user-badge">
+<i class="bi bi-person-circle"></i>
+<span>
+                qa_staff_a            </span>
+<span class="role-badge bg-success text-white">
+                User            </span>
+</div>
+</div>
+<div id="content">
+<div class="page-intro">
+<h5 class="fw-bold mb-0">Barang Masuk</h5>
+<small>Proses permintaan barang yang belum terpenuhi dan pantau riwayat barang masuk.</small>
+</div>
+<div class="summary-grid">
+<div class="summary-card">
+<small>Pending Request</small>
+<strong>64</strong>
+</div>
+<div class="summary-card">
+<small>Total Qty Pending</small>
+<strong>129</strong>
+</div>
+<div class="summary-card">
+<small>Riwayat Barang Masuk</small>
+<strong>4</strong>
+</div>
+</div>
+<div class="row g-3 g-lg-4">
+<div class="col-12 col-lg-5">
+<div class="card modern-card">
+<div class="card-header d-flex align-items-center justify-content-between gap-2">
+<span>
+<i class="bi bi-clipboard-check text-success me-2"></i>
+                            Permintaan Belum Terpenuhi
+                        </span>
+<span class="badge bg-success">64</span>
+</div>
+<div class="card-body p-0">
+<div class="table-responsive-mobile">
+<table class="table table-hover align-middle">
+<thead>
+<tr>
+<th>Tanggal</th>
+<th>Barang</th>
+<th class="text-center">Diminta</th>
+<th class="text-center">Masuk</th>
+<th class="text-center">Sisa</th>
+<th class="text-center">Status</th>
+<th class="text-center">Aksi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                5                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="badge badge-soft-success">
+                                                        2                                                    </span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    3                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-info">
+                                                    Partial                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="5" data-harga="2000" data-id="2" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="3" data-sudah-masuk="2" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="3" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="4" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="5" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="6" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="7" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="8" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="9" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="10" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="11" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="12" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="13" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="14" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="15" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="16" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="17" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="18" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="19" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="20" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="21" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="22" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="23" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="24" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="25" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="26" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="27" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="28" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="29" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="30" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="31" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="32" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="33" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="34" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="35" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="36" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="37" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="38" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="39" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="40" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="41" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="42" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="43" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="44" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="45" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="46" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="47" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="48" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="49" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="50" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="51" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="52" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="53" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="54" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="55" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="56" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="57" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="58" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="59" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="60" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="61" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="62" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="63" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="64" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+<small>05/12/2026</small>
+</td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan · Rp 2.000                                                </small>
+</td>
+<td class="text-center fw-bold" data-label="Diminta">
+                                                2                                            </td>
+<td class="text-center" data-label="Masuk">
+<span class="text-muted">-</span>
+</td>
+<td class="text-center" data-label="Sisa">
+<span class="badge badge-soft-warning">
+                                                    2                                                </span>
+</td>
+<td class="text-center" data-label="Status">
+<span class="badge badge-soft-warning">
+                                                    Pending                                                </span>
+</td>
+<td class="text-center" data-label="Aksi">
+<button class="btn btn-success btn-sm mobile-full-btn btnProsesMasuk" data-barang="QA Out" data-diminta="2" data-harga="2000" data-id="65" data-pemohon="qa_staff_a" data-satuan="pcs" data-sisa="2" data-sudah-masuk="0" type="button">
+<i class="bi bi-box-arrow-in-down"></i>
+<span>Proses</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12 col-lg-7">
+<div class="card modern-card">
+<div class="card-header d-flex align-items-center justify-content-between gap-2">
+<span>
+<i class="bi bi-clock-history text-success me-2"></i>
+                            Riwayat Barang Masuk
+                        </span>
+<span class="badge bg-secondary">4</span>
+</div>
+<div class="card-body p-0">
+<div class="table-responsive-mobile">
+<table class="table table-hover align-middle">
+<thead>
+<tr>
+<th>Tanggal</th>
+<th>Barang</th>
+<th class="text-center">Qty</th>
+<th class="text-center">Total</th>
+<th>Dari</th>
+<th>Input Oleh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+                                                05/12/2026                                            </td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan                                                </small>
+</td>
+<td class="text-center fw-bold text-success" data-label="Qty">
+                                                2                                            </td>
+<td class="text-center fw-bold text-nowrap" data-label="Total">
+                                                Rp 4.000                                            </td>
+<td data-label="Dari">
+<span class="badge badge-soft-info">
+                                                        REQ-66                                                    </span>
+</td>
+<td class="text-nowrap" data-label="Input Oleh">
+                                                qa_staff_a                                            </td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+                                                05/12/2026                                            </td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 2.000" data-id="4" data-kategori="peralatan" data-nama="QA Out" data-satuan="pcs" data-stok="11" onclick="showDetailBarang(this)">
+                                                    QA Out                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    peralatan                                                </small>
+</td>
+<td class="text-center fw-bold text-success" data-label="Qty">
+                                                2                                            </td>
+<td class="text-center fw-bold text-nowrap" data-label="Total">
+                                                Rp 4.000                                            </td>
+<td data-label="Dari">
+<span class="badge badge-soft-info">
+                                                        REQ-2                                                    </span>
+</td>
+<td class="text-nowrap" data-label="Input Oleh">
+                                                qa_staff_a                                            </td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+                                                05/12/2026                                            </td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 1.000" data-id="3" data-kategori="chemical" data-nama="QA Request" data-satuan="pcs" data-stok="15" onclick="showDetailBarang(this)">
+                                                    QA Request                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    chemical                                                </small>
+</td>
+<td class="text-center fw-bold text-success" data-label="Qty">
+                                                2                                            </td>
+<td class="text-center fw-bold text-nowrap" data-label="Total">
+                                                Rp 2.000                                            </td>
+<td data-label="Dari">
+<span class="badge badge-soft-info">
+                                                        REQ-1                                                    </span>
+</td>
+<td class="text-nowrap" data-label="Input Oleh">
+                                                qa_staff_a                                            </td>
+</tr>
+<tr>
+<td class="text-nowrap" data-label="Tanggal">
+                                                05/12/2026                                            </td>
+<td class="primary-cell" data-label="Barang">
+<span class="barang-clickable" data-gambar="" data-harga="Rp 1.000" data-id="3" data-kategori="chemical" data-nama="QA Request" data-satuan="pcs" data-stok="15" onclick="showDetailBarang(this)">
+                                                    QA Request                                                    <i class="bi bi-info-circle detail-icon"></i>
+</span>
+<small class="text-muted d-block">
+                                                    chemical                                                </small>
+</td>
+<td class="text-center fw-bold text-success" data-label="Qty">
+                                                3                                            </td>
+<td class="text-center fw-bold text-nowrap" data-label="Total">
+                                                Rp 3.000                                            </td>
+<td data-label="Dari">
+<span class="badge badge-soft-info">
+                                                        REQ-1                                                    </span>
+</td>
+<td class="text-nowrap" data-label="Input Oleh">
+                                                qa_staff_a                                            </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="modal fade" id="modalProsesMasuk" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header bg-white">
+<h5 class="modal-title text-success fw-bold">
+<i class="bi bi-box-arrow-in-down me-2"></i>
+                    Proses Barang Masuk
+                </h5>
+<button class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<form action="/cleaning/actions/permintaan_action.php" method="POST">
+<input name="csrf_token" type="hidden" value="[REDACTED]"/> <input name="action" type="hidden" value="catat_masuk"/>
+<input id="modalIdPermintaan" name="id_permintaan" type="hidden"/>
+<div class="modal-body">
+<div class="alert info-box mb-3">
+<strong id="modalNamaBarang"></strong><br/>
+<small>Pemohon: <span id="modalPemohon"></span></small><br/>
+<small>Diminta: <span id="modalDiminta"></span> <span id="modalSatuan"></span></small><br/>
+<small>Sudah masuk: <span id="modalSudahMasuk"></span></small><br/>
+<small>Harga/unit: <span id="modalHarga"></span></small><br/>
+<small class="fw-bold text-warning">Sisa: <span id="modalSisa"></span></small>
+</div>
+<div class="mb-3">
+<label class="form-label">
+                            Jumlah Masuk <span class="text-danger">*</span>
+</label>
+<input class="form-control" id="modalQtyMasuk" min="1" name="qty_masuk" required="" step="1" type="number"/>
+<div class="form-text text-muted">
+<i class="bi bi-info-circle"></i>
+                            Maksimal sisa belum masuk: <strong id="maxSisa">0</strong>
+</div>
+</div>
+<div class="mb-3">
+<label class="form-label">Total Nilai</label>
+<div class="total-box" id="modalTotalNilai">-</div>
+</div>
+<div class="mb-3">
+<label class="form-label">Tanggal Masuk</label>
+<input class="form-control" name="tanggal_masuk" required="" type="date" value="2026-12-05"/>
+</div>
+<div class="mb-3">
+<label class="form-label">Catatan</label>
+<textarea class="form-control" name="notes" placeholder="Contoh: Barang sudah diterima" rows="3"></textarea>
+</div>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary px-4" data-bs-dismiss="modal" type="button">
+                        Batal
+                    </button>
+<button class="btn btn-success px-4" type="submit">
+                        Simpan Barang Masuk
+                    </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<div class="modal fade" id="modalDetailBarang" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header bg-white">
+<h5 class="modal-title text-primary fw-bold">
+<i class="bi bi-box-seam me-2"></i>
+                    Detail Barang
+                </h5>
+<button class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<div class="text-center mb-3">
+<img alt="Foto Barang" class="modal-img" id="detailGambar" src="/cleaning/assets/img/no-image.png"/>
+</div>
+<table class="table table-borderless detail-table">
+<tr>
+<td style="width: 38%"><strong>Nama Barang</strong></td>
+<td>: <span id="detailNamaBarang">-</span></td>
+</tr>
+<tr>
+<td><strong>Kategori</strong></td>
+<td>: <span id="detailKategori">-</span></td>
+</tr>
+<tr>
+<td><strong>Satuan</strong></td>
+<td>: <span id="detailSatuan">-</span></td>
+</tr>
+<tr>
+<td><strong>Harga Barang</strong></td>
+<td>: <span id="detailHarga">-</span></td>
+</tr>
+<tr>
+<td><strong>Stok Saat Ini</strong></td>
+<td>: <span id="detailStok">-</span></td>
+</tr>
+</table>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary px-4" data-bs-dismiss="modal" type="button">
+                    Tutup
+                </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+function showDetailBarang(element) {
+    const nama = element.dataset.nama || '-';
+    const satuan = element.dataset.satuan || '-';
+    const harga = element.dataset.harga || '-';
+    const stok = element.dataset.stok || '0';
+    const kategori = element.dataset.kategori || '-';
+    const gambar = element.dataset.gambar || '';
+
+    document.getElementById('detailNamaBarang').textContent = nama;
+    document.getElementById('detailKategori').textContent = kategori;
+    document.getElementById('detailSatuan').textContent = satuan;
+    document.getElementById('detailHarga').textContent = harga;
+    document.getElementById('detailStok').textContent = stok;
+
+    const imgElement = document.getElementById('detailGambar');
+
+    if (gambar !== '') {
+        imgElement.src = '/cleaning/uploads/' + gambar;
+        imgElement.onerror = function() {
+            this.onerror = null;
+            this.src = '/cleaning/assets/img/no-image.png';
+        };
+    } else {
+        imgElement.src = '/cleaning/assets/img/no-image.png';
+    }
+
+    new bootstrap.Modal(document.getElementById('modalDetailBarang')).show();
+}
+
+document.querySelectorAll('.btnProsesMasuk').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const sisa = parseInt(this.dataset.sisa) || 0;
+        const harga = parseInt(this.dataset.harga) || 0;
+
+        document.getElementById('modalIdPermintaan').value = this.dataset.id;
+        document.getElementById('modalNamaBarang').textContent = this.dataset.barang;
+        document.getElementById('modalPemohon').textContent = this.dataset.pemohon;
+        document.getElementById('modalDiminta').textContent = this.dataset.diminta;
+        document.getElementById('modalSudahMasuk').textContent = this.dataset.sudahMasuk;
+        document.getElementById('modalSisa').textContent = sisa;
+        document.getElementById('modalSatuan').textContent = this.dataset.satuan;
+        document.getElementById('modalHarga').textContent = 'Rp ' + new Intl.NumberFormat('id-ID').format(harga);
+        document.getElementById('maxSisa').textContent = sisa;
+
+        const qtyInput = document.getElementById('modalQtyMasuk');
+        const totalNilaiElement = document.getElementById('modalTotalNilai');
+
+        qtyInput.value = '';
+        qtyInput.placeholder = 'Maksimal ' + sisa;
+        qtyInput.max = sisa;
+        qtyInput.min = 1;
+        totalNilaiElement.innerHTML = '-';
+
+        qtyInput.oninput = function() {
+            let val = parseInt(this.value) || 0;
+
+            if (val > sisa) {
+                val = sisa;
+                this.value = val;
+            }
+
+            totalNilaiElement.innerHTML = val >= 1
+                ? 'Rp ' + new Intl.NumberFormat('id-ID').format(val * harga)
+                : '-';
+        };
+
+        new bootstrap.Modal(document.getElementById('modalProsesMasuk')).show();
+    });
+});
+</script>
+<style>
+    .app-footer {
+        margin: 20px 0 0 var(--sidebar-width, 240px);
+        padding: 20px 28px;
+        background: #ffffff;
+        border-top: 1px solid #e5eaf1;
+        color: #64748b;
+        font-size: 0.82rem;
+    }
+    .app-footer-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .app-footer-brand { display: flex; align-items: center; gap: 11px; }
+    .app-footer-logo {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 11px;
+        font-size: 1.08rem;
+    }
+    .app-footer-name { color: #17243b; font-size: 0.88rem; font-weight: 700; }
+    .app-footer-caption { font-size: 0.74rem; margin-top: 2px; }
+    .app-footer-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .app-footer-status { color: #475569; display: inline-flex; align-items: center; gap: 6px; }
+    .app-footer-status i { color: #16a34a; }
+    .app-footer-copy { color: #64748b; }
+    @media (max-width: 767.98px) {
+        .app-footer { margin-left: 0; padding: 18px 20px; }
+        .app-footer-inner { align-items: flex-start; flex-direction: column; gap: 14px; }
+        .app-footer-meta { gap: 8px 14px; }
+    }
+</style>
+<footer aria-label="Informasi aplikasi" class="app-footer" role="contentinfo">
+<div class="app-footer-inner">
+<div class="app-footer-brand">
+<span aria-hidden="true" class="app-footer-logo"><i class="bi bi-box-seam"></i></span>
+<div>
+<div class="app-footer-name">Cleaning Stock Management</div>
+<div class="app-footer-caption">Sistem Inventaris &amp; Operasional</div>
+</div>
+</div>
+<div class="app-footer-meta">
+<span class="app-footer-status"><i aria-hidden="true" class="bi bi-shield-check"></i> Manajemen stok terintegrasi</span>
+<span class="app-footer-copy">© 2026 Cleaning Stock Management</span>
+</div>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    if (sidebarToggle && sidebar) {
+        sidebarToggle.setAttribute('type', 'button');
+        sidebarToggle.setAttribute('aria-controls', 'sidebar');
+        sidebarToggle.setAttribute('aria-label', 'Buka atau tutup menu navigasi');
+        sidebarToggle.setAttribute('aria-expanded', 'false');
+
+        const closeSidebar = () => {
+            sidebar.classList.remove('show');
+            sidebarToggle.setAttribute('aria-expanded', 'false');
+        };
+        sidebarToggle.addEventListener('click', function () {
+            const isOpen = sidebar.classList.toggle('show');
+            sidebarToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') closeSidebar();
+        });
+        document.addEventListener('click', function (event) {
+            if (window.innerWidth < 768 && sidebar.classList.contains('show') &&
+                !sidebar.contains(event.target) && !sidebarToggle.contains(event.target)) {
+                closeSidebar();
+            }
+        });
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= 768) closeSidebar();
+        });
+    }
+
+    if (typeof bootstrap !== 'undefined') {
+        document.querySelectorAll('.alert.show').forEach(function (alert) {
+            window.setTimeout(function () {
+                if (alert.isConnected && alert.classList.contains('show')) {
+                    bootstrap.Alert.getOrCreateInstance(alert).close();
+                }
+            }, 5000);
+        });
+    }
+});
+</script>
+</body>
+</html>

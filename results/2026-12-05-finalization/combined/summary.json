@@ -1,0 +1,14 @@
+{
+  "cases": {
+    "PASS": 38,
+    "PARTIAL": 4,
+    "NOT RUN": 14
+  },
+  "steps": {
+    "PASS": 199,
+    "PARTIAL": 8,
+    "NOT RUN": 101
+  },
+  "total_cases": 56,
+  "total_steps": 308
+}

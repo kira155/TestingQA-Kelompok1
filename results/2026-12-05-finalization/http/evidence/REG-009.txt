@@ -1,0 +1,808 @@
+HTTP 302 dashboard; GET dashboard 200
+HTTP 302; Location /cleaning/pages/dashboard.php
+Halaman sesuai ekspektasi
+Semua assertion sebelumnya lulus
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-width: 240px;
+            --sidebar-bg: #1a1f2e;
+            --sidebar-hover: #2d3448;
+            --sidebar-active: #0d6efd;
+            --topbar-height: 56px;
+        }
+
+        body {
+            background: #f4f6fb;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* ── Sidebar ── */
+        #sidebar {
+            width: var(--sidebar-width);
+            min-height: 100vh;
+            background: var(--sidebar-bg);
+            position: fixed;
+            top: 0; left: 0;
+            z-index: 1000;
+            transition: transform .25s ease;
+        }
+
+        #sidebar .brand {
+            height: var(--topbar-height);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        #sidebar .brand span {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: .3px;
+        }
+
+        #sidebar .nav-section {
+            padding: 18px 12px 4px;
+            font-size: .68rem;
+            color: rgba(255,255,255,.35);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #sidebar .nav-link {
+            color: rgba(255,255,255,.65);
+            border-radius: 8px;
+            padding: 9px 14px;
+            margin: 2px 8px;
+            font-size: .875rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all .15s;
+        }
+
+        #sidebar .nav-link:hover {
+            background: var(--sidebar-hover);
+            color: #fff;
+        }
+
+        #sidebar .nav-link.active {
+            background: var(--sidebar-active);
+            color: #fff;
+        }
+
+        #sidebar .nav-link i {
+            font-size: 1rem;
+            width: 18px;
+            text-align: center;
+        }
+
+        /* ── Main area ── */
+        #main-wrapper {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── Topbar ── */
+        #topbar {
+            height: var(--topbar-height);
+            background: #fff;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            gap: 12px;
+        }
+
+        #topbar .page-title {
+            font-weight: 600;
+            font-size: .95rem;
+            color: #212529;
+            flex: 1;
+        }
+
+        #topbar .user-badge {
+            background: #f0f2f5;
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: .8rem;
+            color: #495057;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #topbar .role-badge {
+            font-size: .68rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* ── Content ── */
+        #content {
+            padding: 28px 28px;
+            flex: 1;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            #sidebar { transform: translateX(-100%); }
+            #sidebar.show { transform: translateX(0); }
+            #main-wrapper { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+<div id="sidebar">
+    <div class="brand">
+        <span><i class="bi bi-box-seam me-2" aria-hidden="true"></i>Cleaning Stock</span>
+    </div>
+
+    <!-- Menu Utama -->
+    <div class="nav-section">Menu</div>
+    <nav aria-label="Menu utama">
+        
+        <a href='/cleaning/pages/dashboard.php' class='nav-link active' aria-current="page">
+            <i class='bi bi-speedometer2'></i> Dashboard
+        </a>
+            
+        <a href='/cleaning/pages/stok.php' class='nav-link '>
+            <i class='bi bi-box-seam'></i> Stok Barang
+        </a>
+        </nav>
+
+    <!-- Transaksi (staff & admin) -->
+    <div class="nav-section">Transaksi</div>
+    <nav aria-label="Menu transaksi">
+        
+        <a href='/cleaning/pages/permintaan.php' class='nav-link '>
+            <i class='bi bi-cart-plus'></i> Permintaan Barang
+        </a>
+            
+        <a href='/cleaning/pages/transaksi_masuk.php' class='nav-link '>
+            <i class='bi bi-arrow-down-circle'></i> Barang Masuk
+        </a>
+            
+        <a href='/cleaning/pages/transaksi_keluar.php' class='nav-link '>
+            <i class='bi bi-arrow-up-circle'></i> Barang Keluar
+        </a>
+        </nav>
+
+    <!-- Admin only -->
+    
+    <div style="position:absolute;bottom:0;width:100%;padding:12px 8px;border-top:1px solid rgba(255,255,255,.07);">
+        <a href="/cleaning/auth/logout.php" class="nav-link text-danger">
+            <i class="bi bi-box-arrow-left"></i> Logout
+        </a>
+    </div>
+</div>
+<style>
+body {
+    background: #f6f8fb;
+}
+
+#main-wrapper,
+#content {
+    overflow-x: hidden;
+}
+
+#content {
+    padding: 22px;
+}
+
+#topbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e9edf3;
+    padding: 14px 22px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.page-title {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #1f2937;
+}
+
+.user-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f3f6fa;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    color: #374151;
+}
+
+.role-badge {
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-size: 0.72rem;
+}
+
+.dashboard-title {
+    margin-bottom: 18px;
+}
+
+.dashboard-title h5 {
+    color: #111827;
+}
+
+.dashboard-title small {
+    color: #6b7280;
+}
+
+.stat-card {
+    border: 0;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    transition: all 0.22s ease;
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09);
+}
+
+.stat-card .card-body {
+    padding: 18px;
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.stat-label {
+    color: #6b7280;
+    font-size: 0.82rem;
+    margin-bottom: 2px;
+}
+
+.stat-value {
+    color: #111827;
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.card {
+    border-radius: 18px;
+}
+
+.table-card {
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.table-card .card-header {
+    background: #ffffff;
+    border-bottom: 1px solid #edf1f7;
+    padding: 16px 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.table-responsive-mobile {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+.table thead th {
+    background: #f9fafb;
+    color: #6b7280;
+    font-weight: 700;
+    border-bottom: 1px solid #edf1f7;
+    white-space: nowrap;
+    padding: 13px 14px;
+}
+
+.table tbody td {
+    padding: 13px 14px;
+    vertical-align: middle;
+    color: #374151;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.badge {
+    border-radius: 999px;
+    font-weight: 600;
+    padding: 6px 9px;
+}
+
+.bg-orange-soft {
+    background: rgba(253, 126, 20, 0.12);
+    color: #fd7e14;
+}
+
+.bg-primary-soft {
+    background: rgba(13, 110, 253, 0.12);
+    color: #0d6efd;
+}
+
+.bg-success-soft {
+    background: rgba(25, 135, 84, 0.12);
+    color: #198754;
+}
+
+.bg-danger-soft {
+    background: rgba(220, 53, 69, 0.12);
+    color: #dc3545;
+}
+
+.bg-warning-soft {
+    background: rgba(255, 193, 7, 0.18);
+    color: #b58100;
+}
+
+.bg-info-soft {
+    background: rgba(13, 202, 240, 0.14);
+    color: #0aa2c0;
+}
+
+.empty-state {
+    padding: 35px 15px;
+    color: #9ca3af;
+}
+
+.text-truncate-note {
+    max-width: 180px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 992px) {
+    #content {
+        padding: 18px;
+    }
+
+    .stat-card .card-body {
+        padding: 15px;
+    }
+
+    .icon-box {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        font-size: 1.2rem;
+    }
+
+    .stat-value {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 768px) {
+    #topbar {
+        padding: 12px 14px;
+    }
+
+    #content {
+        padding: 14px;
+    }
+
+    .page-title {
+        font-size: 1rem;
+    }
+
+    .dashboard-title {
+        margin-bottom: 14px;
+    }
+
+    .dashboard-title h5 {
+        font-size: 1rem;
+    }
+
+    .dashboard-title small {
+        font-size: 0.78rem;
+    }
+
+    .user-badge {
+        padding: 6px 9px;
+        font-size: 0.78rem;
+        gap: 6px;
+    }
+
+    .role-badge {
+        font-size: 0.65rem;
+        padding: 3px 6px;
+    }
+
+    .stat-card {
+        border-radius: 15px;
+    }
+
+    .stat-card .card-body {
+        padding: 13px;
+        gap: 10px !important;
+    }
+
+    .icon-box {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border-radius: 12px;
+        font-size: 1.05rem;
+    }
+
+    .stat-label {
+        font-size: 0.72rem;
+    }
+
+    .stat-value {
+        font-size: 1.12rem;
+    }
+
+    .table-card {
+        border-radius: 15px;
+    }
+
+    .table-card .card-header {
+        padding: 13px 14px;
+        font-size: 0.9rem;
+    }
+
+    .table {
+        min-width: 720px;
+        font-size: 0.8rem;
+    }
+
+    .table thead th,
+    .table tbody td {
+        padding: 10px 11px;
+    }
+
+    .badge {
+        font-size: 0.7rem;
+        padding: 5px 7px;
+    }
+}
+
+@media (max-width: 576px) {
+    #content {
+        padding: 12px;
+    }
+
+    .row {
+        --bs-gutter-x: 0.7rem;
+        --bs-gutter-y: 0.7rem;
+    }
+
+    .stat-card .card-body {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .icon-box {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 0.95rem;
+    }
+
+    .stat-label {
+        font-size: 0.68rem;
+    }
+
+    .stat-value {
+        font-size: 1rem;
+    }
+
+    .text-truncate-note {
+        max-width: 120px;
+    }
+}
+</style>
+
+<div id="main-wrapper">
+
+    <div id="topbar" class="d-flex align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-light d-md-none" id="sidebarToggle">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+            <div class="page-title">Dashboard</div>
+        </div>
+
+        <div class="user-badge">
+            <i class="bi bi-person-circle"></i>
+            <span class="d-none d-sm-inline">
+                qa_staff            </span>
+            <span class="d-inline d-sm-none">
+                qa_staff            </span>
+            <span class="role-badge bg-success text-white">
+                User            </span>
+        </div>
+    </div>
+
+    <div id="content">
+
+        <div class="dashboard-title">
+            <h5 class="fw-bold mb-0">Ringkasan Sistem</h5>
+            <small>Monitoring stok barang dan transaksi secara real-time</small>
+        </div>
+
+        <div class="row mb-3 mb-md-4">
+            <div class="col-6 col-xl-3">
+                <div class="card stat-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="icon-box bg-primary-soft">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                        <div>
+                            <div class="stat-label">Total Barang</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+                <div class="card stat-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="icon-box bg-danger-soft">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                        <div>
+                            <div class="stat-label">Stok Habis</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+                <div class="card stat-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="icon-box bg-warning-soft">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+                        <div>
+                            <div class="stat-label">Stok Menipis</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+                <div class="card stat-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="icon-box bg-success-soft">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <div>
+                            <div class="stat-label">Stok Cukup</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-3 mb-md-4">
+            <div class="col-12 col-md-4">
+                <div class="card stat-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="icon-box bg-info-soft">
+                            <i class="bi bi-arrow-down-circle"></i>
+                        </div>
+                        <div>
+                            <div class="stat-label">Masuk Bulan Ini</div>
+                            <div class="stat-value">
+                                0 unit
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card stat-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="icon-box bg-orange-soft">
+                            <i class="bi bi-arrow-up-circle"></i>
+                        </div>
+                        <div>
+                            <div class="stat-label">Keluar Bulan Ini</div>
+                            <div class="stat-value">
+                                0 unit
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card stat-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="icon-box bg-primary-soft">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+                        <div>
+                            <div class="stat-label">Transaksi Hari Ini</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="card table-card">
+            <div class="card-header">
+                <i class="bi bi-clock-history me-2 text-primary"></i>
+                10 Transaksi Terakhir
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive-mobile">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Barang</th>
+                                <th>Jenis</th>
+                                <th class="text-center">Qty</th>
+                                <th>Input Oleh</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                                        <tr>
+                                <td colspan="6" class="text-center empty-state">
+                                    <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                                    Belum ada transaksi.
+                                </td>
+                            </tr>
+                                                    </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .app-footer {
+        margin: 20px 0 0 var(--sidebar-width, 240px);
+        padding: 20px 28px;
+        background: #ffffff;
+        border-top: 1px solid #e5eaf1;
+        color: #64748b;
+        font-size: 0.82rem;
+    }
+    .app-footer-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .app-footer-brand { display: flex; align-items: center; gap: 11px; }
+    .app-footer-logo {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 11px;
+        font-size: 1.08rem;
+    }
+    .app-footer-name { color: #17243b; font-size: 0.88rem; font-weight: 700; }
+    .app-footer-caption { font-size: 0.74rem; margin-top: 2px; }
+    .app-footer-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .app-footer-status { color: #475569; display: inline-flex; align-items: center; gap: 6px; }
+    .app-footer-status i { color: #16a34a; }
+    .app-footer-copy { color: #64748b; }
+    @media (max-width: 767.98px) {
+        .app-footer { margin-left: 0; padding: 18px 20px; }
+        .app-footer-inner { align-items: flex-start; flex-direction: column; gap: 14px; }
+        .app-footer-meta { gap: 8px 14px; }
+    }
+</style>
+
+<footer class="app-footer" role="contentinfo" aria-label="Informasi aplikasi">
+    <div class="app-footer-inner">
+        <div class="app-footer-brand">
+            <span class="app-footer-logo" aria-hidden="true"><i class="bi bi-box-seam"></i></span>
+            <div>
+                <div class="app-footer-name">Cleaning Stock Management</div>
+                <div class="app-footer-caption">Sistem Inventaris &amp; Operasional</div>
+            </div>
+        </div>
+        <div class="app-footer-meta">
+            <span class="app-footer-status"><i class="bi bi-shield-check" aria-hidden="true"></i> Manajemen stok terintegrasi</span>
+            <span class="app-footer-copy">&copy; 2026 Cleaning Stock Management</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    if (sidebarToggle && sidebar) {
+        sidebarToggle.setAttribute('type', 'button');
+        sidebarToggle.setAttribute('aria-controls', 'sidebar');
+        sidebarToggle.setAttribute('aria-label', 'Buka atau tutup menu navigasi');
+        sidebarToggle.setAttribute('aria-expanded', 'false');
+
+        const closeSidebar = () => {
+            sidebar.classList.remove('show');
+            sidebarToggle.setAttribute('aria-expanded', 'false');
+        };
+        sidebarToggle.addEventListener('click', function () {
+            const isOpen = sidebar.classList.toggle('show');
+            sidebarToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') closeSidebar();
+        });
+        document.addEventListener('click', function (event) {
+            if (window.innerWidth < 768 && sidebar.classList.contains('show') &&
+                !sidebar.contains(event.target) && !sidebarToggle.contains(event.target)) {
+                closeSidebar();
+            }
+        });
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= 768) closeSidebar();
+        });
+    }
+
+    if (typeof bootstrap !== 'undefined') {
+        document.querySelectorAll('.alert.show').forEach(function (alert) {
+            window.setTimeout(function () {
+                if (alert.isConnected && alert.classList.contains('show')) {
+                    bootstrap.Alert.getOrCreateInstance(alert).close();
+                }
+            }, 5000);
+        });
+    }
+});
+</script>
+</body>
+</html>

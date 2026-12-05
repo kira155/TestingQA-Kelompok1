@@ -1,0 +1,11 @@
+{
+  "engine": "chromium",
+  "cases": {
+    "PASS": 4,
+    "PARTIAL": 4,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "steps_pass": 41,
+  "steps_total": 49
+}

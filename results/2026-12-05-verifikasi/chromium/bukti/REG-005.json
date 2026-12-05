@@ -1,0 +1,9 @@
+[
+  "/cleaning/auth/register.php (HTTP 200)",
+  "username terisi",
+  "password terisi",
+  "confirm_password terisi",
+  "Konfirmasi registrasi tampil",
+  "role=staff",
+  "qa_daftar masuk ke /cleaning/pages/dashboard.php"
+]

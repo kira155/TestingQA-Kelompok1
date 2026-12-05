@@ -1,0 +1,7 @@
+ID,Status,StepsPassed,StepsTotal,Evidence,Scope
+TC-006,PASS,7,7,evidence/TC-006.txt,HTTP PHP localhost; dummy account adapter; no browser/real DB
+TC-007,PASS,3,3,evidence/TC-007.txt,HTTP PHP localhost; dummy account adapter; no browser/real DB
+REG-007,PASS,4,4,evidence/REG-007.txt,HTTP PHP localhost; dummy account adapter; no browser/real DB
+REG-009,PASS,5,5,evidence/REG-009.txt,HTTP PHP localhost; dummy account adapter; no browser/real DB
+FU-002,PASS,5,5,evidence/FU-002.txt,HTTP PHP localhost; dummy account adapter; no browser/real DB
+E2E-004,PASS,5,5,evidence/E2E-004.txt,HTTP PHP localhost; dummy account adapter; no browser/real DB

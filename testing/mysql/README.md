@@ -1,5 +1,7 @@
 # Uji database asli (CI lulus 4 Desember 2026)
 
+Untuk hasil versi terbaru, lihat [verifikasi lokal](../../results/2026-12-05-verifikasi/report.md).
+
 1. Buat database kosong bernama `cleaning_qa_test` di XAMPP/phpMyAdmin; **jangan menggunakan database produksi**.
 2. Import `cleaning/database/schema.sql` ke database tersebut. Jangan import demo_data.sql untuk runner ini.
 3. Di CMD pada root repository:

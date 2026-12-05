@@ -1,0 +1,96 @@
+[
+  {
+    "ID": "NAV-767",
+    "Harapan": {
+      "menu_tampak": false,
+      "tombol_tampak": true
+    },
+    "Aktual": {
+      "menu_tampak": false,
+      "tombol_tampak": true
+    },
+    "Status": "PASS"
+  },
+  {
+    "ID": "NAV-768",
+    "Harapan": {
+      "menu_tampak": true,
+      "tombol_tampak": false
+    },
+    "Aktual": {
+      "menu_tampak": true,
+      "tombol_tampak": false
+    },
+    "Status": "PASS"
+  },
+  {
+    "ID": "NAV-769",
+    "Harapan": {
+      "menu_tampak": true,
+      "tombol_tampak": false
+    },
+    "Aktual": {
+      "menu_tampak": true,
+      "tombol_tampak": false
+    },
+    "Status": "PASS"
+  },
+  {
+    "ID": "IMG-01",
+    "Harapan": {
+      "http": 200,
+      "gambar_terbaca": true
+    },
+    "Aktual": {
+      "http": 200,
+      "gambar_terbaca": true
+    },
+    "Status": "PASS"
+  },
+  {
+    "ID": "USR-01",
+    "Harapan": "staff",
+    "Aktual": "staff",
+    "Status": "PASS"
+  },
+  {
+    "ID": "LED-01",
+    "Harapan": {
+      "saldo": 7,
+      "diminta": 4
+    },
+    "Aktual": {
+      "saldo": 7,
+      "diminta": 4
+    },
+    "Status": "PASS"
+  },
+  {
+    "ID": "HIS-01",
+    "Harapan": [
+      302,
+      1,
+      true
+    ],
+    "Aktual": [
+      302,
+      1,
+      true
+    ],
+    "Status": "PASS"
+  },
+  {
+    "ID": "HIS-02",
+    "Harapan": [
+      302,
+      true,
+      2
+    ],
+    "Aktual": [
+      302,
+      true,
+      2
+    ],
+    "Status": "PASS"
+  }
+]

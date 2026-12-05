@@ -1,0 +1,10 @@
+H01 | Username dan password wajib diisi! | HTTP 200; pesan=True | PASS
+H02 | Username dan password wajib diisi! | HTTP 200; pesan=True | PASS
+H03 | Username tidak ditemukan! | HTTP 200; pesan=True | PASS
+H04 | Password salah! | HTTP 200; pesan=True | PASS
+H05 | 302 dashboard | 302 /cleaning/pages/dashboard.php | PASS
+H06 | Staff ditolak 403 | HTTP 403 | PASS
+H07 | Register saat login redirect | 302 /cleaning/pages/dashboard.php | PASS
+H08 | Logout; akses privat redirect login | 302; 302 /cleaning/auth/login.php | PASS
+H09 | Role registrasi dipaksa staff | Role parameter INSERT=staff | PASS
+TOTAL 9 PASS 9 FAIL 0

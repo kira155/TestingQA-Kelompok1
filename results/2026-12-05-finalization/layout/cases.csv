@@ -1,0 +1,9 @@
+ID,Status,StepsPassed,StepsTotal,Evidence,Scope
+TC-008,PASS,4,4,evidence/TC-008.png,Offline PHP DOM; navigation/visual/manual limitations noted
+TC-013,PARTIAL,5,8,evidence/TC-013.png,Offline PHP DOM; navigation/visual/manual limitations noted
+TC-019,PASS,3,3,evidence/TC-019.png,Offline PHP DOM; navigation/visual/manual limitations noted
+REG-001,PARTIAL,7,8,evidence/REG-001.png,Offline PHP DOM; navigation/visual/manual limitations noted
+REG-002,PASS,3,3,evidence/REG-002.png,Offline PHP DOM; navigation/visual/manual limitations noted
+REG-003,PARTIAL,4,6,evidence/REG-003.png,Offline PHP DOM; navigation/visual/manual limitations noted
+REG-004,PASS,10,10,evidence/REG-004.png,Offline PHP DOM; navigation/visual/manual limitations noted
+FU-008,PARTIAL,5,7,evidence/FU-008.png,Offline PHP DOM; navigation/visual/manual limitations noted

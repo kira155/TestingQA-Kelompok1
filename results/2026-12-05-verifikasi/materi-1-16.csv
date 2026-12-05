@@ -1,0 +1,17 @@
+﻿Pertemuan,Topik,Status,Catatan,Bukti
+1,Pengantar QA,Tujuan dan risiko,Saldo barang dan perbedaan akses Staff/Admin menjadi fokus.,docs/test-plan.md
+2,Tahapan pengujian,Rencana sampai pelaporan,"Kebutuhan, kasus, pelaksanaan, temuan dan retest terhubung melalui ID. Pengesahan kelompok masih terbuka.",docs/requirements-traceability-matrix.md
+3,White Box,Terukur pada 17 file,"Dari 28 sampel Xdebug, 706/972 baris dan 284/466 blok dasar tercapai. Jalur guard CSRF juga diuji.",coverage.json
+4,Black Box dan Gray Box,Dijalankan,"Input, respons browser dan saldo MariaDB dibandingkan. Dua permintaan dengan awalan ID sama tetap terpisah.",chromium/bukti/FU-005.json
+5,Unit testing,13/13 lulus,"Enam batas stok, tiga pemeriksaan token dan empat variasi peran.","unit.txt, unit-peran.jsonl"
+6,Pengujian integrasi,12 DB + 14 integrasi lulus,"Trigger, pendaftaran admin, ringkasan pending dan transaksi dua sesi berjalan di MariaDB.","database.txt, integrasi/integration-results.csv"
+7,Fungsional dan nonfungsional,Kompatibilitas diuji,Tiga mesin browser dan batas lebar 767/768/769 px diperiksa. Kemudahan penggunaan menunggu penilaian pengguna.,review-sesudah/hasil.json
+8,Pengujian sistem,E2E dan pemulihan lulus,Empat alur E2E serta restart dan restore diuji pada lingkungan lokal.,"chromium/kasus.csv, pemulihan/hasil.json"
+9,User Acceptance Testing,0/8 hasil pengguna,"Skenario Admin dan Staff tersedia. Identitas penguji, pengamatan dan keputusan pengguna masih kosong.",testing/uat/uat-cases.csv
+10,Otomasi,56/56 per mesin,25 keyword membentuk 308 langkah. Setiap kasus memiliki catatan aktual.,chromium/langkah.csv
+11,Regresi,Lulus pada salinan lokal,80 tes komponen lulus. REG-010 mengulang 30 kasus fungsional dalam putaran tersendiri.,"component.txt, chromium/ulang-tc/kasus.csv"
+12,Pengujian API,9/9 kontrak HTTP lulus,"Kontrak login, pengalihan dan metode HTTP diperiksa. Integrasi MariaDB melengkapi pengujian kontrak.",api/results.csv
+13,Performance testing,Dikecualikan,Di luar lingkup praktikum ini.,—
+14,Keamanan defensif,18/18 pemeriksaan lulus,17 pemeriksaan HTTP pada fixture dan satu pemeriksaan tampilan DOM. Akses Staff dan tamu juga diuji di aplikasi lokal.,"api/results.csv, dom/summary.json"
+15,Manajemen bug,19 catatan aplikasi dan satu kendala pengujian,Register mencantumkan bukti dan batas verifikasi tiap temuan.,register-temuan.csv
+16,Dokumentasi pengujian,Laporan dan bukti tersedia,"Rekap Excel, laporan Word, jejak uji dan bahan peninjauan tersedia. Review profesional dan persetujuan anggota masih terbuka.",Laporan_QA_Kelompok_1.docx

@@ -1,0 +1,15 @@
+{
+  "tanggal": "2026-12-05T14:08:28+07:00",
+  "engine": "webkit",
+  "versi_browser": "26.5",
+  "playwright": "1.62.0",
+  "php": "8.4.27",
+  "mariadb": "11.8.9-MariaDB-0+deb13u1 from Debian",
+  "kasus": {
+    "PASS": 56,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "langkah_lulus": 308,
+  "langkah_total": 308
+}

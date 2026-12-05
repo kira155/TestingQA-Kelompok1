@@ -1,0 +1,15 @@
+ID,Expected,Actual,Status
+INT-01,Two staff logins redirect to dashboard,True,PASS
+INT-02,Staff users page 403,403,PASS
+INT-03,Request qty 5 persists,1,PASS
+INT-04,"Stock 13; remaining 2, Partial","[13, ['2', 'Partial']]",PASS
+INT-05,Excess receipt rejected; stock 13,13,PASS
+E2E-001,"Stock 15; remaining 0, Complete","[15, ['0', 'Complete']]",PASS
+E2E-002,Stock 7 and one qty 3 history,"[7, [3]]",PASS
+INT-06,Excess outgoing rejected; stock 7,7,PASS
+FU-004,Two parallel HTTP attempts; only one qty 4 persists; stock 1,"[1, [4]]",PASS
+E2E-003,Monthly page and HTML .xls export quantities agree; attachment,"{'page': [['10', '5', '5', '-', '15'], ['10', '-', '-', '3', '7']], 'export': [['10', '5', '5', '-', '15'], ['10', '-', '-', '3', '7']], 'attachment': 'attachment; filename=""Laporan_Desember_2026.xls""'}",PASS
+SRC-015,Unknown item redirects with warning; requests unchanged,"{'status': 302, 'unchanged': True}",PASS
+REG-008,"CLI creates hashed admin, rejects duplicate and web access; admin can log in","{'created': 0, 'duplicate': 1, 'role': 'admin', 'hash_ok': True, 'login': True, 'http_guard': 403}",PASS
+FU-009,"Both pages equal DB [64,129] with >60 requests and old partial","{'request': [64, 129], 'incoming': [64, 129], 'db': [64, 129], 'requests': 66}",PASS
+E2E-004,Private dashboard redirects after logout,302 /cleaning/auth/login.php,PASS

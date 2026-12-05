@@ -1,0 +1,329 @@
+{
+  "scope": "Xdebug reported basic blocks (branch hit) and executable lines in observed application files only; plus outgoing control-flow edges; not full repository coverage or source-level decision coverage",
+  "raw_samples": 28,
+  "files": [
+    {
+      "file": "cleaning/actions/permintaan_action.php",
+      "lines": {
+        "hit": 68,
+        "total": 93,
+        "percent": 73.12
+      },
+      "branches": {
+        "hit": 24,
+        "total": 37,
+        "percent": 64.86
+      },
+      "edges": {
+        "hit": 23,
+        "total": 52,
+        "percent": 44.23
+      }
+    },
+    {
+      "file": "cleaning/actions/transaksi_action.php",
+      "lines": {
+        "hit": 41,
+        "total": 66,
+        "percent": 62.12
+      },
+      "branches": {
+        "hit": 21,
+        "total": 41,
+        "percent": 51.22
+      },
+      "edges": {
+        "hit": 20,
+        "total": 56,
+        "percent": 35.71
+      }
+    },
+    {
+      "file": "cleaning/auth/login.php",
+      "lines": {
+        "hit": 26,
+        "total": 44,
+        "percent": 59.09
+      },
+      "branches": {
+        "hit": 16,
+        "total": 34,
+        "percent": 47.06
+      },
+      "edges": {
+        "hit": 15,
+        "total": 49,
+        "percent": 30.61
+      }
+    },
+    {
+      "file": "cleaning/auth/logout.php",
+      "lines": {
+        "hit": 11,
+        "total": 11,
+        "percent": 100.0
+      },
+      "branches": {
+        "hit": 3,
+        "total": 3,
+        "percent": 100.0
+      },
+      "edges": {
+        "hit": 2,
+        "total": 3,
+        "percent": 66.67
+      }
+    },
+    {
+      "file": "cleaning/config/db.php",
+      "lines": {
+        "hit": 10,
+        "total": 13,
+        "percent": 76.92
+      },
+      "branches": {
+        "hit": 4,
+        "total": 6,
+        "percent": 66.67
+      },
+      "edges": {
+        "hit": 3,
+        "total": 8,
+        "percent": 37.5
+      }
+    },
+    {
+      "file": "cleaning/includes/csrf.php",
+      "lines": {
+        "hit": 10,
+        "total": 15,
+        "percent": 66.67
+      },
+      "branches": {
+        "hit": 11,
+        "total": 14,
+        "percent": 78.57
+      },
+      "edges": {
+        "hit": 8,
+        "total": 17,
+        "percent": 47.06
+      }
+    },
+    {
+      "file": "cleaning/includes/footer.php",
+      "lines": {
+        "hit": 3,
+        "total": 3,
+        "percent": 100.0
+      },
+      "branches": {
+        "hit": 1,
+        "total": 1,
+        "percent": 100.0
+      },
+      "edges": {
+        "hit": 0,
+        "total": 1,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "cleaning/includes/header.php",
+      "lines": {
+        "hit": 6,
+        "total": 6,
+        "percent": 100.0
+      },
+      "branches": {
+        "hit": 1,
+        "total": 1,
+        "percent": 100.0
+      },
+      "edges": {
+        "hit": 0,
+        "total": 1,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "cleaning/includes/sidebar.php",
+      "lines": {
+        "hit": 19,
+        "total": 24,
+        "percent": 79.17
+      },
+      "branches": {
+        "hit": 9,
+        "total": 10,
+        "percent": 90.0
+      },
+      "edges": {
+        "hit": 9,
+        "total": 12,
+        "percent": 75.0
+      }
+    },
+    {
+      "file": "cleaning/middleware/auth.php",
+      "lines": {
+        "hit": 14,
+        "total": 19,
+        "percent": 73.68
+      },
+      "branches": {
+        "hit": 14,
+        "total": 16,
+        "percent": 87.5
+      },
+      "edges": {
+        "hit": 11,
+        "total": 21,
+        "percent": 52.38
+      }
+    },
+    {
+      "file": "cleaning/pages/dashboard.php",
+      "lines": {
+        "hit": 4,
+        "total": 89,
+        "percent": 4.49
+      },
+      "branches": {
+        "hit": 1,
+        "total": 44,
+        "percent": 2.27
+      },
+      "edges": {
+        "hit": 0,
+        "total": 61,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "cleaning/pages/laporan_bulanan.php",
+      "lines": {
+        "hit": 210,
+        "total": 217,
+        "percent": 96.77
+      },
+      "branches": {
+        "hit": 89,
+        "total": 107,
+        "percent": 83.18
+      },
+      "edges": {
+        "hit": 107,
+        "total": 152,
+        "percent": 70.39
+      }
+    },
+    {
+      "file": "cleaning/pages/permintaan.php",
+      "lines": {
+        "hit": 99,
+        "total": 99,
+        "percent": 100.0
+      },
+      "branches": {
+        "hit": 28,
+        "total": 32,
+        "percent": 87.5
+      },
+      "edges": {
+        "hit": 33,
+        "total": 44,
+        "percent": 75.0
+      }
+    },
+    {
+      "file": "cleaning/pages/transaksi_keluar.php",
+      "lines": {
+        "hit": 44,
+        "total": 68,
+        "percent": 64.71
+      },
+      "branches": {
+        "hit": 18,
+        "total": 37,
+        "percent": 48.65
+      },
+      "edges": {
+        "hit": 18,
+        "total": 53,
+        "percent": 33.96
+      }
+    },
+    {
+      "file": "cleaning/pages/transaksi_masuk.php",
+      "lines": {
+        "hit": 111,
+        "total": 127,
+        "percent": 87.4
+      },
+      "branches": {
+        "hit": 34,
+        "total": 54,
+        "percent": 62.96
+      },
+      "edges": {
+        "hit": 38,
+        "total": 74,
+        "percent": 51.35
+      }
+    },
+    {
+      "file": "cleaning/pages/users.php",
+      "lines": {
+        "hit": 5,
+        "total": 48,
+        "percent": 10.42
+      },
+      "branches": {
+        "hit": 1,
+        "total": 18,
+        "percent": 5.56
+      },
+      "edges": {
+        "hit": 0,
+        "total": 26,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "cleaning/scripts/create_admin.php",
+      "lines": {
+        "hit": 25,
+        "total": 30,
+        "percent": 83.33
+      },
+      "branches": {
+        "hit": 9,
+        "total": 11,
+        "percent": 81.82
+      },
+      "edges": {
+        "hit": 8,
+        "total": 16,
+        "percent": 50.0
+      }
+    }
+  ],
+  "total": {
+    "lines": {
+      "hit": 706,
+      "total": 972,
+      "percent": 72.63
+    },
+    "branches": {
+      "hit": 284,
+      "total": 466,
+      "percent": 60.94
+    },
+    "edges": {
+      "hit": 295,
+      "total": 646,
+      "percent": 45.67
+    }
+  }
+}

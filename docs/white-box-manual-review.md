@@ -1,5 +1,7 @@
 # White Box Testing Manual – Source PHP
 
+Hasil teknis 5 Desember 2026 tersedia pada [laporan verifikasi](../results/2026-12-05-verifikasi/report.md). Status manual pada catatan di bawah mengikuti pelaksanaan yang didokumentasikan saat itu.
+
 Source PHP tersedia pada folder `cleaning/`. Kelompok telah meninjau struktur kode untuk menentukan jalur yang perlu diuji. Pemeriksaan ini masih berupa review statis; cakupan statement dan branch belum diukur melalui eksekusi.
 
 | ID | Source/percabangan | Jalur uji yang harus dilalui di staging | Expected | Bukti statis | Eksekusi manual |

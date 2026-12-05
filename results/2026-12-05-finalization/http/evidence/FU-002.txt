@@ -1,0 +1,12 @@
+HTTP 302 dashboard; GET dashboard 200
+HTTP 403; Location None
+HTTP 403
+Semua assertion sebelumnya lulus
+
+
+            <div style='font-family:sans-serif;text-align:center;margin-top:80px;'>
+                <h2>403 - Akses Ditolak</h2>
+                <p>Halaman ini hanya bisa diakses oleh admin.</p>
+                <a href='/cleaning/pages/dashboard.php'>Kembali ke Dashboard</a>
+            </div>
+        

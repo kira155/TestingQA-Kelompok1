@@ -21,7 +21,11 @@ jobs:
           mkdir -p qa-nonperf-evidence
           set -o pipefail
           php testing/unit/test_stock_status.php | tee qa-nonperf-evidence/unit.txt
+          php testing/unit/test_roles.php | tee qa-nonperf-evidence/unit-roles.jsonl
           python testing/api/test_http_contract.py qa-nonperf-evidence/api | tee qa-nonperf-evidence/api.txt
+          python testing/kdt/run_http_keywords.py --out qa-nonperf-evidence/kdt-http
+          python testing/coverage/test_csrf_paths.py | tee qa-nonperf-evidence/csrf-paths.json
+          python testing/local-component/test_recovery.py | tee qa-nonperf-evidence/recovery.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -29,6 +33,24 @@ jobs:
           path: qa-nonperf-evidence/
   browser:
     runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: qa_ci_only
+          MARIADB_DATABASE: cleaning_qa_ui
+          MARIADB_USER: qa_runner
+          MARIADB_PASSWORD: qa_ci_only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      CLEANING_DB_HOST: 127.0.0.1
+      CLEANING_DB_NAME: cleaning_qa_ui
+      CLEANING_DB_USER: qa_runner
+      CLEANING_DB_PASS: qa_ci_only
     strategy:
       fail-fast: false
       matrix:
@@ -41,10 +63,18 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
+          extensions: mysqli
           coverage: none
-      - run: python -m pip install playwright
+      - run: python -m pip install playwright requests beautifulsoup4 pymysql
+      - run: sudo apt-get update && sudo apt-get install -y mariadb-client
       - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Run KDT on the PHP application and MariaDB
+        run: |
+          mariadb --skip-ssl -h "$CLEANING_DB_HOST" -u "$CLEANING_DB_USER" -p"$CLEANING_DB_PASS" "$CLEANING_DB_NAME" < cleaning/database/schema.sql
+          python testing/staging/run.py --engine ${{ matrix.engine }} --out qa-kdt-evidence/staging --cache "$RUNNER_TEMP/qa-assets"
       - run: python testing/kdt/run_browser_keywords.py --engine ${{ matrix.engine }} --out qa-kdt-evidence
+      - run: python testing/kdt/run_stock_keywords.py --engine ${{ matrix.engine }} --out qa-kdt-evidence/stock
+      - run: python testing/kdt/run_layout_keywords.py --engine ${{ matrix.engine }} --out qa-kdt-evidence/layout
       - uses: actions/upload-artifact@v4
         if: always()
         with:

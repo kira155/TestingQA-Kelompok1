@@ -1,14 +1,7 @@
-# Checklist finalisasi repository — 4 Desember 2026
+# Penyerahan hasil Kelompok 1
 
-| Tahap | Status |
-|---|---|
-| Test plan, KDT 56/308/25, evidence | Tersedia |
-| Retest patch lokal | 102 PASS; 34 PHP lint PASS |
-| CI MariaDB/integrasi #6 | 23 PASS (versi sebelum patch) |
-| SRC-014/015 | Patch dan retest lokal; CI baru pending |
-| REG-008/FU-009/SRC-015 | Runner integrasi siap |
-| Xdebug branch/edge coverage | Pengukuran disiapkan; hasil pending |
-| Manual KDT | 7 PARTIAL, 49 NOT RUN; 55/56 memiliki bukti terkait |
-| QA eksternal, anggota | Pending review/approval |
+[Laporan pengujian](../results/2026-12-05-verifikasi/Laporan_QA_Kelompok_1.docx) dan [rekap kasus](../results/2026-12-05-verifikasi/Rekap_QA_Kelompok_1.xlsx) menggunakan hasil pada [folder verifikasi](../results/2026-12-05-verifikasi/).
 
-Lihat [laporan terbaru](../results/2026-12-04-hardening/report.md). Upload file patch ke repository dengan .git tetap utuh, review diff, commit dan push. Buka Actions → QA runtime checks. Unduh artifact qa-database-integration-evidence dan verifikasi 12 DB + 14 integrasi serta coverage-summary.json; jika ada error jangan tandai PASS. Jangan deploy fixture ke produksi.
+Untuk pengesahan, pengguna Admin dan Staff mengisi [delapan skenario UAT](../testing/uat/uat-cases.csv), narasumber QA mengisi [hasil wawancara](../interview/qa-validation-template.md), dan anggota mencatat [keputusan review](final-approval.md). Status manual terakhir yang didukung bukti adalah 7 parsial dan 49 belum dijalankan.
+
+Untuk uji ulang otomatis, gunakan [petunjuk praktikum](../testing/staging/README.md). Status eksekusi GitHub yang diketahui tersedia pada [catatan CI](../results/2026-12-05-verifikasi/ci-github.json).

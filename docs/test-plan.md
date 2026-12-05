@@ -1,5 +1,7 @@
 # Test Plan – Cleaning Service System
 
+Hasil teknis 5 Desember 2026 tersedia pada [laporan verifikasi](../results/2026-12-05-verifikasi/report.md). Status manual pada catatan di bawah mengikuti pelaksanaan yang didokumentasikan saat itu.
+
 Revisi 5 Desember 2026 (riwayat dasar 28 November) | Kelompok 1 | Acuan ISO/IEC/IEEE 29119-5:2024
 
 ## Tujuan dan ruang lingkup

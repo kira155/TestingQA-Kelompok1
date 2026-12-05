@@ -1,0 +1,5 @@
+[
+  "qa_staff masuk ke /cleaning/pages/dashboard.php",
+  "/cleaning/pages/users.php (HTTP 403)",
+  "403, isi halaman: 403 - Akses Ditolak\n\nHalaman ini hanya bisa diakses oleh admin.\n\nKembali ke Dashboard"
+]

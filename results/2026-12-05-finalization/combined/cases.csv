@@ -1,0 +1,57 @@
+ID,Scenario,Status,StepsPassed,StepsTotal,Evidence,Scope,Suite
+TC-001,Inspeksi halaman login,PASS,4,4,evidence/TC-001.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-002,Inspeksi struktur form login,PASS,4,4,evidence/TC-002.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-003,Login dengan seluruh field kosong,PASS,5,5,evidence/TC-003.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-004,Login tanpa username,PASS,5,5,evidence/TC-004.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-005,Login tanpa password,PASS,5,5,evidence/TC-005.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-006,Login menggunakan kredensial salah,PASS,7,7,evidence/TC-006.txt,HTTP PHP localhost; dummy account adapter; no browser/real DB,results/2026-12-05-finalization/http
+TC-007,Login menggunakan kredensial benar,PASS,3,3,evidence/TC-007.txt,HTTP PHP localhost; dummy account adapter; no browser/real DB,results/2026-12-05-finalization/http
+TC-008,Inspeksi dashboard dan menu,PASS,4,4,evidence/TC-008.png,Offline PHP DOM; navigation/visual/manual limitations noted,results/2026-12-05-finalization/layout
+TC-009,Menampilkan halaman stok barang,PASS,3,3,evidence/TC-009.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting,results/2026-12-05-finalization/stock
+TC-010,Filter kategori stok barang,PASS,11,11,evidence/TC-010.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting,results/2026-12-05-finalization/stock
+TC-011,Pencarian nama barang,PASS,8,8,evidence/TC-011.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting,results/2026-12-05-finalization/stock
+TC-012,Reset filter stok,PASS,8,8,evidence/TC-012.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting,results/2026-12-05-finalization/stock
+TC-013,Navigasi menu transaksi,PARTIAL,5,8,evidence/TC-013.png,Offline PHP DOM; navigation/visual/manual limitations noted,results/2026-12-05-finalization/layout
+TC-014,Inspeksi form permintaan barang,PASS,3,3,evidence/TC-014.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-015,Validasi jumlah permintaan barang,PASS,3,3,evidence/TC-015.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-016,Validasi pilihan barang pada permintaan,PASS,3,3,evidence/TC-016.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-017,Validasi tanggal permintaan,PASS,3,3,evidence/TC-017.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-018,Validasi catatan permintaan,PASS,3,3,evidence/TC-018.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-019,Inspeksi halaman barang masuk,PASS,3,3,evidence/TC-019.png,Offline PHP DOM; navigation/visual/manual limitations noted,results/2026-12-05-finalization/layout
+TC-020,Inspeksi halaman barang keluar,PASS,3,3,evidence/TC-020.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-021,Inspeksi form barang keluar,PASS,3,3,evidence/TC-021.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-022,Validasi jumlah barang keluar,PASS,3,3,evidence/TC-022.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-023,Validasi pilihan barang keluar,PASS,3,3,evidence/TC-023.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-024,Validasi tanggal barang keluar,PASS,3,3,evidence/TC-024.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-025,Validasi keterangan barang keluar,PASS,3,3,evidence/TC-025.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-026,Inspeksi batas maksimum stok barang keluar,PASS,5,5,evidence/TC-026.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-027,Validasi batas maksimum stok Baygon / HIT,PASS,3,3,evidence/TC-027.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-028,Validasi batas stok Chinoff 50 EC,PASS,3,3,evidence/TC-028.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-029,Validasi perubahan pilihan barang,PASS,8,8,evidence/TC-029.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+TC-030,Validasi jumlah setelah mengganti barang,PASS,6,6,evidence/TC-030.png,Offline PHP DOM fixture; chromium,results/2026-12-05-nonperformance/kdt
+REG-001,Footer dashboard,PARTIAL,7,8,evidence/REG-001.png,Offline PHP DOM; navigation/visual/manual limitations noted,results/2026-12-05-finalization/layout
+REG-002,Footer halaman login,PASS,3,3,evidence/REG-002.png,Offline PHP DOM; navigation/visual/manual limitations noted,results/2026-12-05-finalization/layout
+REG-003,Responsive,PARTIAL,4,6,evidence/REG-003.png,Offline PHP DOM; navigation/visual/manual limitations noted,results/2026-12-05-finalization/layout
+REG-004,Menu seluler,PASS,10,10,evidence/REG-004.png,Offline PHP DOM; navigation/visual/manual limitations noted,results/2026-12-05-finalization/layout
+REG-005,Registrasi Staff,NOT RUN,0,9,,Belum dieksekusi,
+REG-006,Tolak role Admin dari registrasi,NOT RUN,0,4,,Belum dieksekusi,
+REG-007,Akses setup admin via HTTP,PASS,4,4,evidence/REG-007.txt,HTTP PHP localhost; dummy account adapter; no browser/real DB,results/2026-12-05-finalization/http
+REG-008,Setup admin CLI,NOT RUN,0,5,,Belum dieksekusi,
+REG-009,Redirect registrasi,PASS,5,5,evidence/REG-009.txt,HTTP PHP localhost; dummy account adapter; no browser/real DB,results/2026-12-05-finalization/http
+REG-010,Regression utama,NOT RUN,0,3,,Belum dieksekusi,
+FU-001,Transaksi tanpa login,NOT RUN,0,5,,Belum dieksekusi,
+FU-002,Staff membuka Kelola User,PASS,5,5,evidence/FU-002.txt,HTTP PHP localhost; dummy account adapter; no browser/real DB,results/2026-12-05-finalization/http
+FU-003,Tambah barang dan stok negatif,NOT RUN,0,14,,Belum dieksekusi,
+FU-004,Transaksi keluar bersamaan,NOT RUN,0,5,,Belum dieksekusi,
+FU-005,Pencocokan ID permintaan,NOT RUN,0,8,,Belum dieksekusi,
+FU-006,Stok antarhalaman,NOT RUN,0,3,,Belum dieksekusi,
+FU-007,Stok negatif di Kelola Barang,NOT RUN,0,5,,Belum dieksekusi,
+FU-008,Keterbacaan judul login,PARTIAL,5,7,evidence/FU-008.png,Offline PHP DOM; navigation/visual/manual limitations noted,results/2026-12-05-finalization/layout
+FU-009,Jumlah permintaan pending,NOT RUN,0,7,,Belum dieksekusi,
+E2E-001,Permintaan sampai barang masuk,NOT RUN,0,16,,Belum dieksekusi,
+E2E-002,Barang keluar tersimpan,NOT RUN,0,8,,Belum dieksekusi,
+E2E-003,Laporan bulanan dan ekspor,NOT RUN,0,9,,Belum dieksekusi,
+E2E-004,Logout dan akses ulang,PASS,5,5,evidence/E2E-004.txt,HTTP PHP localhost; dummy account adapter; no browser/real DB,results/2026-12-05-finalization/http
+ST-001,Filter status stok Menipis,PASS,6,6,evidence/ST-001.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting,results/2026-12-05-finalization/stock
+ST-002,Filter status stok Cukup,PASS,6,6,evidence/ST-002.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting,results/2026-12-05-finalization/stock
+ST-003,Filter status stok Habis,PASS,6,6,evidence/ST-003.png,Browser PHP+SQLite fixture; 6 barang; bukan hosting,results/2026-12-05-finalization/stock

@@ -1,0 +1,61 @@
+﻿ID,Skenario,Status,LangkahLulus,JumlahLangkah,Aktual,Bukti
+TC-001,Inspeksi halaman login,PASS,4,4,"Judul, form, username, password dan tombol login terlihat",bukti/TC-001.json
+TC-002,Inspeksi struktur form login,PASS,4,4,"['post', '/cleaning/auth/login.php', True, True, True]",bukti/TC-002.json
+TC-003,Login dengan seluruh field kosong,PASS,5,5,"username, password = [False, False], form ditolak",bukti/TC-003.json
+TC-004,Login tanpa username,PASS,5,5,"username, password = [False, True], form ditolak",bukti/TC-004.json
+TC-005,Login tanpa password,PASS,5,5,"username, password = [True, False], form ditolak",bukti/TC-005.json
+TC-006,Login menggunakan kredensial salah,PASS,7,7,/cleaning/auth/login.php,bukti/TC-006.json
+TC-007,Login menggunakan kredensial benar,PASS,3,3,qa_staff masuk ke /cleaning/pages/dashboard.php,bukti/TC-007.json
+TC-008,Inspeksi dashboard dan menu,PASS,4,4,"Empat menu, ringkasan, tabel stok dan transaksi terakhir terlihat",bukti/TC-008.json
+TC-009,Menampilkan halaman stok barang,PASS,3,3,Tabel stok berisi data barang,bukti/TC-009.json
+TC-010,Filter kategori stok barang,PASS,11,11,"12 nama cocok dengan database, kategori Chemical, Peralatan",bukti/TC-010.json
+TC-011,Pencarian nama barang,PASS,8,8,"0 hasil, pesan data kosong tampil",bukti/TC-011.json
+TC-012,Reset filter stok,PASS,8,8,"12 nama cocok dengan database, kategori Chemical, Peralatan",bukti/TC-012.json
+TC-013,Navigasi menu transaksi,PASS,8,8,/cleaning/pages/transaksi_keluar.php,bukti/TC-013.json
+TC-014,Inspeksi form permintaan barang,PASS,3,3,"barang, jumlah, tanggal, keterangan, kirim tersedia",bukti/TC-014.json
+TC-015,Validasi jumlah permintaan barang,PASS,3,3,"kosong=ditolak, 0=ditolak, -1=ditolak, 10=valid",bukti/TC-015.json
+TC-016,Validasi pilihan barang pada permintaan,PASS,3,3,"kosong=ditolak, Baygon / HIT=valid",bukti/TC-016.json
+TC-017,Validasi tanggal permintaan,PASS,3,3,"kosong=ditolak, 2026-11-23=valid",bukti/TC-017.json
+TC-018,Validasi catatan permintaan,PASS,3,3,"kosong=valid, catatan kebutuhan operasional=valid",bukti/TC-018.json
+TC-019,Inspeksi halaman barang masuk,PASS,3,3,"[['Tanggal', 'Barang', 'Diminta', 'Masuk', 'Sisa', 'Status', 'Aksi'], ['Tanggal', 'Barang', 'Qty', 'Total', 'Dari', 'Input Oleh']]",bukti/TC-019.json
+TC-020,Inspeksi halaman barang keluar,PASS,3,3,"barang, jumlah, tanggal, keterangan, kirim tersedia",bukti/TC-020.json
+TC-021,Inspeksi form barang keluar,PASS,3,3,"barang, jumlah, tanggal, keterangan, kirim tersedia",bukti/TC-021.json
+TC-022,Validasi jumlah barang keluar,PASS,3,3,"kosong=ditolak, 0=ditolak, -1=ditolak, 1=valid, 2=valid",bukti/TC-022.json
+TC-023,Validasi pilihan barang keluar,PASS,3,3,"kosong=ditolak, Baygon / HIT=valid",bukti/TC-023.json
+TC-024,Validasi tanggal barang keluar,PASS,3,3,"kosong=ditolak, 2026-11-23=valid",bukti/TC-024.json
+TC-025,Validasi keterangan barang keluar,PASS,3,3,"kosong=valid, Pemakaian barang untuk cleaning lobby=valid",bukti/TC-025.json
+TC-026,Inspeksi batas maksimum stok barang keluar,PASS,5,5,max=35,bukti/TC-026.json
+TC-027,Validasi batas maksimum stok Baygon / HIT,PASS,3,3,"34=valid, 35=valid, 36=ditolak",bukti/TC-027.json
+TC-028,Validasi batas stok Chinoff 50 EC,PASS,3,3,"1=valid, 2=valid, 3=ditolak",bukti/TC-028.json
+TC-029,Validasi perubahan pilihan barang,PASS,8,8,max=None,bukti/TC-029.json
+TC-030,Validasi jumlah setelah mengganti barang,PASS,6,6,"3=ditolak, 2=valid",bukti/TC-030.json
+REG-001,Footer dashboard,PASS,8,8,Barang Keluar • Cleaning Stock Management Sistem Inventaris & Operasional Manajemen stok terintegrasi © 2026 Cleaning Stock Management,bukti/REG-001.json
+REG-002,Footer halaman login,PASS,3,3, Cleaning Stock Management Sistem Inventaris & Operasional © 2026 Cleaning Stock Management,bukti/REG-002.json
+REG-003,Responsive,PASS,6,6,"footer x=240–768, tinggi nama 21 px",bukti/REG-003.json
+REG-004,Menu seluler,PASS,10,10,Menu tertutup dan aria-expanded=false,bukti/REG-004.json
+REG-005,Registrasi Staff,PASS,9,9,qa_daftar masuk ke /cleaning/pages/dashboard.php,bukti/REG-005.json
+REG-006,Tolak role Admin dari registrasi,PASS,4,4,role tersimpan=staff,bukti/REG-006.json
+REG-007,Akses setup admin via HTTP,PASS,4,4,"HTTP 403, jumlah form 0",bukti/REG-007.json
+REG-008,Setup admin CLI,PASS,5,5,"Nama duplikat ditolak, exit 1",bukti/REG-008.json
+REG-009,Redirect registrasi,PASS,5,5,/cleaning/pages/dashboard.php,bukti/REG-009.json
+REG-010,Regression utama,PASS,3,3,"TC-001 sampai TC-030 diputar ulang, 30 lulus. Lihat ulang-tc/kasus.csv.",bukti/REG-010.json
+FU-001,Transaksi tanpa login,PASS,5,5,"2 baris sebelum, 2 sesudah",bukti/FU-001.json
+FU-002,Staff membuka Kelola User,PASS,5,5,"403, isi halaman: 403 - Akses Ditolak
+
+Halaman ini hanya bisa diakses oleh admin.
+
+Kembali ke Dashboard",bukti/FU-002.json
+FU-003,Tambah barang dan stok negatif,PASS,14,14,"1 barang, 5 liter",bukti/FU-003.json
+FU-004,Transaksi keluar bersamaan,PASS,5,5,"Stok 1, satu transaksi keluar 4",bukti/FU-004.json
+FU-005,Pencocokan ID permintaan,PASS,8,8,"Sisa REQ-1 dan REQ-10 = [Decimal('1'), Decimal('1')]",bukti/FU-005.json
+FU-006,Stok antarhalaman,PASS,3,3,"Baygon / HIT 35, Detergen/rinso 8, Kamper bola 4, Kapur Ajaib 0, Kifa 10 (dua halaman dan DB sama)",bukti/FU-006.json
+FU-007,Stok negatif di Kelola Barang,PASS,5,5,10 awal − 2 keluar = 8 tersimpan,bukti/FU-007.json
+FU-008,Keterbacaan judul login,PASS,7,7,"judul x=0–278 dari 375 px, jarak dari form 44 px",bukti/FU-008.json
+FU-009,Jumlah permintaan pending,PASS,7,7,Sisa hasil perhitungan semua request = 2,bukti/FU-009.json
+E2E-001,Permintaan sampai barang masuk,PASS,16,16,"Stok DB 15, sisa DB 0, halaman menampilkan Complete",bukti/E2E-001.json
+E2E-002,Barang keluar tersimpan,PASS,8,8,"Saldo 7, satu transaksi keluar 3 unit",bukti/E2E-002.json
+E2E-003,Laporan bulanan dan ekspor,PASS,9,9,11 baris ekspor cocok dengan layar dan basis data,bukti/E2E-003.json
+E2E-004,Logout dan akses ulang,PASS,5,5,/cleaning/auth/login.php,bukti/E2E-004.json
+ST-001,Filter status stok Menipis,PASS,6,6,"4 baris menipis, stok 1, 2, 4, 2",bukti/ST-001.json
+ST-002,Filter status stok Cukup,PASS,6,6,"7 baris cukup, stok 35, 5, 8, 6, 15, 7, 10",bukti/ST-002.json
+ST-003,Filter status stok Habis,PASS,6,6,"2 baris habis, stok 0, 0",bukti/ST-003.json

@@ -985,6 +985,7 @@ function showDetailBarang(element) {
     if (gambar !== '') {
         imgElement.src = '/cleaning/uploads/' + gambar;
         imgElement.onerror = function() {
+            this.onerror = null;
             this.src = '/cleaning/assets/img/no-image.png';
         };
     } else {

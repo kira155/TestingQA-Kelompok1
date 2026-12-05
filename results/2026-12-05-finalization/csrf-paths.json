@@ -1,0 +1,44 @@
+[
+  {
+    "method": "GET",
+    "token": "valid",
+    "expected": 405,
+    "actual": "Metode tidak diizinkan.\nQA_STATUS=405",
+    "status": "PASS"
+  },
+  {
+    "method": "PUT",
+    "token": "valid",
+    "expected": 405,
+    "actual": "Metode tidak diizinkan.\nQA_STATUS=405",
+    "status": "PASS"
+  },
+  {
+    "method": "POST",
+    "token": "missing",
+    "expected": 403,
+    "actual": "Permintaan ditolak: token keamanan tidak valid. Segarkan halaman dan coba lagi.\nQA_STATUS=403",
+    "status": "PASS"
+  },
+  {
+    "method": "POST",
+    "token": "array",
+    "expected": 403,
+    "actual": "Permintaan ditolak: token keamanan tidak valid. Segarkan halaman dan coba lagi.\nQA_STATUS=403",
+    "status": "PASS"
+  },
+  {
+    "method": "POST",
+    "token": "wrong",
+    "expected": 403,
+    "actual": "Permintaan ditolak: token keamanan tidak valid. Segarkan halaman dan coba lagi.\nQA_STATUS=403",
+    "status": "PASS"
+  },
+  {
+    "method": "POST",
+    "token": "valid",
+    "expected": 200,
+    "actual": "QA_CONTINUE\nQA_STATUS=200",
+    "status": "PASS"
+  }
+]

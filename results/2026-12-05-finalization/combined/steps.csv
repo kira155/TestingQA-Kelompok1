@@ -1,0 +1,326 @@
+ID,Urutan,Keyword,Parameter,Status,Actual,Evidence,Suite
+TC-001,1,BukaHalaman,Login,PASS,Login | Cleaning Stock Management,,results/2026-12-05-nonperformance/kdt
+TC-001,2,PeriksaElemen,judul; form dan tombol login terlihat,PASS,Judul dan form terlihat,,results/2026-12-05-nonperformance/kdt
+TC-001,3,PeriksaHasil,Halaman login dapat dibuka dan elemen utama tampil.,PASS,Assertion sebelumnya lulus: ['Judul dan form terlihat'],,results/2026-12-05-nonperformance/kdt
+TC-001,4,SimpanBukti,TC-001,PASS,Screenshot tersimpan,evidence/TC-001.png,results/2026-12-05-nonperformance/kdt
+TC-002,1,BukaHalaman,Login,PASS,Login | Cleaning Stock Management,,results/2026-12-05-nonperformance/kdt
+TC-002,2,PeriksaElemen,"form; jumlah, method, action, username, password, submit",PASS,"{'method': 'post', 'action': None, 'user': True, 'password': True, 'submit': True}",,results/2026-12-05-nonperformance/kdt
+TC-002,3,PeriksaHasil,Form menggunakan metode dan tujuan yang sesuai serta memiliki field login yang dapat diidentifikasi.,PASS,"Assertion sebelumnya lulus: [{'method': 'post', 'action': None, 'user': True, 'password': True, 'submit': True}]",,results/2026-12-05-nonperformance/kdt
+TC-002,4,SimpanBukti,TC-002,PASS,Screenshot tersimpan,evidence/TC-002.png,results/2026-12-05-nonperformance/kdt
+TC-003,1,IsiField,username; KOSONG,PASS,username diisi (dummy),,results/2026-12-05-nonperformance/kdt
+TC-003,2,IsiField,password; KOSONG,PASS,password diisi (dummy),,results/2026-12-05-nonperformance/kdt
+TC-003,3,PeriksaValiditas,form; kosong; tidak valid,PASS,form valid=False,,results/2026-12-05-nonperformance/kdt
+TC-003,4,PeriksaHasil,Form tidak valid dan login tidak diteruskan dengan field wajib kosong.,PASS,Assertion sebelumnya lulus: ['form valid=False'],,results/2026-12-05-nonperformance/kdt
+TC-003,5,SimpanBukti,TC-003,PASS,Screenshot tersimpan,evidence/TC-003.png,results/2026-12-05-nonperformance/kdt
+TC-004,1,IsiField,username; KOSONG,PASS,username diisi (dummy),,results/2026-12-05-nonperformance/kdt
+TC-004,2,IsiField,password; data uji,PASS,password diisi (dummy),,results/2026-12-05-nonperformance/kdt
+TC-004,3,PeriksaValiditas,form; username kosong; tidak valid,PASS,form valid=False,,results/2026-12-05-nonperformance/kdt
+TC-004,4,PeriksaHasil,Form menolak kondisi username kosong.,PASS,Assertion sebelumnya lulus: ['form valid=False'],,results/2026-12-05-nonperformance/kdt
+TC-004,5,SimpanBukti,TC-004,PASS,Screenshot tersimpan,evidence/TC-004.png,results/2026-12-05-nonperformance/kdt
+TC-005,1,IsiField,username; data uji,PASS,username diisi (dummy),,results/2026-12-05-nonperformance/kdt
+TC-005,2,IsiField,password; KOSONG,PASS,password diisi (dummy),,results/2026-12-05-nonperformance/kdt
+TC-005,3,PeriksaValiditas,form; password kosong; tidak valid,PASS,form valid=False,,results/2026-12-05-nonperformance/kdt
+TC-005,4,PeriksaHasil,Form menolak kondisi password kosong.,PASS,Assertion sebelumnya lulus: ['form valid=False'],,results/2026-12-05-nonperformance/kdt
+TC-005,5,SimpanBukti,TC-005,PASS,Screenshot tersimpan,evidence/TC-005.png,results/2026-12-05-nonperformance/kdt
+TC-006,1,IsiField,username; akun salah,PASS,username disiapkan untuk POST,,results/2026-12-05-finalization/http
+TC-006,2,IsiField,password; data uji salah,PASS,password disiapkan untuk POST,,results/2026-12-05-finalization/http
+TC-006,3,KlikTombol,Login,PASS,POST HTTP 200,,results/2026-12-05-finalization/http
+TC-006,4,PeriksaPesan,pesan penolakan,PASS,Username tidak ditemukan!,,results/2026-12-05-finalization/http
+TC-006,5,PeriksaHalaman,Login; dashboard tidak terbuka,PASS,Halaman sesuai ekspektasi,,results/2026-12-05-finalization/http
+TC-006,6,PeriksaHasil,Login ditolak; dashboard tidak terbuka; pesan kesalahan ditampilkan.,PASS,Semua assertion sebelumnya lulus,,results/2026-12-05-finalization/http
+TC-006,7,SimpanBukti,TC-006,PASS,Respons HTTP tersimpan; bukan screenshot,evidence/TC-006.txt,results/2026-12-05-finalization/http
+TC-007,1,MasukAkun,akun uji sah; password dari penguji,PASS,HTTP 302 dashboard; GET dashboard 200,,results/2026-12-05-finalization/http
+TC-007,2,PeriksaHasil,Pengguna berhasil masuk dan diarahkan ke dashboard.,PASS,Semua assertion sebelumnya lulus,,results/2026-12-05-finalization/http
+TC-007,3,SimpanBukti,TC-007,PASS,Respons HTTP tersimpan; bukan screenshot,evidence/TC-007.txt,results/2026-12-05-finalization/http
+TC-008,1,PeriksaHalaman,Dashboard; terbuka,PASS,Dashboard; target PHP pages/dashboard.php,,results/2026-12-05-finalization/layout
+TC-008,2,PeriksaElemen,"menu, ringkasan, tabel stok, transaksi terakhir; terlihat",PASS,"Menu, ringkasan, tabel tersedia",,results/2026-12-05-finalization/layout
+TC-008,3,PeriksaHasil,Dashboard dan menu utama tampil dan dapat dikenali.,PASS,Assertion sebelumnya lulus; hanya DOM fixture,,results/2026-12-05-finalization/layout
+TC-008,4,SimpanBukti,TC-008,PASS,Screenshot,evidence/TC-008.png,results/2026-12-05-finalization/layout
+TC-009,1,CekTampilan,Stok Barang; judul dan tabel daftar stok,PASS,"['Kain Pel', 'Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan', 'Sapu', 'Sikat']",,results/2026-12-05-finalization/stock
+TC-009,2,PeriksaHasil,Halaman stok terbuka dan tabel daftar stok tersedia.,PASS,Assertion sebelumnya lulus pada fixture 6 barang; jumlah historis produksi tidak diklaim,,results/2026-12-05-finalization/stock
+TC-009,3,SimpanBukti,TC-009,PASS,Screenshot,evidence/TC-009.png,results/2026-12-05-finalization/stock
+TC-010,1,PilihOpsi,Kategori; Chemical,PASS,chemical,,results/2026-12-05-finalization/stock
+TC-010,2,KlikTombol,Filter,PASS,"{'nama': '', 'kategori': 'chemical'}",,results/2026-12-05-finalization/stock
+TC-010,3,PeriksaData,kategori; Chemical saja,PASS,"{'rows': ['Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan'], 'baseline': None}",,results/2026-12-05-finalization/stock
+TC-010,4,PilihOpsi,Kategori; Peralatan,PASS,peralatan,,results/2026-12-05-finalization/stock
+TC-010,5,KlikTombol,Filter,PASS,"{'nama': '', 'kategori': 'peralatan'}",,results/2026-12-05-finalization/stock
+TC-010,6,PeriksaData,kategori; Peralatan saja,PASS,"{'rows': ['Kain Pel', 'Sapu', 'Sikat'], 'baseline': None}",,results/2026-12-05-finalization/stock
+TC-010,7,PilihOpsi,Kategori; Semua Kategori,PASS,,,results/2026-12-05-finalization/stock
+TC-010,8,KlikTombol,Filter,PASS,"{'nama': '', 'kategori': ''}",,results/2026-12-05-finalization/stock
+TC-010,9,PeriksaData,kategori; semua barang,PASS,"{'rows': ['Kain Pel', 'Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan', 'Sapu', 'Sikat'], 'baseline': None}",,results/2026-12-05-finalization/stock
+TC-010,10,PeriksaHasil,Hasil hanya menampilkan kategori terpilih; pilihan semua menampilkan seluruh kategori.,PASS,Assertion sebelumnya lulus pada fixture 6 barang; jumlah historis produksi tidak diklaim,,results/2026-12-05-finalization/stock
+TC-010,11,SimpanBukti,TC-010,PASS,Screenshot,evidence/TC-010.png,results/2026-12-05-finalization/stock
+TC-011,1,IsiField,Nama Barang; Sabun,PASS,Sabun,,results/2026-12-05-finalization/stock
+TC-011,2,KlikTombol,Filter,PASS,"{'nama': 'Sabun', 'kategori': ''}",,results/2026-12-05-finalization/stock
+TC-011,3,PeriksaData,hasil; sesuai kata kunci,PASS,"{'rows': ['Sabun Lantai', 'Sabun Tangan'], 'baseline': None}",,results/2026-12-05-finalization/stock
+TC-011,4,IsiField,Nama Barang; BarangTidakAdaXYZ987,PASS,BarangTidakAdaXYZ987,,results/2026-12-05-finalization/stock
+TC-011,5,KlikTombol,Filter,PASS,"{'nama': 'BarangTidakAdaXYZ987', 'kategori': ''}",,results/2026-12-05-finalization/stock
+TC-011,6,PeriksaData,hasil; kosong,PASS,"{'rows': [], 'baseline': None}",,results/2026-12-05-finalization/stock
+TC-011,7,PeriksaHasil,Pencarian menampilkan hasil sesuai kata kunci atau pesan bahwa data tidak ditemukan.,PASS,Assertion sebelumnya lulus pada fixture 6 barang; jumlah historis produksi tidak diklaim,,results/2026-12-05-finalization/stock
+TC-011,8,SimpanBukti,TC-011,PASS,Screenshot,evidence/TC-011.png,results/2026-12-05-finalization/stock
+TC-012,1,IsiField,Nama Barang; Sabun,PASS,Sabun,,results/2026-12-05-finalization/stock
+TC-012,2,PilihOpsi,Kategori; Chemical,PASS,chemical,,results/2026-12-05-finalization/stock
+TC-012,3,KlikTombol,Filter,PASS,"{'nama': 'Sabun', 'kategori': 'chemical'}",,results/2026-12-05-finalization/stock
+TC-012,4,KlikTombol,Reset,PASS,{},,results/2026-12-05-finalization/stock
+TC-012,5,PeriksaElemen,filter; kosong dan Semua Kategori,PASS,filter kosong,,results/2026-12-05-finalization/stock
+TC-012,6,PeriksaData,jumlah; seluruh data,PASS,"{'rows': ['Kain Pel', 'Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan', 'Sapu', 'Sikat'], 'baseline': None}",,results/2026-12-05-finalization/stock
+TC-012,7,PeriksaHasil,Filter dikosongkan dan seluruh data stok ditampilkan kembali.,PASS,Assertion sebelumnya lulus pada fixture 6 barang; jumlah historis produksi tidak diklaim,,results/2026-12-05-finalization/stock
+TC-012,8,SimpanBukti,TC-012,PASS,Screenshot,evidence/TC-012.png,results/2026-12-05-finalization/stock
+TC-013,1,BukaHalaman,Permintaan Barang,PASS,Permintaan Barang,,results/2026-12-05-finalization/layout
+TC-013,2,PeriksaHalaman,Permintaan Barang; URL sesuai,PARTIAL,Permintaan Barang; target PHP pages/permintaan.php,,results/2026-12-05-finalization/layout
+TC-013,3,BukaHalaman,Barang Masuk,PASS,Barang Masuk,,results/2026-12-05-finalization/layout
+TC-013,4,PeriksaHalaman,Barang Masuk; URL sesuai,PARTIAL,Barang Masuk; target PHP pages/transaksi_masuk.php,,results/2026-12-05-finalization/layout
+TC-013,5,BukaHalaman,Barang Keluar,PASS,Barang Keluar,,results/2026-12-05-finalization/layout
+TC-013,6,PeriksaHalaman,Barang Keluar; URL sesuai,PARTIAL,Barang Keluar; target PHP pages/transaksi_keluar.php,,results/2026-12-05-finalization/layout
+TC-013,7,PeriksaHasil,Setiap menu membuka halaman sesuai label.,PASS,Assertion sebelumnya lulus; hanya DOM fixture,,results/2026-12-05-finalization/layout
+TC-013,8,SimpanBukti,TC-013,PASS,Screenshot,evidence/TC-013.png,results/2026-12-05-finalization/layout
+TC-014,1,CekTampilan,"Permintaan Barang; dropdown, jumlah, tanggal, keterangan, tombol kirim",PASS,"{'item': True, 'qty': True, 'date': True, 'notes': True, 'submit': True}",,results/2026-12-05-nonperformance/kdt
+TC-014,2,PeriksaHasil,Komponen utama form tersedia dan tombol dapat digunakan.,PASS,"Assertion sebelumnya lulus: [{'item': True, 'qty': True, 'date': True, 'notes': True, 'submit': True}]",,results/2026-12-05-nonperformance/kdt
+TC-014,3,SimpanBukti,TC-014,PASS,Screenshot tersimpan,evidence/TC-014.png,results/2026-12-05-nonperformance/kdt
+TC-015,1,PeriksaValiditas,"Jumlah Diminta; KOSONG,0,-1,10; tiga pertama tidak valid; 10 valid",PASS,"[False, False, False, True]",,results/2026-12-05-nonperformance/kdt
+TC-015,2,PeriksaHasil,"Jumlah kosong, nol, dan negatif ditolak; nilai positif diterima.",PASS,"Assertion sebelumnya lulus: [[False, False, False, True]]",,results/2026-12-05-nonperformance/kdt
+TC-015,3,SimpanBukti,TC-015,PASS,Screenshot tersimpan,evidence/TC-015.png,results/2026-12-05-nonperformance/kdt
+TC-016,1,PeriksaValiditas,"Pilih Barang; kosong,Baygon / HIT; kosong tidak valid; barang valid",PASS,"[False, True]",,results/2026-12-05-nonperformance/kdt
+TC-016,2,PeriksaHasil,Pilihan kosong ditolak; barang yang dipilih menghasilkan nilai valid.,PASS,"Assertion sebelumnya lulus: [[False, True]]",,results/2026-12-05-nonperformance/kdt
+TC-016,3,SimpanBukti,TC-016,PASS,Screenshot tersimpan,evidence/TC-016.png,results/2026-12-05-nonperformance/kdt
+TC-017,1,PeriksaValiditas,"Tanggal Permintaan; kosong,2026-11-23; kosong tidak valid; tanggal valid",PASS,"[False, True]",,results/2026-12-05-nonperformance/kdt
+TC-017,2,PeriksaHasil,Tanggal kosong ditolak dan tanggal valid diterima.,PASS,"Assertion sebelumnya lulus: [[False, True]]",,results/2026-12-05-nonperformance/kdt
+TC-017,3,SimpanBukti,TC-017,PASS,Screenshot tersimpan,evidence/TC-017.png,results/2026-12-05-nonperformance/kdt
+TC-018,1,PeriksaValiditas,"Keterangan; kosong,catatan kebutuhan operasional; keduanya valid",PASS,"[True, True]",,results/2026-12-05-nonperformance/kdt
+TC-018,2,PeriksaHasil,Catatan bersifat opsional; kondisi kosong dan terisi dapat diterima.,PASS,"Assertion sebelumnya lulus: [[True, True]]",,results/2026-12-05-nonperformance/kdt
+TC-018,3,SimpanBukti,TC-018,PASS,Screenshot tersimpan,evidence/TC-018.png,results/2026-12-05-nonperformance/kdt
+TC-019,1,CekTampilan,"Barang Masuk; heading, navigasi, dua tabel dan header",PASS,"['Tanggal', 'Barang', 'Diminta', 'Masuk', 'Sisa', 'Status', 'Aksi', 'Tanggal', 'Barang', 'Qty', 'Total', 'Dari', 'Input Oleh']",,results/2026-12-05-finalization/layout
+TC-019,2,PeriksaHasil,Halaman tampil dan tabel informasi barang masuk tersedia.,PASS,Assertion sebelumnya lulus; hanya DOM fixture,,results/2026-12-05-finalization/layout
+TC-019,3,SimpanBukti,TC-019,PASS,Screenshot,evidence/TC-019.png,results/2026-12-05-finalization/layout
+TC-020,1,CekTampilan,"Barang Keluar; heading, navigasi, input, dropdown, textarea dan tabel",PASS,"{'item': True, 'qty': True, 'date': True, 'notes': True, 'submit': True}",,results/2026-12-05-nonperformance/kdt
+TC-020,2,PeriksaHasil,Halaman tampil dengan komponen transaksi yang dapat diidentifikasi.,PASS,"Assertion sebelumnya lulus: [{'item': True, 'qty': True, 'date': True, 'notes': True, 'submit': True}]",,results/2026-12-05-nonperformance/kdt
+TC-020,3,SimpanBukti,TC-020,PASS,Screenshot tersimpan,evidence/TC-020.png,results/2026-12-05-nonperformance/kdt
+TC-021,1,PeriksaElemen,"form Barang Keluar; jumlah dan tanggal required, dropdown required, catatan opsional",PASS,"{'item': True, 'qty': True, 'date': True, 'notes': True, 'submit': True}",,results/2026-12-05-nonperformance/kdt
+TC-021,2,PeriksaHasil,Komponen form dan atribut dasarnya tersedia.,PASS,"Assertion sebelumnya lulus: [{'item': True, 'qty': True, 'date': True, 'notes': True, 'submit': True}]",,results/2026-12-05-nonperformance/kdt
+TC-021,3,SimpanBukti,TC-021,PASS,Screenshot tersimpan,evidence/TC-021.png,results/2026-12-05-nonperformance/kdt
+TC-022,1,PeriksaValiditas,"Jumlah Keluar; kosong,0,-1,1,2; tiga pertama tidak valid; 1 dan 2 valid jika stok cukup",PASS,"[False, False, False, True, True]",,results/2026-12-05-nonperformance/kdt
+TC-022,2,PeriksaHasil,"Kosong, nol, dan negatif ditolak; nilai 1 dan 2 diterima.",PASS,"Assertion sebelumnya lulus: [[False, False, False, True, True]]",,results/2026-12-05-nonperformance/kdt
+TC-022,3,SimpanBukti,TC-022,PASS,Screenshot tersimpan,evidence/TC-022.png,results/2026-12-05-nonperformance/kdt
+TC-023,1,PeriksaValiditas,"Barang; kosong,Baygon / HIT; kosong tidak valid; barang valid",PASS,"[False, True]",,results/2026-12-05-nonperformance/kdt
+TC-023,2,PeriksaHasil,Pilihan kosong ditolak; pilihan barang valid diterima.,PASS,"Assertion sebelumnya lulus: [[False, True]]",,results/2026-12-05-nonperformance/kdt
+TC-023,3,SimpanBukti,TC-023,PASS,Screenshot tersimpan,evidence/TC-023.png,results/2026-12-05-nonperformance/kdt
+TC-024,1,PeriksaValiditas,"Tanggal; kosong,2026-11-23; kosong tidak valid; tanggal valid",PASS,"[False, True]",,results/2026-12-05-nonperformance/kdt
+TC-024,2,PeriksaHasil,Tanggal kosong ditolak dan tanggal valid diterima.,PASS,"Assertion sebelumnya lulus: [[False, True]]",,results/2026-12-05-nonperformance/kdt
+TC-024,3,SimpanBukti,TC-024,PASS,Screenshot tersimpan,evidence/TC-024.png,results/2026-12-05-nonperformance/kdt
+TC-025,1,PeriksaValiditas,"Keterangan; kosong,Pemakaian barang untuk cleaning lobby; keduanya valid",PASS,"[True, True]",,results/2026-12-05-nonperformance/kdt
+TC-025,2,PeriksaHasil,Keterangan opsional; kondisi kosong dan terisi diterima.,PASS,"Assertion sebelumnya lulus: [[True, True]]",,results/2026-12-05-nonperformance/kdt
+TC-025,3,SimpanBukti,TC-025,PASS,Screenshot tersimpan,evidence/TC-025.png,results/2026-12-05-nonperformance/kdt
+TC-026,1,PeriksaElemen,Jumlah Keluar; max awal belum tersedia,PASS,max=None,,results/2026-12-05-nonperformance/kdt
+TC-026,2,PilihOpsi,Barang; Baygon / HIT,PASS,selected=1,,results/2026-12-05-nonperformance/kdt
+TC-026,3,PeriksaElemen,Jumlah Keluar; max mengikuti stok,PASS,max=35,,results/2026-12-05-nonperformance/kdt
+TC-026,4,PeriksaHasil,Batas maksimum jumlah menyesuaikan stok barang terpilih.,PASS,"Assertion sebelumnya lulus: ['max=None', 'max=35']",,results/2026-12-05-nonperformance/kdt
+TC-026,5,SimpanBukti,TC-026,PASS,Screenshot tersimpan,evidence/TC-026.png,results/2026-12-05-nonperformance/kdt
+TC-027,1,CekBatasStok,"Baygon / HIT; 35; 34,35,36 (sesuaikan data uji jika stok berbeda)",PASS,"[True, True, False]",,results/2026-12-05-nonperformance/kdt
+TC-027,2,PeriksaHasil,Nilai sampai batas stok diterima; nilai di atas stok ditolak.,PASS,"Assertion sebelumnya lulus: [[True, True, False]]",,results/2026-12-05-nonperformance/kdt
+TC-027,3,SimpanBukti,TC-027,PASS,Screenshot tersimpan,evidence/TC-027.png,results/2026-12-05-nonperformance/kdt
+TC-028,1,CekBatasStok,"Chinoff 50 EC; 2; 1,2,3 (sesuaikan data uji jika stok berbeda)",PASS,"[True, True, False]",,results/2026-12-05-nonperformance/kdt
+TC-028,2,PeriksaHasil,Nilai sampai batas stok diterima; nilai di atas stok ditolak.,PASS,"Assertion sebelumnya lulus: [[True, True, False]]",,results/2026-12-05-nonperformance/kdt
+TC-028,3,SimpanBukti,TC-028,PASS,Screenshot tersimpan,evidence/TC-028.png,results/2026-12-05-nonperformance/kdt
+TC-029,1,PilihOpsi,Barang; Baygon / HIT,PASS,selected=1,,results/2026-12-05-nonperformance/kdt
+TC-029,2,PeriksaElemen,Jumlah Keluar; max 35 pada data historis,PASS,max=35,,results/2026-12-05-nonperformance/kdt
+TC-029,3,PilihOpsi,Barang; Chinoff 50 EC,PASS,selected=2,,results/2026-12-05-nonperformance/kdt
+TC-029,4,PeriksaElemen,Jumlah Keluar; max 2 pada data historis,PASS,max=2,,results/2026-12-05-nonperformance/kdt
+TC-029,5,PilihOpsi,Barang; KOSONG,PASS,selected=,,results/2026-12-05-nonperformance/kdt
+TC-029,6,PeriksaElemen,Jumlah Keluar; max kosong,PASS,max=None,,results/2026-12-05-nonperformance/kdt
+TC-029,7,PeriksaHasil,Max berubah mengikuti barang terpilih dan dibersihkan saat pilihan kosong.,PASS,"Assertion sebelumnya lulus: ['max=35', 'max=2', 'max=None']",,results/2026-12-05-nonperformance/kdt
+TC-029,8,SimpanBukti,TC-029,PASS,Screenshot tersimpan,evidence/TC-029.png,results/2026-12-05-nonperformance/kdt
+TC-030,1,PilihOpsi,Barang; Baygon / HIT,PASS,selected=1,,results/2026-12-05-nonperformance/kdt
+TC-030,2,PeriksaValiditas,Jumlah Keluar; 3; valid jika stok 35,PASS,[True],,results/2026-12-05-nonperformance/kdt
+TC-030,3,PilihOpsi,Barang; Chinoff 50 EC,PASS,selected=2,,results/2026-12-05-nonperformance/kdt
+TC-030,4,PeriksaValiditas,"Jumlah Keluar; 3,2; 3 tidak valid, 2 valid jika stok 2",PASS,"[False, True]",,results/2026-12-05-nonperformance/kdt
+TC-030,5,PeriksaHasil,Validitas jumlah dihitung ulang mengikuti stok barang yang sedang dipilih.,PASS,"Assertion sebelumnya lulus: [[True], [False, True]]",,results/2026-12-05-nonperformance/kdt
+TC-030,6,SimpanBukti,TC-030,PASS,Screenshot tersimpan,evidence/TC-030.png,results/2026-12-05-nonperformance/kdt
+REG-001,1,MasukAkun,staff uji; password,PARTIAL,Sesi fixture Staff disiapkan; login aktual tidak dieksekusi pada suite DOM,,results/2026-12-05-finalization/layout
+REG-001,2,CekTampilan,"Dashboard; footer Cleaning Stock Management, tanpa kredit kelompok",PASS,"Cleaning Stock Management
+Sistem Inventaris & Operasional
+Manajemen stok terintegrasi
+© 2026 Cleaning Stock Management",,results/2026-12-05-finalization/layout
+REG-001,3,CekTampilan,"Stok Barang; footer Cleaning Stock Management, tanpa kredit kelompok",PASS,"Cleaning Stock Management
+Sistem Inventaris & Operasional
+Manajemen stok terintegrasi
+© 2026 Cleaning Stock Management",,results/2026-12-05-finalization/layout
+REG-001,4,CekTampilan,"Permintaan Barang; footer Cleaning Stock Management, tanpa kredit kelompok",PASS,"Cleaning Stock Management
+Sistem Inventaris & Operasional
+Manajemen stok terintegrasi
+© 2026 Cleaning Stock Management",,results/2026-12-05-finalization/layout
+REG-001,5,CekTampilan,"Barang Masuk; footer Cleaning Stock Management, tanpa kredit kelompok",PASS,"Cleaning Stock Management
+Sistem Inventaris & Operasional
+Manajemen stok terintegrasi
+© 2026 Cleaning Stock Management",,results/2026-12-05-finalization/layout
+REG-001,6,CekTampilan,"Barang Keluar; footer Cleaning Stock Management, tanpa kredit kelompok",PASS,"Cleaning Stock Management
+Sistem Inventaris & Operasional
+Manajemen stok terintegrasi
+© 2026 Cleaning Stock Management",,results/2026-12-05-finalization/layout
+REG-001,7,PeriksaHasil,"Footer konsisten, menampilkan “Cleaning Stock Management”, dan tidak menampilkan kredit kelompok",PASS,Assertion sebelumnya lulus; hanya DOM fixture,,results/2026-12-05-finalization/layout
+REG-001,8,SimpanBukti,REG-001,PASS,Screenshot,evidence/REG-001.png,results/2026-12-05-finalization/layout
+REG-002,1,CekTampilan,"Login; footer baru dan tahun sesuai server, tanpa kredit kelompok",PASS,"Cleaning Stock Management
+Sistem Inventaris & Operasional
+© 2026 Cleaning Stock Management",,results/2026-12-05-finalization/layout
+REG-002,2,PeriksaHasil,"Footer produk tampil, tahun sesuai server, tidak ada teks “Created by Kelompok 1”",PASS,Assertion sebelumnya lulus; hanya DOM fixture,,results/2026-12-05-finalization/layout
+REG-002,3,SimpanBukti,REG-002,PASS,Screenshot,evidence/REG-002.png,results/2026-12-05-finalization/layout
+REG-003,1,UbahViewport,375,PASS,"{'width': 375, 'height': 800}",,results/2026-12-05-finalization/layout
+REG-003,2,PeriksaElemen,"footer; terbaca, tidak overflow",PARTIAL,"{'left': 8, 'right': 367, 'width': 375, 'overflow': False, 'text': 'Cleaning Stock Management\nSistem Inventaris & Operasional\nManajemen stok terintegrasi\n© 2026 Cleaning Stock Management'}",,results/2026-12-05-finalization/layout
+REG-003,3,UbahViewport,768,PASS,"{'width': 768, 'height': 800}",,results/2026-12-05-finalization/layout
+REG-003,4,PeriksaElemen,"footer; terbaca, tidak overflow",PARTIAL,"{'left': 248, 'right': 760, 'width': 768, 'overflow': False, 'text': 'Cleaning Stock Management\nSistem Inventaris & Operasional\nManajemen stok terintegrasi\n© 2026 Cleaning Stock Management'}",,results/2026-12-05-finalization/layout
+REG-003,5,PeriksaHasil,Teks footer terbaca; tidak menutup konten; tidak memunculkan horizontal overflow dari footer,PASS,Assertion sebelumnya lulus; hanya DOM fixture,,results/2026-12-05-finalization/layout
+REG-003,6,SimpanBukti,REG-003,PASS,Screenshot,evidence/REG-003.png,results/2026-12-05-finalization/layout
+REG-004,1,UbahViewport,375,PASS,"{'width': 375, 'height': 800}",,results/2026-12-05-finalization/layout
+REG-004,2,KlikTombol,Menu mobile,PASS,true,,results/2026-12-05-finalization/layout
+REG-004,3,PeriksaElemen,aria-expanded; true,PASS,true,,results/2026-12-05-finalization/layout
+REG-004,4,TekanTombol,Escape,PASS,Escape,,results/2026-12-05-finalization/layout
+REG-004,5,PeriksaElemen,aria-expanded; false,PASS,false,,results/2026-12-05-finalization/layout
+REG-004,6,KlikTombol,Menu mobile,PASS,true,,results/2026-12-05-finalization/layout
+REG-004,7,KlikTombol,area luar,PASS,Outside click event,,results/2026-12-05-finalization/layout
+REG-004,8,PeriksaElemen,aria-expanded; false,PASS,false,,results/2026-12-05-finalization/layout
+REG-004,9,PeriksaHasil,Menu menutup; atribut `aria-expanded` konsisten,PASS,Assertion sebelumnya lulus; hanya DOM fixture,,results/2026-12-05-finalization/layout
+REG-004,10,SimpanBukti,REG-004,PASS,Screenshot,evidence/REG-004.png,results/2026-12-05-finalization/layout
+REG-005,1,BukaHalaman,Registrasi,NOT RUN,,,
+REG-005,2,IsiField,username; akun dummy baru,NOT RUN,,,
+REG-005,3,IsiField,password; dari penguji,NOT RUN,,,
+REG-005,4,IsiField,konfirmasi; password sama,NOT RUN,,,
+REG-005,5,KlikTombol,Daftar,NOT RUN,,,
+REG-005,6,PeriksaDatabase,akun dummy; role staff,NOT RUN,,,
+REG-005,7,MasukAkun,akun dummy baru; password,NOT RUN,,,
+REG-005,8,PeriksaHasil,"Akun dibuat sebagai `staff`, login berhasil bila database tersedia",NOT RUN,,,
+REG-005,9,SimpanBukti,REG-005,NOT RUN,,,
+REG-006,1,KirimRequestUji,"POST; auth/register.php; username dummy unik, password valid, konfirmasi sama, role=admin",NOT RUN,,,
+REG-006,2,PeriksaDatabase,akun dummy; role staff,NOT RUN,,,
+REG-006,3,PeriksaHasil,Backend **mengabaikan** role dari request; akun tetap `staff`,NOT RUN,,,
+REG-006,4,SimpanBukti,REG-006,NOT RUN,,,
+REG-007,1,KirimRequestUji,GET; scripts/create_admin.php; tanpa sesi,PASS,HTTP 403,,results/2026-12-05-finalization/http
+REG-007,2,PeriksaRespons,403; tidak ada form,PASS,HTTP 403,,results/2026-12-05-finalization/http
+REG-007,3,PeriksaHasil,HTTP 403; tidak ada formulir pembuatan admin di browser,PASS,Semua assertion sebelumnya lulus,,results/2026-12-05-finalization/http
+REG-007,4,SimpanBukti,REG-007,PASS,Respons HTTP tersimpan; bukan screenshot,evidence/REG-007.txt,results/2026-12-05-finalization/http
+REG-008,1,JalankanCLI,scripts/create_admin.php; akun dummy dan variabel lingkungan valid,NOT RUN,,,
+REG-008,2,PeriksaDatabase,akun dummy; admin,NOT RUN,,,
+REG-008,3,JalankanCLI,ulang username sama; ditolak,NOT RUN,,,
+REG-008,4,PeriksaHasil,Admin berhasil dibuat tanpa menampilkan password; username duplikat ditolak,NOT RUN,,,
+REG-008,5,SimpanBukti,REG-008,NOT RUN,,,
+REG-009,1,MasukAkun,staff uji; password,PASS,HTTP 302 dashboard; GET dashboard 200,,results/2026-12-05-finalization/http
+REG-009,2,BukaHalaman,Registrasi,PASS,HTTP 302; Location /cleaning/pages/dashboard.php,,results/2026-12-05-finalization/http
+REG-009,3,PeriksaHalaman,Dashboard; redirect,PASS,Halaman sesuai ekspektasi,,results/2026-12-05-finalization/http
+REG-009,4,PeriksaHasil,Dialihkan ke `/cleaning/pages/dashboard.php`,PASS,Semua assertion sebelumnya lulus,,results/2026-12-05-finalization/http
+REG-009,5,SimpanBukti,REG-009,PASS,Respons HTTP tersimpan; bukan screenshot,evidence/REG-009.txt,results/2026-12-05-finalization/http
+REG-010,1,JalankanKasus,TC-001 sampai TC-030; ikuti prosedur TP-01 sampai TP-03,NOT RUN,,,
+REG-010,2,PeriksaHasil,"Fitur login, stok, filter, permintaan, dan transaksi tetap berfungsi",NOT RUN,,,
+REG-010,3,SimpanBukti,REG-010,NOT RUN,,,
+FU-001,1,KirimRequestUji,POST; actions/transaksi_action.php; transaksi dummy valid tanpa sesi,NOT RUN,,,
+FU-001,2,PeriksaRespons,redirect login,NOT RUN,,,
+FU-001,3,PeriksaDatabase,transaksi; tidak ada INSERT,NOT RUN,,,
+FU-001,4,PeriksaHasil,Redirect login sebelum INSERT; tidak ada perubahan data,NOT RUN,,,
+FU-001,5,SimpanBukti,FU-001,NOT RUN,,,
+FU-002,1,MasukAkun,staff uji; password,PASS,HTTP 302 dashboard; GET dashboard 200,,results/2026-12-05-finalization/http
+FU-002,2,BukaHalaman,Kelola User via URL,PASS,HTTP 403; Location None,,results/2026-12-05-finalization/http
+FU-002,3,PeriksaRespons,403; akses ditolak,PASS,HTTP 403,,results/2026-12-05-finalization/http
+FU-002,4,PeriksaHasil,Akses ditolak; HTTP 403 sesuai aturan yang disepakati,PASS,Semua assertion sebelumnya lulus,,results/2026-12-05-finalization/http
+FU-002,5,SimpanBukti,FU-002,PASS,Respons HTTP tersimpan; bukan screenshot,evidence/FU-002.txt,results/2026-12-05-finalization/http
+FU-003,1,MasukAkun,admin uji; password,NOT RUN,,,
+FU-003,2,BukaHalaman,Kelola Barang,NOT RUN,,,
+FU-003,3,KlikTombol,Tambah Barang,NOT RUN,,,
+FU-003,4,IsiField,satuan; liter,NOT RUN,,,
+FU-003,5,IsiField,stok awal; -1,NOT RUN,,,
+FU-003,6,KlikTombol,Simpan,NOT RUN,,,
+FU-003,7,PeriksaDatabase,barang dummy; tidak tersimpan negatif,NOT RUN,,,
+FU-003,8,KlikTombol,Tambah Barang,NOT RUN,,,
+FU-003,9,IsiField,satuan; liter,NOT RUN,,,
+FU-003,10,IsiField,stok awal; 5,NOT RUN,,,
+FU-003,11,KlikTombol,Simpan,NOT RUN,,,
+FU-003,12,PeriksaDatabase,barang dummy; satuan liter dan stok 5,NOT RUN,,,
+FU-003,13,PeriksaHasil,Stok negatif ditolak; satuan dan stok valid tersimpan sesuai input,NOT RUN,,,
+FU-003,14,SimpanBukti,FU-003,NOT RUN,,,
+FU-004,1,SiapkanDataUji,stok dummy 5; dua sesi sah,NOT RUN,,,
+FU-004,2,KirimRequestUji,"dua POST transaksi keluar qty 4 secara bersamaan, staging saja",NOT RUN,,,
+FU-004,3,PeriksaDatabase,stok akhir; 1 jika satu berhasil; satu transaksi,NOT RUN,,,
+FU-004,4,PeriksaHasil,Maksimum satu transaksi berhasil; stok tidak negatif dan riwayat konsisten,NOT RUN,,,
+FU-004,5,SimpanBukti,FU-004,NOT RUN,,,
+FU-005,1,SiapkanDataUji,dua request dengan ID berawalan sama,NOT RUN,,,
+FU-005,2,BukaHalaman,Barang Masuk,NOT RUN,,,
+FU-005,3,KlikTombol,Proses permintaan pertama,NOT RUN,,,
+FU-005,4,IsiField,jumlah; 1,NOT RUN,,,
+FU-005,5,KlikTombol,Simpan,NOT RUN,,,
+FU-005,6,PeriksaDatabase,dua request; hanya ID terpilih berubah,NOT RUN,,,
+FU-005,7,PeriksaHasil,Barang masuk terkait hanya dengan ID yang tepat,NOT RUN,,,
+FU-005,8,SimpanBukti,FU-005,NOT RUN,,,
+FU-006,1,CekStokAntarHalaman,lima barang; refresh kedua halaman pada kondisi sama,NOT RUN,,,
+FU-006,2,PeriksaHasil,"Stok sama jika definisi, periode dan sumber sama",NOT RUN,,,
+FU-006,3,SimpanBukti,FU-006,NOT RUN,,,
+FU-007,1,BukaHalaman,Kelola Barang,NOT RUN,,,
+FU-007,2,PeriksaData,Detergen/rinso; catat stok,NOT RUN,,,
+FU-007,3,PeriksaDatabase,stok dan histori; telusuri perhitungan,NOT RUN,,,
+FU-007,4,PeriksaHasil,Stok fisik tidak negatif; koreksi harus dapat dijelaskan,NOT RUN,,,
+FU-007,5,SimpanBukti,FU-007,NOT RUN,,,
+FU-008,1,BukaHalaman,Login,PASS,Login | Cleaning Stock Management,,results/2026-12-05-finalization/layout
+FU-008,2,UbahViewport,desktop sekitar 1840,PASS,"{'width': 1840, 'height': 800}",,results/2026-12-05-finalization/layout
+FU-008,3,PeriksaElemen,judul; utuh,PARTIAL,"{'left': 752.453125, 'right': 1087.53125, 'width': 1840, 'overflow': False, 'text': 'Cleaning Service System'}",,results/2026-12-05-finalization/layout
+FU-008,4,UbahViewport,375,PASS,"{'width': 375, 'height': 800}",,results/2026-12-05-finalization/layout
+FU-008,5,PeriksaElemen,judul; utuh,PARTIAL,"{'left': 19.953125, 'right': 355.03125, 'width': 375, 'overflow': False, 'text': 'Cleaning Service System'}",,results/2026-12-05-finalization/layout
+FU-008,6,PeriksaHasil,Judul login terbaca utuh tanpa tumpang tindih,PASS,Assertion sebelumnya lulus; hanya DOM fixture,,results/2026-12-05-finalization/layout
+FU-008,7,SimpanBukti,FU-008,PASS,Screenshot,evidence/FU-008.png,results/2026-12-05-finalization/layout
+FU-009,1,BukaHalaman,Permintaan Barang,NOT RUN,,,
+FU-009,2,PeriksaData,Sisa Belum Masuk; catat,NOT RUN,,,
+FU-009,3,BukaHalaman,Barang Masuk,NOT RUN,,,
+FU-009,4,PeriksaData,Total Qty Pending; catat,NOT RUN,,,
+FU-009,5,PeriksaDatabase,request belum terpenuhi; bandingkan cakupan,NOT RUN,,,
+FU-009,6,PeriksaHasil,"Jika cakupan dan definisi sama, total sama; jika tidak, dokumentasikan perbedaan",NOT RUN,,,
+FU-009,7,SimpanBukti,FU-009,NOT RUN,,,
+E2E-001,1,SiapkanDataUji,barang dummy stok 10,NOT RUN,,,
+E2E-001,2,BukaHalaman,Permintaan Barang,NOT RUN,,,
+E2E-001,3,PilihOpsi,Barang; dummy,NOT RUN,,,
+E2E-001,4,IsiField,Jumlah Diminta; 5,NOT RUN,,,
+E2E-001,5,KlikTombol,Kirim Permintaan,NOT RUN,,,
+E2E-001,6,BukaHalaman,Barang Masuk,NOT RUN,,,
+E2E-001,7,KlikTombol,Proses request dummy,NOT RUN,,,
+E2E-001,8,IsiField,jumlah; 3,NOT RUN,,,
+E2E-001,9,KlikTombol,Simpan,NOT RUN,,,
+E2E-001,10,PeriksaData,sisa request; 2,NOT RUN,,,
+E2E-001,11,KlikTombol,Proses request dummy,NOT RUN,,,
+E2E-001,12,IsiField,jumlah; 2,NOT RUN,,,
+E2E-001,13,KlikTombol,Simpan,NOT RUN,,,
+E2E-001,14,PeriksaDatabase,stok 15; sisa 0; complete,NOT RUN,,,
+E2E-001,15,PeriksaHasil,Sisa 2 lalu 0; status complete; stok 15,NOT RUN,,,
+E2E-001,16,SimpanBukti,E2E-001,NOT RUN,,,
+E2E-002,1,SiapkanDataUji,stok 10,NOT RUN,,,
+E2E-002,2,BukaHalaman,Barang Keluar,NOT RUN,,,
+E2E-002,3,PilihOpsi,Barang; dummy,NOT RUN,,,
+E2E-002,4,IsiField,Jumlah Keluar; 3,NOT RUN,,,
+E2E-002,5,KlikTombol,Simpan Barang Keluar,NOT RUN,,,
+E2E-002,6,PeriksaDatabase,stok 7; transaksi qty 3,NOT RUN,,,
+E2E-002,7,PeriksaHasil,Stok 7; riwayat qty 3,NOT RUN,,,
+E2E-002,8,SimpanBukti,E2E-002,NOT RUN,,,
+E2E-003,1,BukaHalaman,Laporan Bulanan,NOT RUN,,,
+E2E-003,2,PilihOpsi,Bulan/Tahun/Kategori; periode uji,NOT RUN,,,
+E2E-003,3,KlikTombol,Tampilkan,NOT RUN,,,
+E2E-003,4,PeriksaData,total; cocokkan transaksi uji,NOT RUN,,,
+E2E-003,5,KlikTombol,Export Excel,NOT RUN,,,
+E2E-003,6,PeriksaElemen,file hasil ekspor; dapat dibuka,NOT RUN,,,
+E2E-003,7,PeriksaData,total file; sesuai laporan,NOT RUN,,,
+E2E-003,8,PeriksaHasil,Total laporan sesuai transaksi; file ekspor dapat dibuka dan sesuai,NOT RUN,,,
+E2E-003,9,SimpanBukti,E2E-003,NOT RUN,,,
+E2E-004,1,KeluarAkun,-,PASS,Logout HTTP 302,,results/2026-12-05-finalization/http
+E2E-004,2,BukaHalaman,Dashboard via URL,PASS,HTTP 302; Location /cleaning/auth/login.php,,results/2026-12-05-finalization/http
+E2E-004,3,PeriksaHalaman,Login; redirect,PASS,Halaman sesuai ekspektasi,,results/2026-12-05-finalization/http
+E2E-004,4,PeriksaHasil,Sesi berakhir; halaman privat mengarah login,PASS,Semua assertion sebelumnya lulus,,results/2026-12-05-finalization/http
+E2E-004,5,SimpanBukti,E2E-004,PASS,Respons HTTP tersimpan; bukan screenshot,evidence/E2E-004.txt,results/2026-12-05-finalization/http
+ST-001,1,BukaHalaman,Stok Barang,PASS,Stok Barang,,results/2026-12-05-finalization/stock
+ST-001,2,PeriksaData,ringkasan sebelum filter; catat jumlah,PASS,"{'rows': ['Kain Pel', 'Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan', 'Sapu', 'Sikat'], 'baseline': 3}",,results/2026-12-05-finalization/stock
+ST-001,3,KlikTombol,Menipis,PASS,"{'status': 'menipis', 'page': '1'}",,results/2026-12-05-finalization/stock
+ST-001,4,PeriksaData,seluruh baris; Menipis; stok 1–4,PASS,"{'rows': ['Kain Pel', 'Sabun Lantai', 'Sabun Tangan'], 'baseline': 3}",,results/2026-12-05-finalization/stock
+ST-001,5,PeriksaHasil,Baris hasil berstatus Menipis; jumlah sesuai ringkasan stok sebelum filter (pada snapshot ini 13).,PASS,Assertion sebelumnya lulus pada fixture 6 barang; jumlah historis produksi tidak diklaim,,results/2026-12-05-finalization/stock
+ST-001,6,SimpanBukti,ST-001,PASS,Screenshot,evidence/ST-001.png,results/2026-12-05-finalization/stock
+ST-002,1,BukaHalaman,Stok Barang,PASS,Stok Barang,,results/2026-12-05-finalization/stock
+ST-002,2,PeriksaData,ringkasan sebelum filter; catat jumlah,PASS,"{'rows': ['Kain Pel', 'Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan', 'Sapu', 'Sikat'], 'baseline': 1}",,results/2026-12-05-finalization/stock
+ST-002,3,KlikTombol,Cukup,PASS,"{'status': 'cukup', 'page': '1'}",,results/2026-12-05-finalization/stock
+ST-002,4,PeriksaData,seluruh baris; Cukup; stok di atas 4,PASS,"{'rows': ['Sapu'], 'baseline': 1}",,results/2026-12-05-finalization/stock
+ST-002,5,PeriksaHasil,Baris hasil berstatus Cukup; jumlah sesuai ringkasan stok sebelum filter (pada snapshot ini 25).,PASS,Assertion sebelumnya lulus pada fixture 6 barang; jumlah historis produksi tidak diklaim,,results/2026-12-05-finalization/stock
+ST-002,6,SimpanBukti,ST-002,PASS,Screenshot,evidence/ST-002.png,results/2026-12-05-finalization/stock
+ST-003,1,BukaHalaman,Stok Barang,PASS,Stok Barang,,results/2026-12-05-finalization/stock
+ST-003,2,PeriksaData,ringkasan sebelum filter; catat jumlah,PASS,"{'rows': ['Kain Pel', 'Pembersih & Kaca', 'Sabun Lantai', 'Sabun Tangan', 'Sapu', 'Sikat'], 'baseline': 2}",,results/2026-12-05-finalization/stock
+ST-003,3,KlikTombol,Habis,PASS,"{'status': 'habis', 'page': '1'}",,results/2026-12-05-finalization/stock
+ST-003,4,PeriksaData,seluruh baris; Habis; stok 0,PASS,"{'rows': ['Pembersih & Kaca', 'Sikat'], 'baseline': 2}",,results/2026-12-05-finalization/stock
+ST-003,5,PeriksaHasil,Baris hasil berstatus Habis; jumlah sesuai ringkasan stok sebelum filter (pada snapshot ini 13).,PASS,Assertion sebelumnya lulus pada fixture 6 barang; jumlah historis produksi tidak diklaim,,results/2026-12-05-finalization/stock
+ST-003,6,SimpanBukti,ST-003,PASS,Screenshot,evidence/ST-003.png,results/2026-12-05-finalization/stock

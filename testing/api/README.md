@@ -1,4 +1,6 @@
 # API / HTTP contract testing
+
+Untuk hasil versi terbaru, lihat [verifikasi lokal](../../results/2026-12-05-verifikasi/report.md).
 Aplikasi memakai endpoint PHP form-urlencoded, HTML, redirect dan session cookie, bukan REST JSON. Uji kontrak berdasarkan perilaku aktual. Runner mengikat server hanya ke 127.0.0.1 dan memakai fixture dummy (tanpa persistensi database). Tidak menargetkan hosting. Jalankan dari root:
 
 ```bash

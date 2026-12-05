@@ -1,0 +1,4 @@
+{"ID":"ROLE-1","Kasus":"Tanpa peran","Expected":false,"Actual":false,"Status":"PASS"}
+{"ID":"ROLE-2","Kasus":"Staff","Expected":false,"Actual":false,"Status":"PASS"}
+{"ID":"ROLE-3","Kasus":"Admin","Expected":true,"Actual":true,"Status":"PASS"}
+{"ID":"ROLE-4","Kasus":"Peran di luar daftar","Expected":false,"Actual":false,"Status":"PASS"}

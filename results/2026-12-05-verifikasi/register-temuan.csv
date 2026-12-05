@@ -1,0 +1,21 @@
+﻿ID,Temuan,Status teknis,Kasus terkait,Bukti,Pengamatan
+SRC-001,Endpoint transaksi belum mewajibkan sesi pengguna,Teruji lokal,"FU-001, API-06/07",chromium/bukti/FU-001.json,Sesi tamu dialihkan. Jumlah transaksi sama sebelum dan sesudah percobaan.
+SRC-002,Agregasi stok dan permintaan berisiko dobel,Teruji lokal,"LED-01, FU-006",review-sesudah/hasil.json,Dua permintaan dan beberapa transaksi untuk Kifa menghasilkan permintaan 4 unit serta saldo 7 pada dataset review.
+SRC-003,Barang baru tidak mengisi stok_sekarang saat stok awal positif,Teruji lokal,FU-003,chromium/bukti/FU-003.json,Barang dengan stok awal negatif ditolak. Penambahan 5 liter tersimpan.
+SRC-004,Penerimaan REQ berpotensi dihitung milik request lain,Teruji lokal,"FU-005, DB-09",chromium/bukti/FU-005.json,Penerimaan REQ-1 hanya mengurangi sisa REQ-1. Saldo REQ-10 tetap.
+SRC-005,Trigger transaksi UPDATE tidak menangani perubahan jenis atau barang,Teruji pada skema lokal,"DB-04 sampai DB-07, REC-03",database.txt,"Trigger pada skema uji menangani perubahan jumlah, jenis dan barang. Penerapan migrasi di hosting belum diperiksa."
+SRC-006,Penghapusan master barang dapat menghapus histori transaksi,Teruji lokal,"DB-08, HIS-01",review-sesudah/hasil.json,Permintaan hapus dari Admin mempertahankan barang dan seluruh transaksi yang terkait.
+SRC-007,CSRF pada form mutasi data,Teruji pada fixture lokal,"SEC-05 sampai SEC-09, CSRF",api/results.csv,Permintaan dengan token keliru ditolak pada lima action dalam fixture.
+SRC-008,Aksi bersihkan data otomatis menghapus transaksi yang dianggap duplikat,Teruji lokal,HIS-02,review-sesudah/hasil.json,Dua transaksi dengan keterangan dan jumlah sama tetap tercatat sesudah fungsi pembersihan dipanggil.
+SRC-009,Timeout sesi belum konsisten,Teruji lokal,Komponen sesi,component.txt,Sesi melewati batas waktu dialihkan pada jalur yang diperiksa.
+SRC-010,ID pengguna kosong belum ditolak oleh middleware utama,Teruji lokal,Komponen sesi,component.txt,"Pengujian ID kosong, nol dan nonnumerik lulus pada middleware."
+SRC-011,Parameter pencarian berbentuk array menyebabkan halaman stok gagal,Teruji lokal,Komponen filter stok,component.txt,Filter stok dan parameter yang tidak sesuai tipe diperiksa oleh suite komponen.
+SRC-012,Jalur ekspor laporan tanpa guard login,Teruji lokal,"API-03 sampai API-05, E2E-003",api/results.csv,Tamu dialihkan dari halaman privat dan kedua jalur ekspor. Ekspor sah juga diperiksa melalui browser.
+SRC-013,Guard session tidak seragam pada action permintaan/admin,Teruji lokal,Komponen sesi dan akses,component.txt,Action permintaan dan administrasi memakai pemeriksaan sesi yang teruji.
+SRC-014,Ringkasan pending berbeda karena batas riwayat,Teruji lokal,FU-009,integrasi/integration-results.csv,"Pada 66 permintaan, dua halaman dan MariaDB sama-sama menghitung 64 pending dengan sisa 129 unit."
+SRC-015,Validasi ID barang dan jumlah permintaan,Teruji lokal,"SRC-015, komponen permintaan",integrasi/integration-results.csv,ID barang yang belum ada memunculkan pesan dan jumlah baris tetap.
+SRC-016,Input autentikasi non-string menyebabkan HTTP 500,Teruji pada fixture lokal,SEC-12 sampai SEC-14,api/results.csv,Input autentikasi dengan tipe tak sesuai ditangani tanpa HTTP 500 pada fixture.
+SRC-017,Data satuan ditulis menggunakan innerHTML,Teruji pada DOM lokal,SEC-DOM-01,dom/summary.json,Satuan uji pada halaman barang keluar ditampilkan sebagai teks.
+SRC-018,Menu hilang pada lebar 768 piksel,Teruji lokal,NAV-768,review-sesudah/hasil.json,Menu kembali terlihat pada lebar 768 px. Perilaku 767 dan 769 px juga sesuai.
+SRC-019,Gambar cadangan gagal tampil di detail barang masuk,Teruji lokal,IMG-01,review-sesudah/hasil.json,Modal menampilkan gambar cadangan yang terbaca pada barang tanpa foto.
+QA-01,Konflik merge pada driver PHP dan changelog,Diperbaiki dan diuji lokal,"Lint PHP, 80 tes komponen",component.txt,Driver kembali bisa dijalankan. Pemeriksaan integritas sekarang mencari tanda konflik.

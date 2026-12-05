@@ -1,0 +1,137 @@
+﻿ID,Urutan,Keyword,Parameter,Status,Aktual,Bukti
+TC-001,1,BukaHalaman,Login,PASS,/cleaning/auth/login.php (HTTP 200),
+TC-001,2,PeriksaElemen,judul; form dan tombol login terlihat,PASS,"Judul, form, username, password dan tombol login terlihat",
+TC-001,3,PeriksaHasil,Halaman login dapat dibuka dan elemen utama tampil.,PASS,"Judul, form, username, password dan tombol login terlihat",
+TC-001,4,SimpanBukti,TC-001,PASS,Bukti observasi disimpan,bukti/TC-001.json
+TC-002,1,BukaHalaman,Login,PASS,/cleaning/auth/login.php (HTTP 200),
+TC-002,2,PeriksaElemen,"form; jumlah, method, action, username, password, submit",PASS,"['post', '/cleaning/auth/login.php', True, True, True]",
+TC-002,3,PeriksaHasil,Form menggunakan metode dan tujuan yang sesuai serta memiliki field login yang dapat diidentifikasi.,PASS,"['post', '/cleaning/auth/login.php', True, True, True]",
+TC-002,4,SimpanBukti,TC-002,PASS,Bukti observasi disimpan,bukti/TC-002.json
+TC-003,1,IsiField,username; KOSONG,PASS,username kosong,
+TC-003,2,IsiField,password; KOSONG,PASS,password kosong,
+TC-003,3,PeriksaValiditas,form; kosong; tidak valid,PASS,"username, password = [False, False], form ditolak",
+TC-003,4,PeriksaHasil,Form tidak valid dan login tidak diteruskan dengan field wajib kosong.,PASS,"username, password = [False, False], form ditolak",
+TC-003,5,SimpanBukti,TC-003,PASS,Bukti observasi disimpan,bukti/TC-003.json
+TC-004,1,IsiField,username; KOSONG,PASS,username kosong,
+TC-004,2,IsiField,password; data uji,PASS,password terisi,
+TC-004,3,PeriksaValiditas,form; username kosong; tidak valid,PASS,"username, password = [False, True], form ditolak",
+TC-004,4,PeriksaHasil,Form menolak kondisi username kosong.,PASS,"username, password = [False, True], form ditolak",
+TC-004,5,SimpanBukti,TC-004,PASS,Bukti observasi disimpan,bukti/TC-004.json
+TC-005,1,IsiField,username; data uji,PASS,username terisi,
+TC-005,2,IsiField,password; KOSONG,PASS,password kosong,
+TC-005,3,PeriksaValiditas,form; password kosong; tidak valid,PASS,"username, password = [True, False], form ditolak",
+TC-005,4,PeriksaHasil,Form menolak kondisi password kosong.,PASS,"username, password = [True, False], form ditolak",
+TC-005,5,SimpanBukti,TC-005,PASS,Bukti observasi disimpan,bukti/TC-005.json
+TC-006,1,IsiField,username; akun salah,PASS,username terisi,
+TC-006,2,IsiField,password; data uji salah,PASS,password terisi,
+TC-006,3,KlikTombol,Login,PASS,"Login diklik, halaman /cleaning/auth/login.php",
+TC-006,4,PeriksaPesan,pesan penolakan,PASS,Pesan “Username tidak ditemukan!” tampil,
+TC-006,5,PeriksaHalaman,Login; dashboard tidak terbuka,PASS,/cleaning/auth/login.php,
+TC-006,6,PeriksaHasil,Login ditolak; dashboard tidak terbuka; pesan kesalahan ditampilkan.,PASS,/cleaning/auth/login.php,
+TC-006,7,SimpanBukti,TC-006,PASS,Bukti observasi disimpan,bukti/TC-006.json
+TC-007,1,MasukAkun,akun uji sah; password dari penguji,PASS,qa_staff masuk ke /cleaning/pages/dashboard.php,
+TC-007,2,PeriksaHasil,Pengguna berhasil masuk dan diarahkan ke dashboard.,PASS,qa_staff masuk ke /cleaning/pages/dashboard.php,
+TC-007,3,SimpanBukti,TC-007,PASS,Bukti observasi disimpan,bukti/TC-007.json
+TC-008,1,PeriksaHalaman,Dashboard; terbuka,PASS,/cleaning/pages/dashboard.php,
+TC-008,2,PeriksaElemen,"menu, ringkasan, tabel stok, transaksi terakhir; terlihat",PASS,"Empat menu, ringkasan, tabel stok dan transaksi terakhir terlihat",
+TC-008,3,PeriksaHasil,Dashboard dan menu utama tampil dan dapat dikenali.,PASS,"Empat menu, ringkasan, tabel stok dan transaksi terakhir terlihat",
+TC-008,4,SimpanBukti,TC-008,PASS,Bukti observasi disimpan,bukti/TC-008.json
+TC-009,1,CekTampilan,Stok Barang; judul dan tabel daftar stok,PASS,Tabel stok berisi data barang,
+TC-009,2,PeriksaHasil,Halaman stok terbuka dan tabel daftar stok tersedia.,PASS,Tabel stok berisi data barang,
+TC-009,3,SimpanBukti,TC-009,PASS,Bukti observasi disimpan,bukti/TC-009.json
+TC-010,1,PilihOpsi,Kategori; Chemical,PASS,Kategori Chemical,
+TC-010,2,KlikTombol,Filter,PASS,"Filter diklik, halaman /cleaning/pages/stok.php",
+TC-010,3,PeriksaData,kategori; Chemical saja,PASS,"8 nama cocok dengan database, kategori Chemical",
+TC-010,4,PilihOpsi,Kategori; Peralatan,PASS,Kategori Peralatan,
+TC-010,5,KlikTombol,Filter,PASS,"Filter diklik, halaman /cleaning/pages/stok.php",
+TC-010,6,PeriksaData,kategori; Peralatan saja,PASS,"4 nama cocok dengan database, kategori Peralatan",
+TC-010,7,PilihOpsi,Kategori; Semua Kategori,PASS,Kategori Semua Kategori,
+TC-010,8,KlikTombol,Filter,PASS,"Filter diklik, halaman /cleaning/pages/stok.php",
+TC-010,9,PeriksaData,kategori; semua barang,PASS,"12 nama cocok dengan database, kategori Chemical, Peralatan",
+TC-010,10,PeriksaHasil,Hasil hanya menampilkan kategori terpilih; pilihan semua menampilkan seluruh kategori.,PASS,"12 nama cocok dengan database, kategori Chemical, Peralatan",
+TC-010,11,SimpanBukti,TC-010,PASS,Bukti observasi disimpan,bukti/TC-010.json
+TC-011,1,IsiField,Nama Barang; Sabun,PASS,nama terisi,
+TC-011,2,KlikTombol,Filter,PASS,"Filter diklik, halaman /cleaning/pages/stok.php",
+TC-011,3,PeriksaData,hasil; sesuai kata kunci,PASS,"1 nama cocok dengan database, kategori Chemical",
+TC-011,4,IsiField,Nama Barang; BarangTidakAdaXYZ987,PASS,nama terisi,
+TC-011,5,KlikTombol,Filter,PASS,"Filter diklik, halaman /cleaning/pages/stok.php",
+TC-011,6,PeriksaData,hasil; kosong,PASS,"0 hasil, pesan data kosong tampil",
+TC-011,7,PeriksaHasil,Pencarian menampilkan hasil sesuai kata kunci atau pesan bahwa data tidak ditemukan.,PASS,"0 hasil, pesan data kosong tampil",
+TC-011,8,SimpanBukti,TC-011,PASS,Bukti observasi disimpan,bukti/TC-011.json
+TC-012,1,IsiField,Nama Barang; Sabun,PASS,nama terisi,
+TC-012,2,PilihOpsi,Kategori; Chemical,PASS,Kategori Chemical,
+TC-012,3,KlikTombol,Filter,PASS,"Filter diklik, halaman /cleaning/pages/stok.php",
+TC-012,4,KlikTombol,Reset,PASS,"Reset diklik, halaman /cleaning/pages/stok.php",
+TC-012,5,PeriksaElemen,filter; kosong dan Semua Kategori,PASS,"Nama kosong, kategori kembali ke Semua",
+TC-012,6,PeriksaData,jumlah; seluruh data,PASS,"12 nama cocok dengan database, kategori Chemical, Peralatan",
+TC-012,7,PeriksaHasil,Filter dikosongkan dan seluruh data stok ditampilkan kembali.,PASS,"12 nama cocok dengan database, kategori Chemical, Peralatan",
+TC-012,8,SimpanBukti,TC-012,PASS,Bukti observasi disimpan,bukti/TC-012.json
+TC-013,1,BukaHalaman,Permintaan Barang,PASS,Permintaan Barang terbuka lewat menu,
+TC-013,2,PeriksaHalaman,Permintaan Barang; URL sesuai,PASS,/cleaning/pages/permintaan.php,
+TC-013,3,BukaHalaman,Barang Masuk,PASS,Barang Masuk terbuka lewat menu,
+TC-013,4,PeriksaHalaman,Barang Masuk; URL sesuai,PASS,/cleaning/pages/transaksi_masuk.php,
+TC-013,5,BukaHalaman,Barang Keluar,PASS,Barang Keluar terbuka lewat menu,
+TC-013,6,PeriksaHalaman,Barang Keluar; URL sesuai,PASS,/cleaning/pages/transaksi_keluar.php,
+TC-013,7,PeriksaHasil,Setiap menu membuka halaman sesuai label.,PASS,/cleaning/pages/transaksi_keluar.php,
+TC-013,8,SimpanBukti,TC-013,PASS,Bukti observasi disimpan,bukti/TC-013.json
+TC-014,1,CekTampilan,"Permintaan Barang; dropdown, jumlah, tanggal, keterangan, tombol kirim",PASS,"barang, jumlah, tanggal, keterangan, kirim tersedia",
+TC-014,2,PeriksaHasil,Komponen utama form tersedia dan tombol dapat digunakan.,PASS,"barang, jumlah, tanggal, keterangan, kirim tersedia",
+TC-014,3,SimpanBukti,TC-014,PASS,Bukti observasi disimpan,bukti/TC-014.json
+TC-015,1,PeriksaValiditas,"Jumlah Diminta; KOSONG,0,-1,10; tiga pertama tidak valid; 10 valid",PASS,"kosong=ditolak, 0=ditolak, -1=ditolak, 10=valid",
+TC-015,2,PeriksaHasil,"Jumlah kosong, nol, dan negatif ditolak; nilai positif diterima.",PASS,"kosong=ditolak, 0=ditolak, -1=ditolak, 10=valid",
+TC-015,3,SimpanBukti,TC-015,PASS,Bukti observasi disimpan,bukti/TC-015.json
+TC-016,1,PeriksaValiditas,"Pilih Barang; kosong,Baygon / HIT; kosong tidak valid; barang valid",PASS,"kosong=ditolak, Baygon / HIT=valid",
+TC-016,2,PeriksaHasil,Pilihan kosong ditolak; barang yang dipilih menghasilkan nilai valid.,PASS,"kosong=ditolak, Baygon / HIT=valid",
+TC-016,3,SimpanBukti,TC-016,PASS,Bukti observasi disimpan,bukti/TC-016.json
+TC-017,1,PeriksaValiditas,"Tanggal Permintaan; kosong,2026-11-23; kosong tidak valid; tanggal valid",PASS,"kosong=ditolak, 2026-11-23=valid",
+TC-017,2,PeriksaHasil,Tanggal kosong ditolak dan tanggal valid diterima.,PASS,"kosong=ditolak, 2026-11-23=valid",
+TC-017,3,SimpanBukti,TC-017,PASS,Bukti observasi disimpan,bukti/TC-017.json
+TC-018,1,PeriksaValiditas,"Keterangan; kosong,catatan kebutuhan operasional; keduanya valid",PASS,"kosong=valid, catatan kebutuhan operasional=valid",
+TC-018,2,PeriksaHasil,Catatan bersifat opsional; kondisi kosong dan terisi dapat diterima.,PASS,"kosong=valid, catatan kebutuhan operasional=valid",
+TC-018,3,SimpanBukti,TC-018,PASS,Bukti observasi disimpan,bukti/TC-018.json
+TC-019,1,CekTampilan,"Barang Masuk; heading, navigasi, dua tabel dan header",PASS,"[['Tanggal', 'Barang', 'Diminta', 'Masuk', 'Sisa', 'Status', 'Aksi'], ['Tanggal', 'Barang', 'Qty', 'Total', 'Dari', 'Input Oleh']]",
+TC-019,2,PeriksaHasil,Halaman tampil dan tabel informasi barang masuk tersedia.,PASS,"[['Tanggal', 'Barang', 'Diminta', 'Masuk', 'Sisa', 'Status', 'Aksi'], ['Tanggal', 'Barang', 'Qty', 'Total', 'Dari', 'Input Oleh']]",
+TC-019,3,SimpanBukti,TC-019,PASS,Bukti observasi disimpan,bukti/TC-019.json
+TC-020,1,CekTampilan,"Barang Keluar; heading, navigasi, input, dropdown, textarea dan tabel",PASS,"barang, jumlah, tanggal, keterangan, kirim tersedia",
+TC-020,2,PeriksaHasil,Halaman tampil dengan komponen transaksi yang dapat diidentifikasi.,PASS,"barang, jumlah, tanggal, keterangan, kirim tersedia",
+TC-020,3,SimpanBukti,TC-020,PASS,Bukti observasi disimpan,bukti/TC-020.json
+TC-021,1,PeriksaElemen,"form Barang Keluar; jumlah dan tanggal required, dropdown required, catatan opsional",PASS,"barang, jumlah, tanggal, keterangan, kirim tersedia",
+TC-021,2,PeriksaHasil,Komponen form dan atribut dasarnya tersedia.,PASS,"barang, jumlah, tanggal, keterangan, kirim tersedia",
+TC-021,3,SimpanBukti,TC-021,PASS,Bukti observasi disimpan,bukti/TC-021.json
+TC-022,1,PeriksaValiditas,"Jumlah Keluar; kosong,0,-1,1,2; tiga pertama tidak valid; 1 dan 2 valid jika stok cukup",PASS,"kosong=ditolak, 0=ditolak, -1=ditolak, 1=valid, 2=valid",
+TC-022,2,PeriksaHasil,"Kosong, nol, dan negatif ditolak; nilai 1 dan 2 diterima.",PASS,"kosong=ditolak, 0=ditolak, -1=ditolak, 1=valid, 2=valid",
+TC-022,3,SimpanBukti,TC-022,PASS,Bukti observasi disimpan,bukti/TC-022.json
+TC-023,1,PeriksaValiditas,"Barang; kosong,Baygon / HIT; kosong tidak valid; barang valid",PASS,"kosong=ditolak, Baygon / HIT=valid",
+TC-023,2,PeriksaHasil,Pilihan kosong ditolak; pilihan barang valid diterima.,PASS,"kosong=ditolak, Baygon / HIT=valid",
+TC-023,3,SimpanBukti,TC-023,PASS,Bukti observasi disimpan,bukti/TC-023.json
+TC-024,1,PeriksaValiditas,"Tanggal; kosong,2026-11-23; kosong tidak valid; tanggal valid",PASS,"kosong=ditolak, 2026-11-23=valid",
+TC-024,2,PeriksaHasil,Tanggal kosong ditolak dan tanggal valid diterima.,PASS,"kosong=ditolak, 2026-11-23=valid",
+TC-024,3,SimpanBukti,TC-024,PASS,Bukti observasi disimpan,bukti/TC-024.json
+TC-025,1,PeriksaValiditas,"Keterangan; kosong,Pemakaian barang untuk cleaning lobby; keduanya valid",PASS,"kosong=valid, Pemakaian barang untuk cleaning lobby=valid",
+TC-025,2,PeriksaHasil,Keterangan opsional; kondisi kosong dan terisi diterima.,PASS,"kosong=valid, Pemakaian barang untuk cleaning lobby=valid",
+TC-025,3,SimpanBukti,TC-025,PASS,Bukti observasi disimpan,bukti/TC-025.json
+TC-026,1,PeriksaElemen,Jumlah Keluar; max awal belum tersedia,PASS,max=None,
+TC-026,2,PilihOpsi,Barang; Baygon / HIT,PASS,"Baygon / HIT, opsi 1",
+TC-026,3,PeriksaElemen,Jumlah Keluar; max mengikuti stok,PASS,max=35,
+TC-026,4,PeriksaHasil,Batas maksimum jumlah menyesuaikan stok barang terpilih.,PASS,max=35,
+TC-026,5,SimpanBukti,TC-026,PASS,Bukti observasi disimpan,bukti/TC-026.json
+TC-027,1,CekBatasStok,"Baygon / HIT; 35; 34,35,36 (sesuaikan data uji jika stok berbeda)",PASS,"34=valid, 35=valid, 36=ditolak",
+TC-027,2,PeriksaHasil,Nilai sampai batas stok diterima; nilai di atas stok ditolak.,PASS,"34=valid, 35=valid, 36=ditolak",
+TC-027,3,SimpanBukti,TC-027,PASS,Bukti observasi disimpan,bukti/TC-027.json
+TC-028,1,CekBatasStok,"Chinoff 50 EC; 2; 1,2,3 (sesuaikan data uji jika stok berbeda)",PASS,"1=valid, 2=valid, 3=ditolak",
+TC-028,2,PeriksaHasil,Nilai sampai batas stok diterima; nilai di atas stok ditolak.,PASS,"1=valid, 2=valid, 3=ditolak",
+TC-028,3,SimpanBukti,TC-028,PASS,Bukti observasi disimpan,bukti/TC-028.json
+TC-029,1,PilihOpsi,Barang; Baygon / HIT,PASS,"Baygon / HIT, opsi 1",
+TC-029,2,PeriksaElemen,Jumlah Keluar; max 35 pada data historis,PASS,max=35,
+TC-029,3,PilihOpsi,Barang; Chinoff 50 EC,PASS,"Chinoff 50 EC, opsi 2",
+TC-029,4,PeriksaElemen,Jumlah Keluar; max 2 pada data historis,PASS,max=2,
+TC-029,5,PilihOpsi,Barang; KOSONG,PASS,"(kosong), opsi kosong",
+TC-029,6,PeriksaElemen,Jumlah Keluar; max kosong,PASS,max=None,
+TC-029,7,PeriksaHasil,Max berubah mengikuti barang terpilih dan dibersihkan saat pilihan kosong.,PASS,max=None,
+TC-029,8,SimpanBukti,TC-029,PASS,Bukti observasi disimpan,bukti/TC-029.json
+TC-030,1,PilihOpsi,Barang; Baygon / HIT,PASS,"Baygon / HIT, opsi 1",
+TC-030,2,PeriksaValiditas,Jumlah Keluar; 3; valid jika stok 35,PASS,3=valid,
+TC-030,3,PilihOpsi,Barang; Chinoff 50 EC,PASS,"Chinoff 50 EC, opsi 2",
+TC-030,4,PeriksaValiditas,"Jumlah Keluar; 3,2; 3 tidak valid, 2 valid jika stok 2",PASS,"3=ditolak, 2=valid",
+TC-030,5,PeriksaHasil,Validitas jumlah dihitung ulang mengikuti stok barang yang sedang dipilih.,PASS,"3=ditolak, 2=valid",
+TC-030,6,SimpanBukti,TC-030,PASS,Bukti observasi disimpan,bukti/TC-030.json

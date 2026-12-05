@@ -1,0 +1,31 @@
+﻿ID,Skenario,Status,LangkahLulus,JumlahLangkah,Aktual,Bukti
+TC-001,Inspeksi halaman login,PASS,4,4,"Judul, form, username, password dan tombol login terlihat",bukti/TC-001.json
+TC-002,Inspeksi struktur form login,PASS,4,4,"['post', '/cleaning/auth/login.php', True, True, True]",bukti/TC-002.json
+TC-003,Login dengan seluruh field kosong,PASS,5,5,"username, password = [False, False], form ditolak",bukti/TC-003.json
+TC-004,Login tanpa username,PASS,5,5,"username, password = [False, True], form ditolak",bukti/TC-004.json
+TC-005,Login tanpa password,PASS,5,5,"username, password = [True, False], form ditolak",bukti/TC-005.json
+TC-006,Login menggunakan kredensial salah,PASS,7,7,/cleaning/auth/login.php,bukti/TC-006.json
+TC-007,Login menggunakan kredensial benar,PASS,3,3,qa_staff masuk ke /cleaning/pages/dashboard.php,bukti/TC-007.json
+TC-008,Inspeksi dashboard dan menu,PASS,4,4,"Empat menu, ringkasan, tabel stok dan transaksi terakhir terlihat",bukti/TC-008.json
+TC-009,Menampilkan halaman stok barang,PASS,3,3,Tabel stok berisi data barang,bukti/TC-009.json
+TC-010,Filter kategori stok barang,PASS,11,11,"12 nama cocok dengan database, kategori Chemical, Peralatan",bukti/TC-010.json
+TC-011,Pencarian nama barang,PASS,8,8,"0 hasil, pesan data kosong tampil",bukti/TC-011.json
+TC-012,Reset filter stok,PASS,8,8,"12 nama cocok dengan database, kategori Chemical, Peralatan",bukti/TC-012.json
+TC-013,Navigasi menu transaksi,PASS,8,8,/cleaning/pages/transaksi_keluar.php,bukti/TC-013.json
+TC-014,Inspeksi form permintaan barang,PASS,3,3,"barang, jumlah, tanggal, keterangan, kirim tersedia",bukti/TC-014.json
+TC-015,Validasi jumlah permintaan barang,PASS,3,3,"kosong=ditolak, 0=ditolak, -1=ditolak, 10=valid",bukti/TC-015.json
+TC-016,Validasi pilihan barang pada permintaan,PASS,3,3,"kosong=ditolak, Baygon / HIT=valid",bukti/TC-016.json
+TC-017,Validasi tanggal permintaan,PASS,3,3,"kosong=ditolak, 2026-11-23=valid",bukti/TC-017.json
+TC-018,Validasi catatan permintaan,PASS,3,3,"kosong=valid, catatan kebutuhan operasional=valid",bukti/TC-018.json
+TC-019,Inspeksi halaman barang masuk,PASS,3,3,"[['Tanggal', 'Barang', 'Diminta', 'Masuk', 'Sisa', 'Status', 'Aksi'], ['Tanggal', 'Barang', 'Qty', 'Total', 'Dari', 'Input Oleh']]",bukti/TC-019.json
+TC-020,Inspeksi halaman barang keluar,PASS,3,3,"barang, jumlah, tanggal, keterangan, kirim tersedia",bukti/TC-020.json
+TC-021,Inspeksi form barang keluar,PASS,3,3,"barang, jumlah, tanggal, keterangan, kirim tersedia",bukti/TC-021.json
+TC-022,Validasi jumlah barang keluar,PASS,3,3,"kosong=ditolak, 0=ditolak, -1=ditolak, 1=valid, 2=valid",bukti/TC-022.json
+TC-023,Validasi pilihan barang keluar,PASS,3,3,"kosong=ditolak, Baygon / HIT=valid",bukti/TC-023.json
+TC-024,Validasi tanggal barang keluar,PASS,3,3,"kosong=ditolak, 2026-11-23=valid",bukti/TC-024.json
+TC-025,Validasi keterangan barang keluar,PASS,3,3,"kosong=valid, Pemakaian barang untuk cleaning lobby=valid",bukti/TC-025.json
+TC-026,Inspeksi batas maksimum stok barang keluar,PASS,5,5,max=35,bukti/TC-026.json
+TC-027,Validasi batas maksimum stok Baygon / HIT,PASS,3,3,"34=valid, 35=valid, 36=ditolak",bukti/TC-027.json
+TC-028,Validasi batas stok Chinoff 50 EC,PASS,3,3,"1=valid, 2=valid, 3=ditolak",bukti/TC-028.json
+TC-029,Validasi perubahan pilihan barang,PASS,8,8,max=None,bukti/TC-029.json
+TC-030,Validasi jumlah setelah mengganti barang,PASS,6,6,"3=ditolak, 2=valid",bukti/TC-030.json

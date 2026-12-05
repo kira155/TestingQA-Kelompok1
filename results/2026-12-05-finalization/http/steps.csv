@@ -1,0 +1,30 @@
+ID,Urutan,Keyword,Parameter,Status,Actual,Evidence
+TC-006,1,IsiField,username; akun salah,PASS,username disiapkan untuk POST,
+TC-006,2,IsiField,password; data uji salah,PASS,password disiapkan untuk POST,
+TC-006,3,KlikTombol,Login,PASS,POST HTTP 200,
+TC-006,4,PeriksaPesan,pesan penolakan,PASS,Username tidak ditemukan!,
+TC-006,5,PeriksaHalaman,Login; dashboard tidak terbuka,PASS,Halaman sesuai ekspektasi,
+TC-006,6,PeriksaHasil,Login ditolak; dashboard tidak terbuka; pesan kesalahan ditampilkan.,PASS,Semua assertion sebelumnya lulus,
+TC-006,7,SimpanBukti,TC-006,PASS,Respons HTTP tersimpan; bukan screenshot,evidence/TC-006.txt
+TC-007,1,MasukAkun,akun uji sah; password dari penguji,PASS,HTTP 302 dashboard; GET dashboard 200,
+TC-007,2,PeriksaHasil,Pengguna berhasil masuk dan diarahkan ke dashboard.,PASS,Semua assertion sebelumnya lulus,
+TC-007,3,SimpanBukti,TC-007,PASS,Respons HTTP tersimpan; bukan screenshot,evidence/TC-007.txt
+REG-007,1,KirimRequestUji,GET; scripts/create_admin.php; tanpa sesi,PASS,HTTP 403,
+REG-007,2,PeriksaRespons,403; tidak ada form,PASS,HTTP 403,
+REG-007,3,PeriksaHasil,HTTP 403; tidak ada formulir pembuatan admin di browser,PASS,Semua assertion sebelumnya lulus,
+REG-007,4,SimpanBukti,REG-007,PASS,Respons HTTP tersimpan; bukan screenshot,evidence/REG-007.txt
+REG-009,1,MasukAkun,staff uji; password,PASS,HTTP 302 dashboard; GET dashboard 200,
+REG-009,2,BukaHalaman,Registrasi,PASS,HTTP 302; Location /cleaning/pages/dashboard.php,
+REG-009,3,PeriksaHalaman,Dashboard; redirect,PASS,Halaman sesuai ekspektasi,
+REG-009,4,PeriksaHasil,Dialihkan ke `/cleaning/pages/dashboard.php`,PASS,Semua assertion sebelumnya lulus,
+REG-009,5,SimpanBukti,REG-009,PASS,Respons HTTP tersimpan; bukan screenshot,evidence/REG-009.txt
+FU-002,1,MasukAkun,staff uji; password,PASS,HTTP 302 dashboard; GET dashboard 200,
+FU-002,2,BukaHalaman,Kelola User via URL,PASS,HTTP 403; Location None,
+FU-002,3,PeriksaRespons,403; akses ditolak,PASS,HTTP 403,
+FU-002,4,PeriksaHasil,Akses ditolak; HTTP 403 sesuai aturan yang disepakati,PASS,Semua assertion sebelumnya lulus,
+FU-002,5,SimpanBukti,FU-002,PASS,Respons HTTP tersimpan; bukan screenshot,evidence/FU-002.txt
+E2E-004,1,KeluarAkun,-,PASS,Logout HTTP 302,
+E2E-004,2,BukaHalaman,Dashboard via URL,PASS,HTTP 302; Location /cleaning/auth/login.php,
+E2E-004,3,PeriksaHalaman,Login; redirect,PASS,Halaman sesuai ekspektasi,
+E2E-004,4,PeriksaHasil,Sesi berakhir; halaman privat mengarah login,PASS,Semua assertion sebelumnya lulus,
+E2E-004,5,SimpanBukti,E2E-004,PASS,Respons HTTP tersimpan; bukan screenshot,evidence/E2E-004.txt

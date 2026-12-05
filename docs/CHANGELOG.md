@@ -1,6 +1,10 @@
 # Catatan Perubahan
 
-<<<<<<< HEAD
+## Verifikasi lokal 5 Desember 2026
+
+- Menyelesaikan konflik pada driver dan changelog, memperbaiki menu di 768 px serta gambar cadangan di detail barang.
+- Menjalankan 56 kasus pada masing-masing dari tiga mesin browser. Bukti restart, restore, coverage dan validasi laporan ditambahkan. Lihat [hasil verifikasi](../results/2026-12-05-verifikasi/report.md).
+
 ## 5 Desember 2026
 
 - Menguji API, security, unit dan automated KDT; 21 kasus / 81 langkah KDT lulus.
@@ -9,8 +13,6 @@
 - Menambahkan CI lintas browser, dokumentasi Gray Box/White Box, UAT dan laporan akhir terbaru.
 - Performance Testing tidak dikerjakan; persetujuan dan hasil CI patch masih pending.
 
-=======
->>>>>>> 6177fd940adc44e116fe747c92a944656bbaf2c0
 ## 4 Desember 2026
 
 - Menguji penerimaan langsung, penerimaan sebagian, batas sisa permintaan dan rollback.

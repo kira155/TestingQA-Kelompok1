@@ -1,0 +1,8 @@
+[
+  "Permintaan Barang terbuka lewat menu",
+  "/cleaning/pages/permintaan.php",
+  "Barang Masuk terbuka lewat menu",
+  "/cleaning/pages/transaksi_masuk.php",
+  "Barang Keluar terbuka lewat menu",
+  "/cleaning/pages/transaksi_keluar.php"
+]

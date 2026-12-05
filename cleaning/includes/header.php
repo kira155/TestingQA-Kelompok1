@@ -142,7 +142,7 @@ require_once __DIR__ . '/csrf.php';
         }
 
         /* ── Responsive ── */
-        @media (max-width: 768px) {
+        @media (max-width: 767.98px) {
             #sidebar { transform: translateX(-100%); }
             #sidebar.show { transform: translateX(0); }
             #main-wrapper { margin-left: 0; }

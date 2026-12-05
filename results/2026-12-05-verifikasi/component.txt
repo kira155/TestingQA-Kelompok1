@@ -1,0 +1,133 @@
+test_3_01_create (test_action_flows.Flows.test_3_01_create) ... ok
+test_3_02_zero_qty (test_action_flows.Flows.test_3_02_zero_qty) ... ok
+test_3_03_missing_item (test_action_flows.Flows.test_3_03_missing_item) ... ok
+test_3_04_delete_unused (test_action_flows.Flows.test_3_04_delete_unused) ... ok
+test_3_05_delete_received (test_action_flows.Flows.test_3_05_delete_received) ... ok
+test_3_06_invalid_csrf (test_action_flows.Flows.test_3_06_invalid_csrf) ... ok
+test_3_07_unknown_action (test_action_flows.Flows.test_3_07_unknown_action) ... ok
+test_3_08_get_denied (test_action_flows.Flows.test_3_08_get_denied) ... ok
+test_3_09_unknown_item (test_action_flows.Flows.test_3_09_unknown_item) ... ok
+test_3_10_invalid_item_shape (test_action_flows.Flows.test_3_10_invalid_item_shape) ... ok
+test_3_11_invalid_qty_shape (test_action_flows.Flows.test_3_11_invalid_qty_shape) ... ok
+test_4_01_incoming (test_action_flows.Flows.test_4_01_incoming) ... ok
+test_4_02_zero (test_action_flows.Flows.test_4_02_zero) ... ok
+test_4_03_missing_item (test_action_flows.Flows.test_4_03_missing_item) ... ok
+test_4_04_partial_receipt (test_action_flows.Flows.test_4_04_partial_receipt) ... ok
+test_4_05_over_receipt (test_action_flows.Flows.test_4_05_over_receipt) ... ok
+test_4_06_exact_remainder (test_action_flows.Flows.test_4_06_exact_remainder) ... ok
+test_4_07_failed_insert (test_action_flows.Flows.test_4_07_failed_insert) ... ok
+test_5_01_outgoing (test_action_flows.Flows.test_5_01_outgoing) ... ok
+test_5_02_exact_stock (test_action_flows.Flows.test_5_02_exact_stock) ... ok
+test_5_03_over_stock (test_action_flows.Flows.test_5_03_over_stock) ... ok
+test_5_04_negative (test_action_flows.Flows.test_5_04_negative) ... ok
+test_5_05_invalid_type (test_action_flows.Flows.test_5_05_invalid_type) ... ok
+test_5_06_staff_delete (test_action_flows.Flows.test_5_06_staff_delete) ... ok
+test_5_07_failed_insert (test_action_flows.Flows.test_5_07_failed_insert) ... ok
+test_01_guest_login_guard (test_auth_session.AuthSessionTests.test_01_guest_login_guard) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_02_guest_admin_guard (test_auth_session.AuthSessionTests.test_02_guest_admin_guard) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_03_staff_login_guard (test_auth_session.AuthSessionTests.test_03_staff_login_guard) ...   HTTP 200; Location: -
+ok
+test_04_staff_admin_guard (test_auth_session.AuthSessionTests.test_04_staff_admin_guard) ...   HTTP 403; Location: -
+ok
+test_05_admin_guard (test_auth_session.AuthSessionTests.test_05_admin_guard) ...   HTTP 200; Location: -
+ok
+test_06_logged_in_login_redirect (test_auth_session.AuthSessionTests.test_06_logged_in_login_redirect) ...   HTTP 302; Location: /cleaning/pages/dashboard.php
+ok
+test_07_logged_in_register_redirect (test_auth_session.AuthSessionTests.test_07_logged_in_register_redirect) ...   HTTP 302; Location: /cleaning/pages/dashboard.php
+ok
+test_08_logout_and_reuse_cookie (test_auth_session.AuthSessionTests.test_08_logout_and_reuse_cookie) ...   HTTP 200; Location: -
+  HTTP 302; Location: /cleaning/auth/login.php?logout=success
+  HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_09_alternate_guard_expired (test_auth_session.AuthSessionTests.test_09_alternate_guard_expired) ...   HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+ok
+test_10_main_guard_expired (test_auth_session.AuthSessionTests.test_10_main_guard_expired) ...   HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+ok
+test_11_main_guard_zero_id (test_auth_session.AuthSessionTests.test_11_main_guard_zero_id) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_12_main_guard_negative_id (test_auth_session.AuthSessionTests.test_12_main_guard_negative_id) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_d01_transaksi_wajib_login_sebelum_insert (test_defect_patches.DefectPatchChecks.test_d01_transaksi_wajib_login_sebelum_insert) ... ok
+test_d02_staff_ditolak_403_sebelum_output_html (test_defect_patches.DefectPatchChecks.test_d02_staff_ditolak_403_sebelum_output_html) ... ok
+test_d03_binding_dan_validasi_tambah_barang (test_defect_patches.DefectPatchChecks.test_d03_binding_dan_validasi_tambah_barang) ... ok
+test_d04_transaksi_atomik_dengan_lock (test_defect_patches.DefectPatchChecks.test_d04_transaksi_atomik_dengan_lock) ... ok
+test_d05_pencocokan_permintaan_tidak_substring (test_defect_patches.DefectPatchChecks.test_d05_pencocokan_permintaan_tidak_substring) ... ok
+test_empty (test_pending_summary.Pending.test_empty) ... ok
+test_exact_match_and_over_received (test_pending_summary.Pending.test_exact_match_and_over_received) ... ok
+test_over_60 (test_pending_summary.Pending.test_over_60) ... ok
+test_01_guest_login_guard (test_auth_session.AuthSessionTests.test_01_guest_login_guard) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_02_guest_admin_guard (test_auth_session.AuthSessionTests.test_02_guest_admin_guard) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_03_staff_login_guard (test_auth_session.AuthSessionTests.test_03_staff_login_guard) ...   HTTP 200; Location: -
+ok
+test_04_staff_admin_guard (test_auth_session.AuthSessionTests.test_04_staff_admin_guard) ...   HTTP 403; Location: -
+ok
+test_05_admin_guard (test_auth_session.AuthSessionTests.test_05_admin_guard) ...   HTTP 200; Location: -
+ok
+test_06_logged_in_login_redirect (test_auth_session.AuthSessionTests.test_06_logged_in_login_redirect) ...   HTTP 302; Location: /cleaning/pages/dashboard.php
+ok
+test_07_logged_in_register_redirect (test_auth_session.AuthSessionTests.test_07_logged_in_register_redirect) ...   HTTP 302; Location: /cleaning/pages/dashboard.php
+ok
+test_08_logout_and_reuse_cookie (test_auth_session.AuthSessionTests.test_08_logout_and_reuse_cookie) ...   HTTP 200; Location: -
+  HTTP 302; Location: /cleaning/auth/login.php?logout=success
+  HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_09_alternate_guard_expired (test_auth_session.AuthSessionTests.test_09_alternate_guard_expired) ...   HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+ok
+test_10_main_guard_expired (test_auth_session.AuthSessionTests.test_10_main_guard_expired) ...   HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+ok
+test_11_main_guard_zero_id (test_auth_session.AuthSessionTests.test_11_main_guard_zero_id) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_12_main_guard_negative_id (test_auth_session.AuthSessionTests.test_12_main_guard_negative_id) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_01_guest_login_guard (test_private_routes.PrivateRoutes.test_01_guest_login_guard) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_02_guest_admin_guard (test_private_routes.PrivateRoutes.test_02_guest_admin_guard) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_03_staff_login_guard (test_private_routes.PrivateRoutes.test_03_staff_login_guard) ...   HTTP 200; Location: -
+ok
+test_04_staff_admin_guard (test_private_routes.PrivateRoutes.test_04_staff_admin_guard) ...   HTTP 403; Location: -
+ok
+test_05_admin_guard (test_private_routes.PrivateRoutes.test_05_admin_guard) ...   HTTP 200; Location: -
+ok
+test_06_logged_in_login_redirect (test_private_routes.PrivateRoutes.test_06_logged_in_login_redirect) ...   HTTP 302; Location: /cleaning/pages/dashboard.php
+ok
+test_07_logged_in_register_redirect (test_private_routes.PrivateRoutes.test_07_logged_in_register_redirect) ...   HTTP 302; Location: /cleaning/pages/dashboard.php
+ok
+test_08_logout_and_reuse_cookie (test_private_routes.PrivateRoutes.test_08_logout_and_reuse_cookie) ...   HTTP 200; Location: -
+  HTTP 302; Location: /cleaning/auth/login.php?logout=success
+  HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_09_alternate_guard_expired (test_private_routes.PrivateRoutes.test_09_alternate_guard_expired) ...   HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+ok
+test_10_main_guard_expired (test_private_routes.PrivateRoutes.test_10_main_guard_expired) ...   HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+ok
+test_11_main_guard_zero_id (test_private_routes.PrivateRoutes.test_11_main_guard_zero_id) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_12_main_guard_negative_id (test_private_routes.PrivateRoutes.test_12_main_guard_negative_id) ...   HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_13_export_without_login (test_private_routes.PrivateRoutes.test_13_export_without_login) ...   HTTP 302; Location: /cleaning/auth/login.php
+  HTTP 302; Location: /cleaning/auth/login.php
+ok
+test_14_export_expired (test_private_routes.PrivateRoutes.test_14_export_expired) ...   HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+  HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+ok
+test_15_request_expired (test_private_routes.PrivateRoutes.test_15_request_expired) ...   HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+ok
+test_16_admin_action_expired (test_private_routes.PrivateRoutes.test_16_admin_action_expired) ...   HTTP 302; Location: /cleaning/auth/login.php?timeout=1
+ok
+test_database_mendukung_env_dan_error_generik (test_source_regressions.SourceRegressionChecks.test_database_mendukung_env_dan_error_generik) ... ok
+test_footer_professional_dan_login (test_source_regressions.SourceRegressionChecks.test_footer_professional_dan_login) ... ok
+test_mutasi_melindungi_akses_dan_csrf (test_source_regressions.SourceRegressionChecks.test_mutasi_melindungi_akses_dan_csrf) ... ok
+test_registrasi_role_ditentukan_server (test_source_regressions.SourceRegressionChecks.test_registrasi_role_ditentukan_server) ... ok
+test_setup_admin_hanya_cli (test_source_regressions.SourceRegressionChecks.test_setup_admin_hanya_cli) ... ok
+test_sidebar_semantik_dan_navigasi_mobile (test_source_regressions.SourceRegressionChecks.test_sidebar_semantik_dan_navigasi_mobile) ... ok
+test_stock_and_history_are_protected_in_source (test_source_regressions.SourceRegressionChecks.test_stock_and_history_are_protected_in_source) ... ok
+
+----------------------------------------------------------------------
+Ran 80 tests in 1.030s
+
+OK

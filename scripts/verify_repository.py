@@ -11,6 +11,11 @@ CSV = ROOT / 'test-cases' / 'test-cases.csv'
 
 def check():
     problems = []
+    for folder in ('cleaning', 'testing', 'docs', 'scripts', '.github/workflows'):
+        for path in (ROOT / folder).rglob('*'):
+            if path.is_file() and path.suffix in {'.php', '.py', '.md', '.sql', '.yml'}:
+                if re.search(r'^(?:<{7} |>{7} )', path.read_text(encoding='utf-8-sig'), re.M):
+                    problems.append('Konflik merge belum diselesaikan: ' + str(path.relative_to(ROOT)))
     with CSV.open('r', encoding='utf-8-sig', newline='') as handle:
         rows = list(csv.DictReader(handle))
     ids = [row['ID'].strip() for row in rows]

@@ -1,5 +1,7 @@
 # Evaluasi Pengujian berdasarkan ISO/IEC/IEEE 29119 – Cleaning Stock Management
 
+Hasil teknis 5 Desember 2026 tersedia pada [laporan verifikasi](../results/2026-12-05-verifikasi/report.md). Status manual pada catatan di bawah mengikuti pelaksanaan yang didokumentasikan saat itu.
+
 **Tanggal:** 25 November 2026  
 **Dokumen acuan:** source PHP, skema database, artikel Stuart Reid (2013) dan ISO 29119 edisi 2021.  
 **Lingkup:** review source dan dokumen. Pengujian runtime dan wawancara belum dilakukan.

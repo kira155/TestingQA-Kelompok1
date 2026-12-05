@@ -1,5 +1,7 @@
 # Test Environment Readiness Report
 
+Hasil teknis 5 Desember 2026 tersedia pada [laporan verifikasi](../results/2026-12-05-verifikasi/report.md). Status manual pada catatan di bawah mengikuti pelaksanaan yang didokumentasikan saat itu.
+
 | Komponen | Kondisi | Status |
 |---|---|---|
 | Source PHP | Folder `cleaning/` | AVAILABLE |

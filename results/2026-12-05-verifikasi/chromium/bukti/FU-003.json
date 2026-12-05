@@ -1,0 +1,14 @@
+[
+  "qa_admin masuk ke /cleaning/pages/dashboard.php",
+  "/cleaning/pages/barang.php (HTTP 200)",
+  "Form tambah barang aktif, nama dummy diisi",
+  "Satuan liter",
+  "Stok awal -1",
+  "Form disubmit",
+  "0 baris untuk stok negatif",
+  "Form tambah barang aktif, nama dummy diisi",
+  "Satuan liter",
+  "Stok awal 5",
+  "Form disubmit",
+  "1 barang, 5 liter"
+]
