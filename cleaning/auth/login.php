@@ -19,8 +19,8 @@ if (isset($_GET['logout']) && $_GET['logout'] == 'success') {
 }
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $username = trim($_POST['username'] ?? '');
-    $password = $_POST['password'] ?? '';
+    $username = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
+    $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
     
     if (empty($username) || empty($password)) {
         $error = 'Username dan password wajib diisi!';

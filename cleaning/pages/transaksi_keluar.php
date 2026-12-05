@@ -692,13 +692,13 @@ function updateStokInfo() {
     const data = getSelectedData();
 
     if (!selectBarang.value) {
-        stokTersedia.innerHTML = '-';
+        stokTersedia.textContent = '-';
         qtyKeluar.placeholder = 'Masukkan jumlah keluar';
         qtyKeluar.removeAttribute('max');
         return;
     }
 
-    stokTersedia.innerHTML = new Intl.NumberFormat('id-ID').format(data.stok) + ' ' + data.satuan;
+    stokTersedia.textContent = new Intl.NumberFormat('id-ID').format(data.stok) + ' ' + data.satuan;
     qtyKeluar.max = data.stok;
     qtyKeluar.placeholder = 'Maksimal ' + data.stok;
 

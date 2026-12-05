@@ -1,0 +1,9 @@
+﻿ID,Role,Tugas pengguna,Acceptance criteria,Actual,Status,Tester,Tanggal,Evidence,Catatan
+UAT-01,Staff,Login dan navigasi,Dashboard terbuka dan menu dapat dipahami,,NOT RUN,,,,
+UAT-02,Staff,Cari barang dan filter stok,Barang yang dibutuhkan ditemukan dan saldo terlihat,,NOT RUN,,,,
+UAT-03,Staff,Buat permintaan 5 unit,Permintaan tercatat dan dapat dipantau,,NOT RUN,,,,
+UAT-04,Staff,Terima 3 lalu 2 unit,Status Partial lalu Complete; saldo sesuai,,NOT RUN,,,,
+UAT-05,Staff,"Keluarkan 3 unit, coba lebih dari saldo",Saldo berkurang benar; kelebihan ditolak,,NOT RUN,,,,
+UAT-06,Admin,Kelola barang dan pengguna dummy,"Perubahan yang sah tersimpan, staff tidak bisa membuka kelola user",,NOT RUN,,,,
+UAT-07,Admin,Buka laporan bulanan dan ekspor,Total dan isi laporan sesuai kebutuhan pengguna,,NOT RUN,,,,
+UAT-08,Staff,Gunakan tampilan mobile dan logout,Navigasi dapat digunakan; akses ulang ditolak,,NOT RUN,,,,

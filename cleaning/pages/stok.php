@@ -56,11 +56,7 @@ $barangList = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
 
 // Helper status stok
-function statusStok(int $stok): array {
-    if ($stok <= 0) return ['label' => 'Habis', 'class' => 'danger', 'filter' => 'habis'];
-    if ($stok <= 4) return ['label' => 'Menipis', 'class' => 'warning', 'filter' => 'menipis'];
-    return ['label' => 'Cukup', 'class' => 'success', 'filter' => 'cukup'];
-}
+require_once __DIR__ . '/../includes/stock_status.php';
 
 // Filter berdasarkan status
 if ($filterStatus !== '') {

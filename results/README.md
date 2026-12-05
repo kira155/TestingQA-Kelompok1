@@ -1,5 +1,7 @@
 # Hasil Pengujian
 
+- [5 Desember – Non-performance QA](2026-12-05-nonperformance/report.md): 74 component, 9 unit, 9 API, 18 security PASS; 21 KDT / 81 langkah PASS, 35 NOT RUN. CI lama dan manual tetap terpisah.
+
 - [Retest setelah merge, 4 Desember 2026](2026-12-04-final/post-merge-retest.txt): enam script lokal, 68 PASS, 0 FAIL; pemeriksaan integritas lulus.
 
 - [4 Desember 2026 – Test Completion Report lokal](2026-12-04-final/report.md): 88 PASS / 0 FAIL, 30 PHP lint; 56 kasus manual belum seluruhnya dieksekusi. Bukti TC-002 offline baru.

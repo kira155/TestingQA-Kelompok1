@@ -1,0 +1,31 @@
+API-01 | 302 dashboard | 302 | PASS
+API-02 | Admin login 302 | 302 | PASS
+API-03 | Guest redirected to login | [302, '/cleaning/auth/login.php'] | PASS
+API-04 | Guest redirected to login | [302, '/cleaning/auth/login.php'] | PASS
+API-05 | Guest redirected to login | [302, '/cleaning/auth/login.php'] | PASS
+API-06 | Guest redirected to login | [302, '/cleaning/auth/login.php'] | PASS
+API-07 | Guest redirected to login | [302, '/cleaning/auth/login.php'] | PASS
+SEC-01 | Staff denied 403 | 403 | PASS
+SEC-02 | Staff denied 403 | 403 | PASS
+SEC-03 | Staff denied 403 | 403 | PASS
+SEC-04 | Staff denied 403 | 403 | PASS
+API-08 | GET mutation 405 | 405 | PASS
+API-09 | GET mutation 405 | 405 | PASS
+SEC-05 | Wrong CSRF 403 | 403 | PASS
+SEC-06 | Wrong CSRF 403 | 403 | PASS
+SEC-07 | Wrong CSRF 403 | 403 | PASS
+SEC-08 | Wrong CSRF 403 | 403 | PASS
+SEC-09 | Wrong CSRF 403 | 403 | PASS
+SEC-10 | No login; marker passed as one bound value | [200, True] | PASS
+SEC-11 | Escaped reflected text, no raw marker | [200, True] | PASS
+SEC-12 | Malformed login rejected without 500 | 500 | FAIL
+SEC-13 | Malformed login rejected without 500 | 500 | FAIL
+SEC-14 | Malformed registration rejected without 500 | 500 | FAIL
+Traceback (most recent call last):
+  File "/tmp/qa5/testing/api/test_http_contract.py", line 46, in <module>
+    t=tok(a,'pages/dashboard.php');
+  File "/tmp/qa5/testing/api/test_http_contract.py", line 17, in tok
+    def tok(s,path): return re.search(r'name="csrf_token" value="([a-f0-9]+)"',call(s,path).text)[1]
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable
+NOTE: first run stopped at fixture token extraction because dashboard did not contain a form; runner switched to permintaan page for valid token. SEC-12..14 were genuine HTTP 500 prior to patch. Remaining cases were not executed in that attempt.

@@ -1,0 +1,52 @@
+name: QA non-performance checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: fileinfo
+          coverage: none
+      - run: python -m pip install requests
+      - run: |
+          mkdir -p qa-nonperf-evidence
+          set -o pipefail
+          php testing/unit/test_stock_status.php | tee qa-nonperf-evidence/unit.txt
+          python testing/api/test_http_contract.py qa-nonperf-evidence/api | tee qa-nonperf-evidence/api.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-nonperformance-contracts
+          path: qa-nonperf-evidence/
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: python testing/kdt/run_browser_keywords.py --engine ${{ matrix.engine }} --out qa-kdt-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-kdt-${{ matrix.engine }}
+          path: qa-kdt-evidence/

@@ -21,8 +21,10 @@ class QAStatement {
     function execute(){
         $s=&$this->db->state; $p=$this->p; $q=preg_replace('/\s+/',' ',trim($this->sql));
         $this->db->events[]=$q;
-        if ($q==='SELECT harga_barang FROM barang WHERE id_barang = ?') {
+        if ($q === 'SELECT harga_barang FROM barang WHERE id_barang = ?') {
             $this->rows=isset($s['barang'][$p[0]])?[$s['barang'][$p[0]]]:[];
+        } elseif (preg_match('/^SELECT harga_barang FROM barang WHERE id_barang = (-?\d+)$/',$q,$m)) {
+            $this->rows=isset($s['barang'][$m[1]])?[$s['barang'][$m[1]]]:[];
         } elseif(str_starts_with($q,'SELECT harga_barang, stok_sekarang FROM barang')) {
             $this->rows=isset($s['barang'][$p[0]])?[$s['barang'][$p[0]]]:[];
         } elseif(str_starts_with($q,'SELECT p.id_barang, p.qty AS diminta')) {

@@ -16,9 +16,9 @@ $success = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     cleaning_require_post_csrf();
-    $username = trim($_POST['username'] ?? '');
-    $password = $_POST['password'] ?? '';
-    $confirm_password = $_POST['confirm_password'] ?? '';
+    $username = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
+    $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
+    $confirm_password = is_string($_POST['confirm_password'] ?? null) ? $_POST['confirm_password'] : '';
     // Registrasi publik hanya boleh menghasilkan akun staff.
     // Hak admin ditetapkan oleh admin aktif melalui Kelola User.
     $role = 'staff';

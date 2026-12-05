@@ -1,6 +1,6 @@
 # Test Plan – Cleaning Service System
 
-Revisi 28 November 2026 | Kelompok 1 | Acuan ISO/IEC/IEEE 29119-5:2024
+Revisi 5 Desember 2026 (riwayat dasar 28 November) | Kelompok 1 | Acuan ISO/IEC/IEEE 29119-5:2024
 
 ## Tujuan dan ruang lingkup
 Menguji login, hak akses, stok, permintaan, barang masuk/keluar, pengelolaan barang, laporan bulanan dan tampilan. Metode utama Black Box dan review/penelusuran White Box manual. Keyword-driven testing dipakai untuk menyusun langkah. Penetration test, load test dan perubahan data produksi tidak termasuk ruang lingkup.
@@ -30,3 +30,6 @@ Sebelum tes: source dan database uji tersedia, akun diizinkan, kebutuhan/expecte
 Lihat [rencana anggota](pembagian-tugas.md); penugasan dan hasil disetujui masing-masing anggota. Wawancara QA masih belum dilakukan.
 
 Acuan yang tersedia adalah preview 14 halaman (sampai klausul 5.2.1). Klausul 6–8 dan lampiran hanya terlihat pada daftar isi. Kelompok menggunakan konsep yang dapat diperiksa pada klausul 3, 4 dan 5; belum mengklaim full maupun tailored conformance karena persyaratan klausul 7 belum dapat diperiksa.
+
+## Addendum scope 5 Desember
+API/HTTP contract, security defensif pada localhost, unit, Gray Box, automation KDT dan UAT masuk rencana. Performance/load/stress/spike/endurance/volume dikecualikan. Tidak ada perubahan produksi atau pemindaian hosting. Bukti aktual dan sisa scope tercatat di [audit materi](nonperformance-matrix.md).

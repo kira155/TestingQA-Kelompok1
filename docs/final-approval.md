@@ -26,3 +26,5 @@ Cleaning Service System — Kelompok 1, Testing & Quality Assurance, Universitas
 Keputusan saat ini: siap untuk pengujian staging, belum ada approval release produksi atau penerimaan final tugas.
 
 Update 4 Desember: 102 pemeriksaan lokal, 34 lint PASS dan 23 CI historis. Konfirmasi CI patch terbaru (REG-008, FU-009, SRC-015, coverage) sebelum approval.
+
+Update 5 Desember: [laporan non-performance](../results/2026-12-05-nonperformance/report.md); 21 KDT otomatis lulus (35 belum), 74 component, 9 unit, 9 API, 18 security lulus. UAT, validasi profesional, CI terbaru dan approval tetap pending. Performance dikecualikan.

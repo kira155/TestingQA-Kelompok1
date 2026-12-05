@@ -1,0 +1,10 @@
+["UNIT-STOCK--1",{"label":"Habis","class":"danger","filter":"habis"},{"label":"Habis","class":"danger","filter":"habis"},"PASS"]
+["UNIT-STOCK-0",{"label":"Habis","class":"danger","filter":"habis"},{"label":"Habis","class":"danger","filter":"habis"},"PASS"]
+["UNIT-STOCK-1",{"label":"Menipis","class":"warning","filter":"menipis"},{"label":"Menipis","class":"warning","filter":"menipis"},"PASS"]
+["UNIT-STOCK-4",{"label":"Menipis","class":"warning","filter":"menipis"},{"label":"Menipis","class":"warning","filter":"menipis"},"PASS"]
+["UNIT-STOCK-5",{"label":"Cukup","class":"success","filter":"cukup"},{"label":"Cukup","class":"success","filter":"cukup"},"PASS"]
+["UNIT-STOCK-100",{"label":"Cukup","class":"success","filter":"cukup"},{"label":"Cukup","class":"success","filter":"cukup"},"PASS"]
+["UNIT-CSRF-01",true,true,"PASS"]
+["UNIT-CSRF-02",true,true,"PASS"]
+["UNIT-CSRF-03",true,true,"PASS"]
+TOTAL 9 PASS 9 FAIL 0

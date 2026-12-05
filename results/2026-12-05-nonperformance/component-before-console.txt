@@ -1,0 +1,65 @@
+=== cleaning/tests/test_action_flows.py ===
+test_3_01_create (__main__.Flows.test_3_01_create) ... FAIL
+test_3_02_zero_qty (__main__.Flows.test_3_02_zero_qty) ... ok
+test_3_03_missing_item (__main__.Flows.test_3_03_missing_item) ... ok
+test_3_04_delete_unused (__main__.Flows.test_3_04_delete_unused) ... ok
+test_3_05_delete_received (__main__.Flows.test_3_05_delete_received) ... ok
+test_3_06_invalid_csrf (__main__.Flows.test_3_06_invalid_csrf) ... ok
+test_3_07_unknown_action (__main__.Flows.test_3_07_unknown_action) ... ok
+test_3_08_get_denied (__main__.Flows.test_3_08_get_denied) ... ok
+test_3_09_unknown_item (__main__.Flows.test_3_09_unknown_item) ... FAIL
+test_3_10_invalid_item_shape (__main__.Flows.test_3_10_invalid_item_shape) ... ok
+test_3_11_invalid_qty_shape (__main__.Flows.test_3_11_invalid_qty_shape) ... ok
+test_4_01_incoming (__main__.Flows.test_4_01_incoming) ... ok
+test_4_02_zero (__main__.Flows.test_4_02_zero) ... ok
+test_4_03_missing_item (__main__.Flows.test_4_03_missing_item) ... ok
+test_4_04_partial_receipt (__main__.Flows.test_4_04_partial_receipt) ... ok
+test_4_05_over_receipt (__main__.Flows.test_4_05_over_receipt) ... ok
+test_4_06_exact_remainder (__main__.Flows.test_4_06_exact_remainder) ... ok
+test_4_07_failed_insert (__main__.Flows.test_4_07_failed_insert) ... ok
+test_5_01_outgoing (__main__.Flows.test_5_01_outgoing) ... ok
+test_5_02_exact_stock (__main__.Flows.test_5_02_exact_stock) ... ok
+test_5_03_over_stock (__main__.Flows.test_5_03_over_stock) ... ok
+test_5_04_negative (__main__.Flows.test_5_04_negative) ... ok
+test_5_05_invalid_type (__main__.Flows.test_5_05_invalid_type) ... ok
+test_5_06_staff_delete (__main__.Flows.test_5_06_staff_delete) ... ok
+test_5_07_failed_insert (__main__.Flows.test_5_07_failed_insert) ... ok
+
+======================================================================
+FAIL: test_3_01_create (__main__.Flows.test_3_01_create)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/qa5/cleaning/tests/test_action_flows.py", line 54, in test_3_01_create
+    r=self.request(); self.check(r,'success'); row=records(r['state']['permintaan'])[-1]
+  File "/tmp/qa5/cleaning/tests/test_action_flows.py", line 45, in request
+    return run('permintaan', dict(action=action, id_barang=1, qty=3, **kw))
+  File "/tmp/qa5/cleaning/tests/test_action_flows.py", line 29, in run
+    raise AssertionError(f'PHP exit {p.returncode}: {p.stderr}')
+AssertionError: PHP exit 255: Fatal error: Uncaught Exception: Query belum didukung: SELECT harga_barang FROM barang WHERE id_barang = ? in /tmp/qa5/cleaning/tests/action_test_driver.php:52
+Stack trace:
+#0 /tmp/qa5/cleaning/actions/permintaan_action.php(28): QAStatement->execute()
+#1 /tmp/qa5/cleaning/tests/action_test_driver.php(62): require('/tmp/qa5/cleani...')
+#2 {main}
+  thrown in /tmp/qa5/cleaning/tests/action_test_driver.php on line 52
+
+
+======================================================================
+FAIL: test_3_09_unknown_item (__main__.Flows.test_3_09_unknown_item)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/qa5/cleaning/tests/test_action_flows.py", line 71, in test_3_09_unknown_item
+    r=run('permintaan',dict(action='buat_permintaan',id_barang=99,qty=3)); self.check(r,'danger')
+  File "/tmp/qa5/cleaning/tests/test_action_flows.py", line 29, in run
+    raise AssertionError(f'PHP exit {p.returncode}: {p.stderr}')
+AssertionError: PHP exit 255: Fatal error: Uncaught Exception: Query belum didukung: SELECT harga_barang FROM barang WHERE id_barang = ? in /tmp/qa5/cleaning/tests/action_test_driver.php:52
+Stack trace:
+#0 /tmp/qa5/cleaning/actions/permintaan_action.php(28): QAStatement->execute()
+#1 /tmp/qa5/cleaning/tests/action_test_driver.php(62): require('/tmp/qa5/cleani...')
+#2 {main}
+  thrown in /tmp/qa5/cleaning/tests/action_test_driver.php on line 52
+
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.274s
+
+FAILED (failures=2)

@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "Cleaning - Local HTTP contracts",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1/cleaning"
+    }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/auth/login.php",
+        "description": "Jalankan hanya pada server uji lokal; tanpa sesi."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Guest dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/pages/dashboard.php",
+        "description": "Jalankan hanya pada server uji lokal; tanpa sesi."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 302', function () { pm.response.to.have.status(302); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Guest export",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/pages/export_laporan.php",
+        "description": "Jalankan hanya pada server uji lokal; tanpa sesi."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 302', function () { pm.response.to.have.status(302); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin setup via HTTP",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/scripts/create_admin.php",
+        "description": "Jalankan hanya pada server uji lokal; tanpa sesi."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 403', function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

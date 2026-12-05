@@ -3,7 +3,7 @@
 **Kelompok 1 | Testing & Quality Assurance | Teknik Informatika – Universitas Pamulang**
 
 > **Status proyek: Tahap finalisasi dan validasi akhir**  
-> Update 4 Desember 2026 — dokumentasi, pengujian lokal dan perbaikan source sudah tersedia. Database dan integrasi sudah lulus CI. Fokus terakhir: CI versi patch (REG-008, FU-009, SRC-015 dan coverage), KDT manual, review QA dan persetujuan laporan.
+> Update 5 Desember 2026 — pengujian tambahan API, security, unit, Gray Box dan KDT otomatis telah dilakukan. Performance Testing tidak termasuk scope. CI patch terbaru, pelaksanaan UAT, review QA dan approval masih perlu konfirmasi.
 
 ## Anggota kelompok
 
@@ -20,9 +20,29 @@ Cleaning Service System merupakan aplikasi pengelolaan stok barang cleaning, mul
 
 **Website:** [Cleaning Service System](https://axioo-production.my.id/cleaning/auth/login.php)
 
-## Ringkasan progres
+## Update terbaru – 5 Desember 2026
 
-| 56 test case KDT | 102/102 pemeriksaan lokal | 23/23 DB & integrasi CI | 15 laporan SRC |
+| Pengujian | Hasil | Scope |
+|---|---|---|
+| Component regression | 74/74 PASS | PHP/SQLite/fixture lokal |
+| Unit testing | 9/9 PASS | Helper stok dan CSRF |
+| API / HTTP contracts | 9/9 PASS | HTTP lokal fixture |
+| Security HTTP dan DOM | 18/18 PASS | Fixture lokal; bukan pentest penuh |
+| Automated KDT | 21 PASS, 35 NOT RUN | 81/308 langkah; Chromium offline |
+| Database & Integration | 23/23 PASS | CI #6 versi sebelumnya |
+| PHP lint | 36/36 PASS | File PHP cleaning dan testing |
+| UAT & professional validation | PENDING | Form siap; perlu pengguna/reviewer |
+| Performance testing | Di luar scope | Tidak dikerjakan |
+
+Dua temuan tambahan SRC-016 (parameter autentikasi array) dan SRC-017 (DOM text sink) diperbaiki dan diuji lokal. Retest CI versi baru masih diperlukan. Hasil suite dapat tumpang tindih; tidak dijumlahkan sebagai test case unik.
+
+**Dokumen baru:** [Audit 16 pertemuan](docs/nonperformance-matrix.md) · [Laporan terbaru](results/2026-12-05-nonperformance/report.md) · [Excel hasil KDT](results/2026-12-05-nonperformance/KDT_Results_05_Des.xlsx) · [Laporan Word](results/2026-12-05-nonperformance/Test_Completion_Report_05_Des.docx) · [KDT 56 kasus](results/2026-12-05-nonperformance/kdt/cases.csv) · [308 langkah](results/2026-12-05-nonperformance/kdt/steps.csv) · [UAT](testing/uat/README.md).
+
+**Workflow:** [QA runtime checks](.github/workflows/qa-runtime.yml) (DB dan Xdebug, SSL fix tetap) dan [QA non-performance checks](.github/workflows/qa-nonperformance.yml) (unit, API/security, Chromium/Firefox/WebKit).
+
+## Ringkasan progres historis – 4 Desember
+
+| 56 test case KDT | 102/102 pemeriksaan lokal | 23/23 DB & integrasi CI | 17 laporan SRC |
 | :---: | :---: | :---: | :---: |
 | Skenario tersedia | PASS pada retest patch 4 Des | PASS pada workflow #6 | Terdokumentasi |
 
@@ -72,7 +92,7 @@ Retest patch terbaru: **102 PASS, 0 FAIL**; 34 file PHP lulus lint (termasuk run
 
 Empat assertion E2E otomatis lulus. Status manual tetap 7 PARTIAL dan 49 NOT RUN. 102 pemeriksaan lokal terbaru dan 23 assertion CI historis dilaporkan terpisah karena cakupannya dapat tumpang tindih.
 
-## Hasil pengujian terbaru
+## Hasil pengujian 4 Desember (historis)
 
 | Bagian | PASS | FAIL |
 |---|---:|---:|
@@ -165,7 +185,7 @@ Paket jadwal 3–6 Desember disiapkan pada 2 Desember dan dikonsolidasikan 4 Des
 
 Acuan yang tersedia adalah preview 14 halaman sampai klausul 5.2.1. Klausul 6–8 dan lampiran hanya terlihat pada daftar isi. Proyek menggunakan konsep yang dapat diperiksa pada klausul 3–5 dan tidak mengklaim kesesuaian penuh atau tailored conformance terhadap standar.
 
-## Tahap penyelesaian
+## Tahap penyelesaian (termasuk tindak lanjut dari 4 Desember)
 
 | Prioritas | Pekerjaan tersisa | Bukti yang diperlukan |
 |---|---|---|
@@ -186,4 +206,4 @@ python cleaning/tests/test_action_flows.py
 
 Pengujian database: ikuti [panduan MySQL](testing/mysql/README.md) atau buka GitHub Actions → **QA runtime checks** ([workflow](.github/workflows/qa-runtime.yml)). Gunakan database uji terisolasi, bukan database produksi. Jangan deploy fixture atau script pengujian ke hosting.
 
-**Kesimpulan sementara:** pengujian lokal dan CI database/integrasi lulus pada scope yang dijalankan. Keputusan release dan laporan final masih menunggu KDT manual, verifikasi risiko, review QA dan persetujuan kelompok.
+**Kesimpulan sementara:** pengujian lokal terbaru dan CI #6 lulus pada scope yang dijalankan. Keputusan release tetap menunggu CI patch terbaru, sisa KDT, UAT, verifikasi risiko, review QA dan persetujuan kelompok. Performance tidak dikerjakan.
