@@ -1,5 +1,20 @@
 # Catatan Perubahan
 
+## 8 Desember 2026 — Penyerahan teknis
+
+- Mengaudit 56 kasus/308 langkah untuk setiap browser dan referensi bukti.
+- Retest 74 komponen, 13 unit, 9 API, 17 security HTTP, 6 jalur CSRF, 6 recovery PHP dan lint 37 file.
+- Menyiapkan indeks hasil, pemetaan UAT, register review defect dan form konfirmasi final.
+- Menyelaraskan metode aktif dengan ISO/IEC/IEEE 29119-5:2024; audit lama dipertahankan sebagai arsip.
+- Tidak ada perubahan source aplikasi maupun pengujian performance baru.
+
+## 8 Desember 2026 — Dokumentasi review QA
+
+- Menambahkan dokumentasi rekaman sesi bersama Heri Setiawan dan lima tangkapan layar asli.
+- Memperbarui README, form review, laporan Word, dan lembar persetujuan sesuai status bukti.
+- Menyelaraskan ringkasan dengan hasil 56/56 KDT per browser dan laporan JMeter yang sudah tersedia di repository.
+- Masukan dan keputusan reviewer, UAT, persetujuan kelompok, dan CI pascaperbaikan belum dikonfirmasi. Tidak ada pengujian aplikasi baru atau perubahan source.
+
 ## Verifikasi lokal 5 Desember 2026
 
 - Menyelesaikan konflik pada driver dan changelog, memperbaiki menu di 768 px serta gambar cadangan di detail barang.
@@ -75,3 +90,11 @@
 - Hasil satu sesi: 29 PASS, 0 FAIL, 1 warning. TC-001 dan TC-002 memiliki catatan PASS dari sesi terdahulu; screenshot khusus TC-002 belum ditemukan.
 
 Source aplikasi disimpan di paket terpisah dari repository laporan QA.
+
+
+## 2026-12-08 — Paket penyerahan
+
+- Menggabungkan snapshot repository dan paket finalisasi; tidak ada perubahan source aplikasi.
+- Menyediakan indeks penyerahan, review kesiapan UAT berbasis evidence, kesimpulan teknis, dan pesan konfirmasi.
+- Menjalankan audit konsistensi repository dan bukti KDT, serta mencocokkan fingerprint source.
+- Mempertahankan status penerimaan yang belum dikonfirmasi.

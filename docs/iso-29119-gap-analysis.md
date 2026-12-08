@@ -1,4 +1,6 @@
-# Evaluasi Pengujian berdasarkan ISO/IEC/IEEE 29119 – Cleaning Stock Management
+# Arsip audit awal dan pembaruan penerapan ISO/IEC/IEEE 29119-5:2024
+
+**Pembaruan 8 Desember 2026:** acuan aktif adalah ISO/IEC/IEEE 29119-5:2024, bukan artikel 2013 atau edisi 2021. Tabel lama di bawah adalah riwayat audit 25 November, bukan kondisi sekarang. Bukti teknis terbaru, audit 56 kasus/308 langkah per browser dan batas validasi manusia tersedia pada [laporan finalisasi](../results/2026-12-08-final/report.md). Preview standar terbatas; tidak ada klaim kesesuaian penuh.
 
 Hasil teknis 5 Desember 2026 tersedia pada [laporan verifikasi](../results/2026-12-05-verifikasi/report.md). Status manual pada catatan di bawah mengikuti pelaksanaan yang didokumentasikan saat itu.
 

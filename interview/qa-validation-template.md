@@ -1,10 +1,10 @@
 # Validasi Hasil oleh QA Profesional
 
-**Nama/Inisial reviewer (dengan izin):** [ ]  
-**Jabatan / pengalaman:** [ ]  
-**Tanggal:** [ ]  
-**Media:** [ ]  
-**Link/ID bukti wawancara yang diizinkan untuk dipublikasikan:** [ ]
+**Nama reviewer yang disampaikan kelompok:** Heri Setiawan (izin publikasi perlu dikonfirmasi)  
+**Jabatan / pengalaman:** Belum dikonfirmasi  
+**Tanggal sesi:** Belum dikonfirmasi (bukti diterima 8 Desember 2026)  
+**Media:** Rapat daring; durasi video 28 menit 03,72 detik  
+**Bukti internal:** [Dokumentasi sesi](qa-interview-evidence-2026-12-08.md); izin publikasi belum dikonfirmasi.
 
 | Item review | Ya/Tidak/Perlu revisi | Komentar reviewer | Tindak lanjut mahasiswa |
 |---|---|---|---|
@@ -30,5 +30,5 @@
 
 ## Persetujuan akhir reviewer
 
-**Hasil validasi:** Belum dilakukan  
+**Hasil validasi:** Bukti sesi tersedia; penilaian dan persetujuan belum dikonfirmasi  
 **Komentar akhir:** [isi setelah validasi]

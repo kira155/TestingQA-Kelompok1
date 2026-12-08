@@ -1,0 +1,17 @@
+Audit paket penyerahan — 8 Desember 2026
+KDT: 56 kasus, 308 langkah, 25 keyword
+Test case CSV: 30 | ID unik: 30
+Evidence tercantum: 36 | PNG tersedia: 37
+Pemeriksaan: ID, status, referensi evidence, tanda tangan PNG, dan tautan Markdown.
+LULUS: konsistensi repository terverifikasi secara lokal.
+
+chromium: 56/56 case IDs, 308/308 exact keyword and parameter matches, PASS and evidence references verified
+firefox: 56/56 case IDs, 308/308 exact keyword and parameter matches, PASS and evidence references verified
+webkit: 56/56 case IDs, 308/308 exact keyword and parameter matches, PASS and evidence references verified
+Manual status: {'NOT RUN': 49, 'PARTIAL': 7}
+PASS: historical automated evidence consistency; not a new runtime execution or human approval.
+
+Fingerprint source: 36/36 cocok.
+UAT: 7 bukti terkait, 1 pemetaan parsial, 0 hasil pengguna.
+Defect: 20 catatan; status closure tidak diubah.
+Audit ini bukan pengujian runtime baru.

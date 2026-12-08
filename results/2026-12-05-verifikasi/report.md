@@ -27,3 +27,6 @@ Aplikasi yang diuji adalah Cleaning Service System pada ZIP proyek Kelompok 1. S
 **Jejak versi.** Pada commit sumber cc5a2ff, job database dari runtime #12 sukses dan job komponen gagal. Dua workflow lain yang diperiksa berhasil. Pada salinan ZIP terdapat konflik merge di driver PHP dan changelog. Konflik sudah diperbaiki dan tes komponen telah dijalankan lokal. Perbaikan ini belum memiliki run baru di GitHub. [Metadata GitHub yang diperiksa](ci-github.json).
 
 **Penerimaan.** Tersedia 8 skenario UAT. Belum ada hasil pengguna Admin/Staff, jawaban wawancara profesional atau persetujuan empat anggota yang terverifikasi. Bukti KDT manual terakhir mencatat 7 parsial dan 49 belum dijalankan. [Form UAT](../../testing/uat/README.md) dan [lembar review](../../docs/final-approval.md).
+
+## Pembaruan status — 8 Desember 2026
+Bukti sesi review dengan Heri Setiawan diterima. Lihat [dokumentasi sesi](../../interview/qa-interview-evidence-2026-12-08.md) dan [pembaruan validasi](../2026-12-08/report.md). Paragraf penerimaan di atas adalah status pada tanggal pengujian; keputusan reviewer, UAT dan persetujuan anggota tetap belum dikonfirmasi.

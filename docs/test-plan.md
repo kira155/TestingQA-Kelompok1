@@ -29,9 +29,12 @@ Gunakan [library](../test-cases/keyword-library.csv), [kasus](../test-cases/keyw
 Sebelum tes: source dan database uji tersedia, akun diizinkan, kebutuhan/expected result disepakati. Setelah tes: semua kasus dicatat sebagai PASS, FAIL atau BLOCKED dengan actual result dan bukti; temuan dihubungkan ke defect report; uji ulang setelah fix. NOT RUN berarti belum dieksekusi, bukan gagal. PARTIAL berarti bukti sebagian tersedia, belum memenuhi seluruh langkah. Hasil lama dan hasil manual baru dicatat terpisah.
 
 ## Pembagian kerja
-Lihat [rencana anggota](pembagian-tugas.md); penugasan dan hasil disetujui masing-masing anggota. Wawancara QA masih belum dilakukan.
+Lihat [rencana anggota](pembagian-tugas.md); penugasan dan hasil disetujui masing-masing anggota. Bukti sesi review QA telah diterima 8 Desember; isi dan keputusan narasumber belum dikonfirmasi.
 
 Acuan yang tersedia adalah preview 14 halaman (sampai klausul 5.2.1). Klausul 6–8 dan lampiran hanya terlihat pada daftar isi. Kelompok menggunakan konsep yang dapat diperiksa pada klausul 3, 4 dan 5; belum mengklaim full maupun tailored conformance karena persyaratan klausul 7 belum dapat diperiksa.
 
 ## Addendum scope 5 Desember
 API/HTTP contract, security defensif pada localhost, unit, Gray Box, automation KDT dan UAT masuk rencana. Performance/load/stress/spike/endurance/volume dikecualikan. Tidak ada perubahan produksi atau pemindaian hosting. Bukti aktual dan sisa scope tercatat di [audit materi](nonperformance-matrix.md).
+
+## Catatan 8 Desember
+Paket pengujian non-performance tidak diperluas. Laporan performance JMeter terpisah yang sudah tersedia di repository dicatat pada [laporan performance](performance-testing-report.md). [Bukti sesi review QA](../interview/qa-interview-evidence-2026-12-08.md) sudah tersedia; hasil penerimaan tetap menunggu konfirmasi.

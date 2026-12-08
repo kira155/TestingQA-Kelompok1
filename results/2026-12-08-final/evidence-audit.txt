@@ -1,0 +1,5 @@
+chromium: 56/56 case IDs, 308/308 exact keyword and parameter matches, PASS and evidence references verified
+firefox: 56/56 case IDs, 308/308 exact keyword and parameter matches, PASS and evidence references verified
+webkit: 56/56 case IDs, 308/308 exact keyword and parameter matches, PASS and evidence references verified
+Manual status: {'NOT RUN': 49, 'PARTIAL': 7}
+PASS: historical automated evidence consistency; not a new runtime execution or human approval.

@@ -16,3 +16,6 @@ Kriteria masuk: akun dummy dan data awal disepakati, fungsi prioritas telah diuj
 - Nama, tanggal dan persetujuan ketua tim: ____________________
 
 Hasil pengujian teknis otomatis tidak menjadi tanda tangan penerimaan. Setelah UAT, tautkan bukti ke laporan akhir dan perbarui lembar approval.
+
+## Pembaruan 8 Desember
+[Pemetaan delapan skenario terhadap bukti teknis](../../results/2026-12-08-final/uat-technical-readiness.csv) telah diperiksa. UAT-06 masih parsial secara kesiapan teknis karena bukti UI pengelolaan pengguna oleh Admin belum tercakup pada mapping ini. Status UAT manusia tetap 0/8; gunakan [form konfirmasi final](../../docs/konfirmasi-final.md).

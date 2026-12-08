@@ -1,5 +1,9 @@
 # Hasil Pengujian
 
+**Finalisasi 8 Desember — [Retest dan audit bukti](2026-12-08-final/report.md).** [Word final](2026-12-08-final/Laporan_Final_QA.docx) · [Indeks KDT](2026-12-08-final/kdt-final-index.csv).
+
+**8 Desember 2026 – [Pembaruan dokumentasi validasi QA](2026-12-08/report.md).** Bukti sesi review tersedia; bukan eksekusi pengujian baru. Hasil teknis 5 Desember tetap berlaku sebagai catatan versi yang diuji.
+
 **Hasil terbaru.** [Laporan verifikasi](2026-12-05-verifikasi/report.md) memuat 56 kasus per mesin browser dan bukti MariaDB lokal. [Retest lanjutan pada fixture](2026-12-05-finalization/report.md) memuat tahap sebelumnya.
 
 - [5 Desember – Non-performance QA](2026-12-05-nonperformance/report.md): 74 component, 9 unit, 9 API, 18 security PASS; 21 KDT / 81 langkah PASS, 35 NOT RUN. CI lama dan manual tetap terpisah.
