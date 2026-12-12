@@ -1,0 +1,46 @@
+KDT: 56 kasus, 308 langkah, 25 keyword
+Test case CSV: 30 | ID unik: 30
+Evidence tercantum: 36 | PNG tersedia: 37
+Pemeriksaan: ID, status, referensi evidence, tanda tangan PNG, dan tautan Markdown.
+LULUS: konsistensi repository terverifikasi secara lokal.
+chromium: 56/56 case IDs, 308/308 exact keyword and parameter matches, PASS and evidence references verified
+firefox: 56/56 case IDs, 308/308 exact keyword and parameter matches, PASS and evidence references verified
+webkit: 56/56 case IDs, 308/308 exact keyword and parameter matches, PASS and evidence references verified
+Manual status: {'NOT RUN': 49, 'PARTIAL': 7}
+PASS: historical automated evidence consistency; not a new runtime execution or human approval.
+cleaning/actions/admin_action.php: OK
+cleaning/actions/barang_action.php: OK
+cleaning/actions/permintaan_action.php: OK
+cleaning/actions/transaksi_action.php: OK
+cleaning/actions/user_action.php: OK
+cleaning/auth/login.php: OK
+cleaning/auth/logout.php: OK
+cleaning/auth/register.php: OK
+cleaning/config/db.php: OK
+cleaning/database/demo_data.sql: OK
+cleaning/database/schema.sql: OK
+cleaning/includes/_form_barang.php: OK
+cleaning/includes/auth.php: OK
+cleaning/includes/csrf.php: OK
+cleaning/includes/footer.php: OK
+cleaning/includes/header.php: OK
+cleaning/includes/sidebar.php: OK
+cleaning/includes/stock_status.php: OK
+cleaning/index.php: OK
+cleaning/middleware/auth.php: OK
+cleaning/migrations/20261125_fix_transaksi_update.sql: OK
+cleaning/migrations/20261125_protect_history.sql: OK
+cleaning/migrations/audit_stok_readonly.sql: OK
+cleaning/pages/barang.php: OK
+cleaning/pages/dashboard.php: OK
+cleaning/pages/export_laporan.php: OK
+cleaning/pages/laporan.php: OK
+cleaning/pages/laporan_bulanan.php: OK
+cleaning/pages/permintaan.php: OK
+cleaning/pages/stok.php: OK
+cleaning/pages/transaksi_keluar.php: OK
+cleaning/pages/transaksi_masuk.php: OK
+cleaning/pages/users.php: OK
+cleaning/scripts/create_admin.php: OK
+cleaning/tests/action_test_driver.php: OK
+cleaning/tests/stock_test_driver.php: OK

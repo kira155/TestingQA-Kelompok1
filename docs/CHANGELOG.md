@@ -1,5 +1,12 @@
 # Catatan Perubahan
 
+## 12 Desember 2026 — Finalisasi penyerahan
+
+- Merapikan README menjadi ringkasan final pengujian dan dokumen penyerahan.
+- Memeriksa ulang integritas repository, evidence KDT dan fingerprint source.
+- Menyimpan hasil audit pada `results/2026-12-12/`.
+- Tidak ada perubahan source, hasil runtime atau keputusan penerimaan.
+
 ## 8 Desember 2026 — Penyerahan teknis
 
 - Mengaudit 56 kasus/308 langkah untuk setiap browser dan referensi bukti.

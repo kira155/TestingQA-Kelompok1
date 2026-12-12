@@ -1,5 +1,7 @@
 # Hasil Pengujian
 
+**12 Desember 2026 — [Audit penyerahan akhir](2026-12-12/report.md).** Pemeriksaan konsistensi dokumen, evidence KDT dan fingerprint source; bukan eksekusi runtime baru.
+
 **Finalisasi 8 Desember — [Retest dan audit bukti](2026-12-08-final/report.md).** [Word final](2026-12-08-final/Laporan_Final_QA.docx) · [Indeks KDT](2026-12-08-final/kdt-final-index.csv).
 
 **8 Desember 2026 – [Pembaruan dokumentasi validasi QA](2026-12-08/report.md).** Bukti sesi review tersedia; bukan eksekusi pengujian baru. Hasil teknis 5 Desember tetap berlaku sebagai catatan versi yang diuji.
